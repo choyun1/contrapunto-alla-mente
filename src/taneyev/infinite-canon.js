@@ -27,15 +27,17 @@ import { intervalName } from './rules.js';
 export const collateralShift = (entry, collateral) => collateral - entry;
 
 /**
- * The shift as a Jv chart reads it: Taneyev's voice I is the upper voice of the
- * original (rules.js), so the sign of ΔH flips when R enters below P.
- * At the unison R counts as voice I, as in canon.js.
- * Returns −14 for an octave above and an octave below (inversion at the 15th).
+ * A ΔH as a Jv chart reads it. Taneyev's voice I is the upper voice of the
+ * original (rules.js), and ΔH is measured from the leading voice, so the sign
+ * flips when the follower entered below. At the unison the follower counts as
+ * voice I, as in canon.js. Shared with canon-rows.js.
  */
-export function infiniteCanonJv(entry, collateral) {
-  const deltaH = collateralShift(entry, collateral);
+export function chartJv(entry, deltaH) {
   return entry >= 0 ? deltaH : 0 - deltaH; // 0 − x, not −x, so no −0
 }
+
+/** The shift for an infinite two-voice canon as a chart reads it: −14 for an octave above and an octave below. */
+export const infiniteCanonJv = (entry, collateral) => chartJv(entry, collateralShift(entry, collateral));
 
 /**
  * How far each return of the proposta lies from its first entry: 0 when the
