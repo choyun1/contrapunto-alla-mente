@@ -161,18 +161,18 @@ export const SECTIONS = [
   {
     id: 'infinite-canons',
     title: 'Infinite canons',
-    intro: 'A two-part canon that can go round for ever, and a first use of invertible counterpoint: P comes back to '
-      + 'its first bar, so that bar ends up both above and below the voice it meets.',
+    intro: 'A two-part canon that can go round for ever: P comes back to its first bar, so that bar ends up '
+      + 'below one bar of P and above another.',
     procedure: [
       step('Write a two-part canon at the octave as above, bar by bar.',
         { file: 'ic25a-infinite-canon-octave.abc', bars: [1, 3], color: [['P', 1, 'a'], ['R', 2, 'a'], ['P', 2, 'b'], ['R', 3, 'b']] }),
       step('Steer P back to its own first bar. That bar is the last one before the repeat, and from then on the bars between go round, with R going round behind them.',
         { file: 'ic25a-infinite-canon-octave.abc', bars: [1, 4], color: [['P', 1, 'a'], ['P', 4, 'a']], labels: { P: { 1: 'bar 1', 4: 'bar 1 again' } } }),
-      step('So the opening bar must be invertible counterpoint at the octave (Jv = −7). In R it sits under P’s bar 2; back in P, before the repeat, it sits over R’s copy of bar 3. Check it both ways.',
+      step('Bar 1 is now a returning subject. In R it sits under P’s bar 2; back in P, before the repeat, it sits over R’s copy of bar 3. So the bar before the return must fit both the sounding R and the bar 1 about to come back (Hatfield, <i>Art of Canon</i> VI, 03:05). P returns two bars after R played that bar, not one, so in Hatfield’s terms this is a canon of the second order: there is no single J<sub>v</sub> to check, only these two pairs.',
         { file: 'ic25a-infinite-canon-octave.abc', bars: [2, 4], color: [['R', 2, 'a'], ['P', 4, 'a']], labels: { R: { 2: 'bar 1 below' }, P: { 4: 'bar 1 above' } } }),
       step('To stop, leave the loop at the end of a round and end both voices on a consonance, here whole notes on the third and the tonic.',
         { file: 'ic25a-infinite-canon-octave.abc', bars: [4, 5] }),
-      step('The next sections take invertibility further: first two voices invertible over a cantus, then one P with two answers at different intervals, which must be invertible against each other.'),
+      step('The next sections turn to invertible counterpoint: first two voices invertible over a cantus, then one P with two answers at different intervals, which must be invertible against each other.'),
     ],
     examples: [
       {
