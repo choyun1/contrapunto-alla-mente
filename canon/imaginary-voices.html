@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imaginary voices</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="wrap">
+<header>
+<!-- site navigation: the same on every page, in site order; aria-current marks this page -->
+<nav class="site" aria-label="Site">
+<a class="brand" href="../"><img src="../assets/logo.svg" alt="">Contrapunto alla mente</a>
+<a href="../intro/">Intro</a>
+<a href="../taneyev/charts.html">J<sub>v</sub> charts</a>
+<a href="../canon/proposta.html" aria-current="page">Canon proposta</a>
+<a href="../canon/over-cantus.html">Canon over a CF</a>
+<a href="../taneyev/three-voices.html">Three voices</a>
+<a class="nav-drills" href="../drills/move-chords.html">Drills</a>
+<a href="../notebook/">Notebook</a>
+</nav>
+<!-- section tabs: the canon proposta pages; aria-current marks this page -->
+<nav class="sub" aria-label="Canon proposta">
+<a href="proposta.html">Intervals</a>
+<a href="handshapes.html">Handshapes</a>
+<a href="imaginary-voices.html" aria-current="page">Imaginary voices</a>
+</nav>
+<h1>Imaginary voices</h1>
+<p class="lead">An imaginary voice is a copy of the proposta that is written in while composing but never sounds. It sits where a copy will enter later, so that what P writes now is already checked against music that has not happened yet. Taneyev’s imaginary cantus does this for a cantus firmus; Ericsson Hatfield’s <i>Art of Canon</i> uses the same idea for canons with no cantus at all [Hatfield 2026, VI]. This page explains it in words; there is no checker for it yet. Intervals are zero-indexed (5th 4, 9th 8, 13th 12).</p>
+</header>
+<section class="chart" aria-labelledby="order-h">
+<h2 id="order-h">Horizontal shifts and the second order</h2>
+<p class="note">A canon at a delay of one bar can give a second canon at a delay of two bars, by moving one voice later in time: a horizontal shift [Hatfield 2026, VI, 00:14]. A canon that keeps one distance of imitation throughout is of the first order; one that uses several is of the second order [Hatfield 2026, VI, 01:03]. In an infinite canon of the second order, the proposta comes back in at a different distance from the one the risposta entered at, and an imaginary voice is what makes that possible.</p>
+</section>
+<section class="chart" aria-labelledby="voice-h">
+<h2 id="voice-h">The imaginary voice</h2>
+<ol class="note">
+<li><b>Write the imaginary voice in.</b> Before the point where P will come back, write a silent copy of P at the canon’s own distance and interval of imitation [Hatfield 2026, VI, 01:03].</li>
+<li><b>Compose P against both.</b> From there on, each note of P has to be good against the sounding R and against the silent voice. P and the imaginary voice form the imaginary combination, and it has to be correct counterpoint, because the same pair will be heard later as a real one [Hatfield 2026, VI, 01:50].</li>
+<li><b>Ignore R against the imaginary voice, but use its interval.</b> That pair is never heard, so it need not follow the rules. But the interval between them works like an index of invertible counterpoint for P: if R and the imaginary voice are a 5th apart, every note of P must satisfy invertible counterpoint at the 5th [Hatfield 2026, VI, 01:50].</li>
+</ol>
+<p class="note">Hatfield’s second example repeats each time a 4th higher, with the imaginary combination at the same distance and interval as the real one [Hatfield 2026, VI, 02:08–03:05]. A canon that rises like this modulates as it goes; the <a href="ficta.html#mutation-h">Ficta</a> page explains how a canon at the 5th handles that.</p>
+</section>
+<section class="chart" aria-labelledby="return-h">
+<h2 id="return-h">A subject that comes back</h2>
+<p class="note">A canon can bring its opening bar back later as a subject. The bar just before the return then has to be good against two things: the sounding R, and the subject that is about to enter [Hatfield 2026, VI, 03:05]. So:</p>
+<ol class="note">
+<li>Place an imaginary voice before the returning subject, at the canon’s distance and interval of imitation.</li>
+<li>Compose P so that it fits both the sounding R and the imaginary voice.</li>
+<li>Copy the imaginary voice into R. The subject then re-enters without a fault, and the canon continues to its cadence [Hatfield 2026, VI, 04:02].</li>
+</ol>
+</section>
+<section class="chart" aria-labelledby="both-h">
+<h2 id="both-h">One canon, answered a 5th above and a 5th below</h2>
+<p class="note">A canon can be written so that it works with R a 5th above or a 5th below, and the composer chooses one at the end [Hatfield 2026, VI, 04:02 and 06:39]. The two answers lie a 9th apart (4 above and 4 below), so the obvious way to get both would be invertible counterpoint at the 9th (J<sub>v</sub> −8), which Hatfield calls intractable [Hatfield 2026, VI, 05:00].</p>
+<p class="note">A horizontal shift avoids it. If the lower answer also enters at a different time, the two answers never form a pair, so the 9th never has to work as an index. What has to be predicted instead is the span between the sounding R and the imaginary voice. Hatfield adds the interval from P to R and the interval from R to the imaginary voice: a 5th above combined with a 9th below gives the 13th, so that pair is governed by invertible counterpoint at the 13th [Hatfield 2026, VI, 05:49]. On this site that is the <a href="../taneyev/charts.html#jvm12">J<sub>v</sub> −12 chart</a>.</p>
+<p class="note">While composing P against the sounding R, Hatfield writes R’s inversion at the 13th alongside it, so that the intervals the imaginary voice will form can be checked as each note is written [Hatfield 2026, VI, 05:49].</p>
+</section>
+<section class="chart" aria-labelledby="more-h">
+<h2 id="more-h">In more voices</h2>
+<p class="note">The same method builds canons of the second order in four voices. Start from a two-voice canon of the second order, find the imaginary combination that lets it repeat, and carry the point of repetition into the neighboring voices [Hatfield 2026, X, 00:14–01:06]. When a derivative imitates at a different interval from the original, its ΔH comes straight from the two intervals: an original at −4 and a derivative at +7 give 7 − (−4) = 11, and the voice can be written 11 steps higher as its representative [Hatfield 2026, X, 02:21]. A derivative pair that is not yet represented against P gets an imaginary voice of its own, at its distance and interval [Hatfield 2026, X, 03:08]. When P is finished the imaginary voices are taken out, and only the real voices remain.</p>
+<p class="note">The arithmetic for first-order canons in many voices, the row of imitation intervals and its ΔH for every pair, is on <a href="../taneyev/three-voices.html">Three voices</a>. Terms are explained on the <a href="../intro/">Intro</a> page.</p>
+</section>
+<section class="chart" aria-labelledby="icf-h">
+<h2 id="icf-h">How this relates to the imaginary cantus</h2>
+<p class="note">Over a cantus firmus, the note P writes now is heard again in R against a CF note that has not come yet. Taneyev’s imaginary cantus shows that future CF note now, as a gray, silent staff, and turns each bar into one J<sub>v</sub> [see <a href="over-cantus.html">Canon over a CF</a>]. Hatfield’s imaginary voice does the same job for the canon’s own voices: it shows a future copy of P now. In both, the silent staff is never heard, but it decides which intervals P may use.</p>
+</section>
+<footer class="foot">
+  <a class="github" href="https://github.com/choyun1/contrapunto-alla-mente" aria-label="Source on GitHub" title="Source on GitHub">
+    <!-- GitHub mark, from Primer Octicons (MIT) -->
+    <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+</footer>
+</main>
+<style>.wrap>*{min-width:0}.chart{grid-template-columns:minmax(0,1fr)}ol.note{padding-left:1.4em;display:grid;gap:6px;max-width:70ch}</style>
+<script type="module" src="../src/ui/sub-nav.js"></script>
+<script type="module" src="../src/ui/page-contents.js"></script>
+</body>
+</html>
