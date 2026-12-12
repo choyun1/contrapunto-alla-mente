@@ -86,7 +86,7 @@ npm run serve   # serve the site at http://localhost:8000
 
 There is no build step: the pages are plain ES modules that run as they are in the browser and in Node. Live notation uses abcjs; LilyPond is only for the fixed examples, because it can't run in a browser. Each push to `main` runs the tests and publishes the site to GitHub Pages.
 
-See [CLAUDE.md](CLAUDE.md) for the code organization and style rules.
+See [AGENTS.md](AGENTS.md) for the code organization and style rules.
 
 ## Roadmap
 
