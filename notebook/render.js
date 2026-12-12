@@ -11,6 +11,7 @@ import { voiceIds } from '../src/notation/abc-read.js';
 import { icfDiagram } from './icf-diagram.js';
 import { block, drawSmall, showWithAudio } from '../src/notation/playback.js';
 import { movesTableHtml } from './moves-table.js';
+import { copyKinds, isFifthLike } from '../src/taneyev/canon-copies.js';
 
 /** The text of one example's abc file. */
 async function load(file) {
@@ -75,6 +76,33 @@ function parallelList(abc, ids, label) {
 /** The checks under a score: dissonances, then parallels, for the voices `ids` (all when not given). */
 const checksHtml = (abc, ids, label) => dissonanceList(abc, ids, label) + parallelList(abc, ids, label);
 
+/** In-key copies grouped by bar and note: "Bar 2: B → F (twice)". */
+function inKeyItems(inKey) {
+  const counts = new Map();
+  for (const copy of inKey) {
+    const text = `Bar ${copy.bar}: ${copy.from} → ${copy.to}`;
+    counts.set(text, (counts.get(text) ?? 0) + 1);
+  }
+  return [...counts].map(([text, n]) => `<li>${text}${n > 1 ? ` (${n} times)` : ''}</li>`).join('');
+}
+
+/**
+ * For a canon at the 5th or 12th: how many of R's copies are exact and which
+ * are in key (src/taneyev/canon-copies.js). Nothing for other canons.
+ */
+function copiesHtml(abc, example) {
+  if (!example.canon || !isFifthLike(example.canon.entry)) return '';
+  const { exact, inKey } = copyKinds(abc, example.canon);
+  const why = '<p class="note">An exact copy keeps the half steps; an in-key copy stays in the key signature. '
+    + 'Both are legitimate (<a href="../canon/ficta.html#copy-h">Ficta</a>). Strict imitation, as Hatfield teaches it, '
+    + 'copies every note exactly and keeps the note that would need ficta out of P.</p>';
+  if (!inKey.length) {
+    return `<details class="notation"><summary>R’s copies: all ${exact} exact (strict)</summary>${why}</details>`;
+  }
+  return `<details class="notation"><summary>R’s copies: ${exact} exact, ${inKey.length} in key</summary>`
+    + `<ul class="dissonances">${inKeyItems(inKey)}</ul>${why}</details>`;
+}
+
 /**
  * Renames the staves of each system from where the voices trade names
  * (`roles`): a system that starts at or after the change shows the new names.
@@ -109,7 +137,7 @@ async function drawExample(parent, example) {
     showWithAudio(wrap, drawnAbc(abc, example), heardAbc(abc, example), playbackOf(example));
     return;
   }
-  wrap.insertAdjacentHTML('beforeend', checksHtml(abc));
+  wrap.insertAdjacentHTML('beforeend', checksHtml(abc) + copiesHtml(abc, example));
   if (!example.icf) {
     const drawn = drawnAbc(abc, example);
     relabelSystems(wrap, showWithAudio(wrap, drawn, abc, playbackOf(example)), drawn, example);
