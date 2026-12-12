@@ -61,6 +61,13 @@
 </form>
 <div id="report"></div>
 </section>
+<section class="chart" aria-labelledby="infinite-h">
+<header><h2 id="infinite-h">Infinite canon: the index</h2>
+<p class="note">An infinite canon repeats forever. R imitates P at the interval of entrance; then P comes back in, imitating R at the <b>collateral interval</b> [Hatfield 2026, V, 00:14]. When P returns, the pair P–R is heard again, usually with the voices exchanged, so everything P writes against R must also be good after a shift. The shift is the span between the two intervals drawn from one note: an octave above and an octave below span a 15th [Hatfield 2026, V, 01:03]. Pick both intervals to see which J<sub>v</sub> chart applies. The chart reads the upper voice of the first pair as voice I, so when R enters below, the sign is turned around to match.</p></header>
+<form id="infinite-pick" class="checkform" aria-label="Pick the two intervals of an infinite canon"></form>
+<div id="infinite-result"></div>
+<p class="note">Try Hatfield’s other two examples: a 5th above with a 4th below gives the octave (J<sub>v</sub> −7), and a 5th below with an octave above gives the 12th (J<sub>v</sub> −11) [Hatfield 2026, V, 02:08]. In the notebook, see the <a href="../notebook/#infinite-canons">infinite canons</a>. Sources: <a href="../intro/#sources-h">Hatfield 2026</a>.</p>
+</section>
 <p class="note">For a quick way to remember these moves at the keyboard, see <a href="handshapes.html">Handshapes</a>. To write a canon over a given melody, see <a href="over-cantus.html">Canon over a cantus firmus</a>.</p>
 <p class="foot">The 4th counts as a dissonance, as in two-voice writing. Between upper voices over a consonant bass it can act as an imperfect consonance (Movable Counterpoint 4, 10:23). Steps are diatonic, so a tritone counts as its diatonic size. These rules are derived from the rules core, not yet checked against a § of Taneyev’s <i>Doctrine of the Canon</i>.</p>
 <footer class="foot">
@@ -77,6 +84,7 @@
 .move-chord{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}.move-chord .chord-score{flex:none;width:110px;color:var(--ink)}.move-chord p{margin:0}</style>
 <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
 <script type="module" src="proposta.js"></script>
+<script type="module" src="infinite-index.js"></script>
 <script type="module" src="../src/ui/sub-nav.js"></script>
 </body>
 </html>
