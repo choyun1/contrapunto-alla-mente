@@ -53,10 +53,12 @@ function link([x1, y1, x2, y2], number, [x, y]) {
 
 /** The middle of a bar, and the gap between it and the next, in x. */
 const middleOf = (bar) => xOf(bar) + BAR_WIDTH / 2;
+// gapAfter: the left edge of the next bar, where the gap after `bar` ends.
 const gapAfter = (bar) => xOf(bar + 1);
 
 /** The top and bottom edges of a row's boxes, in y. */
 const topOf = (row) => yOf(row) - 15;
+// bottomOf: the lower edge of a row's boxes.
 const bottomOf = (row) => yOf(row) + 15;
 
 /** Is a row's bar one of the four the lines join? */
