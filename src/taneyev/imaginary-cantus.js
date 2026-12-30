@@ -90,7 +90,7 @@ export function guideKind(guide) {
 
 /**
  * One row per bar: { bar, cantus, imaginary, guide, jv, kind }.
- * The last `delay` bars have no imaginary cantus, so guide, jv and kind are null.
+ * The last `delay` bars have no imaginary cantus, so guide, jv, and kind are null.
  */
 export function guideTable({ cantus, entry, delay, side }) {
   const imaginary = imaginaryCantus(cantus, entry, delay);

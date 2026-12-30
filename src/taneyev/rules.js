@@ -112,7 +112,7 @@ export function chart(shifts, { width } = {}) {
 }
 
 /**
- * §101: when |Jv| is the size of a 2nd, 3rd, 6th or 7th (simple or compound),
+ * §101: when |Jv| is the size of a 2nd, 3rd, 6th, or 7th (simple or compound),
  * imperfect consonances can turn into perfect ones, so Taneyev forbids similar
  * and parallel motion into every consonance.
  */

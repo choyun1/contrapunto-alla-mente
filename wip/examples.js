@@ -54,10 +54,11 @@ export const WIP_SECTIONS = [
   {
     id: 'reworks',
     title: 'Reworks',
-    intro: 'New versions of Notebook examples that are marked as not working. Each will link back to its original, '
-      + 'which stays on the Notebook page as written. Waiting to be reworked: '
+    intro: 'This section holds new versions of Notebook examples that are marked as not working. Each will link back to its original, '
+      + 'which stays on the Notebook page as written. The examples still waiting for a rework, such as '
       + `${notebookLink('ic19c-canon-5th-below-f-with-ficta', 'IC p. 19, third and fourth systems')} `
-      + '(octaves going into bar 6, unisons at the end of bar 14).',
+      + '(octaves going into bar 6 and unisons at the end of bar 14), are listed in '
+      + '<a href="https://github.com/choyun1/contrapunto-alla-mente/issues/94">issue #94</a>.',
     procedure: [],
     examples: [
       {

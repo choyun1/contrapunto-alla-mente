@@ -5,7 +5,7 @@
 // The examples are written one line per voice, `[V:P] z2 A B | c3 d/c/ | ...`,
 // with an `L:` unit length and a `K:` key. Read here: pitches A–G and a–g
 // with commas and apostrophes, accidentals ^ = _, rests `z`, lengths such as
-// 2, 3/2, / and //, ties `-` and bar lines; annotations in quotes are skipped.
+// 2, 3/2, /, and //, ties `-` and bar lines; annotations in quotes are skipped.
 // Nothing else.
 //
 // Pitches come back twice: as diatonic steps (src/common/diatonic.js: C4 = 28),

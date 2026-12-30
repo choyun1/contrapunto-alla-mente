@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   crosses, motion, landing, mirrorStep, rotationSteps, consonancesKept, consonanceSymmetries,
-  element, act, compose, representativeJv, ALL_ELEMENTS, word, cycles, pieces, tiName,
+  element, act, compose, representativeJv, shiftsActingAs, ALL_ELEMENTS, word, cycles, pieces, tiName,
 } from '../src/taneyev/symmetry.js';
 import { baseMarks, simple } from '../src/taneyev/rules.js';
 
@@ -163,4 +163,16 @@ test('representativeJv acts as its own symmetry, and names flips as inversions a
     if (e.kind === 'flip') assert.ok(jv <= -7 && jv >= -13);
     else assert.ok(jv >= 0 && jv <= 6);
   }
+});
+
+test('shiftsActingAs gives the two Jv within two octaves that make each symmetry, and they include representativeJv', () => {
+  for (const e of ALL_ELEMENTS) {
+    const jvs = shiftsActingAs(e);
+    assert.equal(jvs.length, 2);
+    for (const jv of jvs) assert.deepEqual(element(jv), e);
+    assert.ok(jvs.includes(representativeJv(e)));
+  }
+  // Inversion at the 12th (−11) and at the 5th (−4) are the same flip, as the Cayley graph shows them on one dot.
+  assert.deepEqual(shiftsActingAs(element(-11)), [-11, -4]);
+  assert.deepEqual(shiftsActingAs(element(-7)), [-14, -7]);
 });

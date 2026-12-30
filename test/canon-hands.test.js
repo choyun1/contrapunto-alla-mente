@@ -25,7 +25,7 @@ test('every hand key is consonant and keeps the voices uncrossed (canon.js)', ()
   }
 });
 
-test('Cho’s conjecture: four note names for every canon, five at the unison', () => {
+test('Cho’s conjecture: four note names for every canon, five at the unison (handshape mnemonic, 2026-11-05)', () => {
   for (const entry of ENTRIES) assert.equal(moveNames(C4, entry).length, entry === 0 ? 5 : 4, `entry ${entry}`);
 });
 
@@ -48,7 +48,7 @@ test('the proposta takes the side away from the risposta', () => {
   assert.deepEqual(propostaSides(0), [SIDE.BELOW, SIDE.ABOVE]);
 });
 
-test('canon at the 5th above from C4: left hand on G4 gives G E C B', () => {
+test('canon at the 5th above from C4: left hand on G4 gives G E C B (Cho’s handshape mnemonic, 2026-11-05)', () => {
   assert.equal(letters(handMoves(C4, 4).map((m) => m.step)), 'B C E G');
   assert.deepEqual(handMoves(C4, 4).map((m) => m.n), [5, 4, 2, 0]);
 });

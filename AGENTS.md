@@ -1,10 +1,10 @@
 # Agent instructions for contrapunto-alla-mente
 
 This is the source of truth for any coding agent (Claude Code, Codex, Cursor,
-Copilot and others). `CLAUDE.md` only points here.
+Copilot, and others). `CLAUDE.md` only points here.
 
-Cho reads and edits this code by hand, so it has to stay easy to find, read and
-change. Treat these as rules, not suggestions.
+Cho reads and edits this code by hand, so it has to stay easy to find, read,
+and change. Treat these as rules, not suggestions.
 
 ## Definition of done
 
@@ -15,14 +15,15 @@ change. Treat these as rules, not suggestions.
 - Cho previews site changes before merge: publish a preview, number the
   examples, and fold corrections into the same PR.
 
-## Commits, issues and changes
+## Commits, issues, and changes
 
 - Work on a branch and open a pull request; Cho reviews and merges every one.
 - Commits are authored as Adrian Cho, with a `Co-Authored-By` trailer for the
   AI assistant that helped.
 - Open a GitHub issue for any idea or bug not done in the same sitting, saying
-  what is wanted, how it came up and what counts as done. A pull request that
-  finishes one says `Closes #N`. Close a declined idea as "not planned", with
+  what is wanted, how it came up, and what counts as done. Label it when it is
+  opened, using the repository's existing labels; ask Cho before creating a
+  new label. A pull request that finishes one says `Closes #N`. Close a declined idea as "not planned", with
   its reason. A fix done in the same sitting needs no issue.
 - Any change to what a page shows or plays is listed in `CHANGELOG.md` with
   its size (which examples, which pages), and said in the pull request.
@@ -50,7 +51,7 @@ change. Treat these as rules, not suggestions.
 
 ## Readable code
 
-- Clear module boundaries, descriptive names, small focused files and functions.
+- Clear module boundaries, descriptive names, and small focused files and functions.
 - Name things in the music's terms: `jv`, `original`, `derivative`, `above`,
   `below`, `suspension`. Keep Taneyev's zero-indexed numbering everywhere, and say
   so wherever an interval number could be misread.
@@ -66,7 +67,7 @@ change. Treat these as rules, not suggestions.
 - Every rule in a core gets a test, preferably checked against a published chart
   or example (cite it in the test name).
 
-## Writing (code, comments, docs and site text)
+## Writing (code, comments, docs, and site text)
 
 - American spelling only: color, neighbor, gray, practice.
 - Write CF and ICF without dots.
@@ -78,4 +79,13 @@ change. Treat these as rules, not suggestions.
 - Say only what was checked: a claim on the site names its source, test or
   listening, and a guess is called a guess. No self-praise ("simply", "really").
 - Define a term the first time a page uses it (J<sub>v</sub>, CF, ICF, proposta).
+- Use the Oxford comma: a comma before the "and" or "or" that ends a list of
+  three or more ("pitch, loudness, and timbre"). Quoted text and titles keep
+  their own punctuation.
+- Write public text (pages, README, issues) plainly, as a researcher explains
+  something to a student. Use complete sentences, not fragments or taglines.
+  Captions say "The top panel shows ...", not "Top: ...". Headings say what
+  the section covers, not a catchy phrase. Avoid colon tails, rhetorical
+  questions, and lists whose entries all start the same way, and say each
+  thing once.
 - The site says, in every page footer, that it was built with Claude.

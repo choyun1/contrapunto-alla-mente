@@ -184,7 +184,7 @@ const noteClass = (step) => ((step % 7) + 7) % 7;
  * The proposta's moves allowed by several canons at once, when one proposta
  * has several answers (IC p. 21, "Canon @ 5th / 8th"): the notes, folded into
  * one octave (0–6, from the proposta's note), that every move chord contains.
- * Zero-indexed: [0, 2, 4] is the proposta's note, a 3rd up and a 5th up.
+ * Zero-indexed: [0, 2, 4] is the proposta's note, a 3rd up, and a 5th up.
  */
 export function sharedMoves(entries) {
   const chords = entries.map((entry) => new Set(moveChord(entry).map(noteClass)));

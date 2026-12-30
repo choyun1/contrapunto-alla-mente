@@ -86,6 +86,18 @@ export function element(jv) {
  */
 export const representativeJv = (e) => (e.kind === 'turn' ? e.step : -(7 + e.step));
 
+/**
+ * The two shifts within two octaves that act as symmetry e, as Jv numbers
+ * (zero-indexed): a turn by s is Jv = s and s + 7; a flip with step k is the
+ * inversion at −k and at −(k + 7), with k = 7 for the flip at step 0 (−7 and
+ * −14). For example the flip that −11 makes is also made by −4.
+ */
+export function shiftsActingAs(e) {
+  if (e.kind === 'turn') return [e.step, e.step + 7];
+  const k = e.step === 0 ? 7 : e.step;
+  return [-k - 7, -k];
+}
+
 /** Where a symmetry sends step n (0–6). */
 export function act(e, n) {
   return e.kind === 'turn' ? mod7(n + e.step) : mod7(e.step - n);

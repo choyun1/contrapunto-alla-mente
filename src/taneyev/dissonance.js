@@ -23,7 +23,7 @@
 // version of a shift (the shift moves the whole line, not single notes).
 //
 // Sources: Taneyev, Convertible Counterpoint (§§81–82, 90, 128, 135);
-// Fux, Gradus ad Parnassus, second and fourth species.
+// Fux, Gradus ad Parnassum, second and fourth species.
 
 import { MARK, combine } from './rules.js';
 

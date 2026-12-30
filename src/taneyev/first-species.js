@@ -1,5 +1,5 @@
 // A short first-species example (note against note, as in Fux's Gradus ad
-// Parnassus) that stays correct after a vertical shift by Jv.
+// Parnassum) that stays correct after a vertical shift by Jv.
 //
 // Voice II sings a four-note cantus firmus; voice I is found by searching every
 // line above it and keeping the smoothest one that obeys the rules below in
