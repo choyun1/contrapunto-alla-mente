@@ -116,6 +116,17 @@ export function drawnAbc(written, example) {
   return withVoice(abc, header, `[V:${ICF.id}] ${wholeNotes(steps, unitLength(abc))} |]`);
 }
 
+/**
+ * The abc with a bar number over every bar after the first, on the top staff (abcjs's
+ * %%barnumbers directive), counted from 1 as the dissonance and parallel
+ * lists and the playback settings count them. No example opens with a
+ * partial bar, so abcjs's count and theirs agree (test/notebook.test.js).
+ */
+export function withBarNumbers(abc) {
+  const [first, ...rest] = abc.split('\n');
+  return [first, '%%barnumbers 1', ...rest].join('\n');
+}
+
 /** Each voice of an abc tune as one list of notes with start times, as florid.js reads them. */
 export function timelines(abc) {
   const voices = readVoices(abc);

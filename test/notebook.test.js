@@ -5,7 +5,7 @@ import { readBars, readVoices, voiceIds } from '../src/notation/abc-read.js';
 import { beamedAbc } from '../src/notation/beams.js';
 import { SECTIONS } from '../notebook/examples.js';
 import { WIP_SECTIONS } from '../wip/examples.js';
-import { ICF, roleAt, systemFirstBars, drawnAbc, heardAbc, withMarks, overrideMarks } from '../notebook/score.js';
+import { ICF, roleAt, systemFirstBars, drawnAbc, heardAbc, withBarNumbers, withMarks, overrideMarks } from '../notebook/score.js';
 import { canonMarks, delayAt, imaginaryBars } from '../src/taneyev/canon-spans.js';
 
 // the WIP page's examples are checked the same way as the Notebook's
@@ -218,4 +218,21 @@ test('an example’s own marks replace the computed ones bar by bar, and null cl
   const marks = overrideMarks(computed, { P: { 7: 'cadence' }, R: { 8: null } });
   assert.deepEqual(marks, { P: { 7: 'cadence', 13: 'free' }, R: { 8: null } });
   assert.deepEqual(overrideMarks(computed), computed);
+});
+
+test('withBarNumbers asks abcjs to number every bar, right after the X: line', () => {
+  const abc = 'X:1\nM:C\nL:1/4\nK:C\n[V:R] C4 | D4 |]';
+  assert.equal(withBarNumbers(abc).split('\n')[1], '%%barnumbers 1');
+});
+
+test('every bar of every Notebook and WIP example is a whole bar, so the drawn bar numbers match the check lists', () => {
+  // abcjs numbers bar lines; the dissonance and parallel lists count whole notes from 0 (M:C, one whole note a bar)
+  for (const example of EXAMPLES) {
+    for (const [id, bars] of Object.entries(readVoices(load(example.file)))) {
+      bars.forEach((bar, index) => {
+        const length = bar.reduce((sum, note) => sum + note.length, 0);
+        assert.ok(Math.abs(length - 1) < 1e-9, `${example.file} ${id} bar ${index + 1} lasts ${length}`);
+      });
+    }
+  }
 });

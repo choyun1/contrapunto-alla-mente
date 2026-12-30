@@ -3,7 +3,7 @@
 // the notes are in examples/*.abc, and the imaginary cantus comes from score.js
 // (and from there the rules core).
 
-import { ICF, drawnAbc, dissonancesOf, heardAbc, parallelsOf, roleAt, systemFirstBars } from './score.js';
+import { ICF, drawnAbc, withBarNumbers, dissonancesOf, heardAbc, parallelsOf, roleAt, systemFirstBars } from './score.js';
 import { snippetAbc } from './snippets.js';
 import { KIND } from '../src/taneyev/florid.js';
 import { intervalName } from '../src/taneyev/rules.js';
@@ -160,16 +160,16 @@ async function drawExample(parent, example) {
     const { upper, shared, lower } = example.alternatives;
     wrap.insertAdjacentHTML('beforeend', checksHtml(abc, [upper, shared], `${voiceName(upper)} over ${voiceName(shared)}`)
       + checksHtml(abc, [shared, lower], `${voiceName(shared)} over ${voiceName(lower)}`));
-    showWithAudio(wrap, drawnAbc(abc, example), heardAbc(abc, example), playbackOf(example));
+    showWithAudio(wrap, withBarNumbers(drawnAbc(abc, example)), heardAbc(abc, example), playbackOf(example));
     return;
   }
   wrap.insertAdjacentHTML('beforeend', checksHtml(abc) + copiesHtml(abc, example));
+  // numbered here, not in drawnAbc, so the excerpts in a procedure keep no numbers of their own
+  const drawn = withBarNumbers(drawnAbc(abc, example));
   if (!example.icf) {
-    const drawn = drawnAbc(abc, example);
     relabelSystems(wrap, showWithAudio(wrap, drawn, abc, playbackOf(example)), drawn, example);
     return;
   }
-  const drawn = drawnAbc(abc, example);
   showWithAudio(wrap, drawn, abc, { ...playbackOf(example), silentVoice: voiceIds(drawn).length - 1 });
 }
 
