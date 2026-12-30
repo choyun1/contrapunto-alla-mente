@@ -3,6 +3,10 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## Not yet merged
+
+- **Ficta, canon at the 5th (PR #82):** a new section on hexachords and mutation: the starting hexachords of P and R, and a table of the four mutations with the ficta each brings.
+
 ## 2026-12-30
 
 - **Site text** (working-rules audit): every page footer says the site was
