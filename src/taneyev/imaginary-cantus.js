@@ -16,7 +16,7 @@
 //      both voices of the canon.
 //   3. The interval between the two copies of the cantus (the "guide
 //      interval") is the vertical shift Jv that bar must be written in. A
-//      unison guide is simple counterpoint; an octave, 10th or 12th is
+//      unison guide is simple counterpoint; an octave, 10th, or 12th is
 //      textbook invertible counterpoint; a 2nd or 7th leaves almost no notes.
 //
 // The guide interval is just the cantus in canon with itself, so it comes

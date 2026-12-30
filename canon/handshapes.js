@@ -43,8 +43,8 @@ function canonKeyboard(from, entry) {
 function drawChords(box, from, entry) {
   const hand = handMoves(from, entry).map((m) => m.step);
   const stacked = stackedChord(from, entry);
-  box.innerHTML = `<figure><div class="chord-score"></div><figcaption>Under the hand</figcaption></figure>
-    <figure><div class="chord-score"></div><figcaption>Stacked in thirds: <b>${chordSymbol(stacked)}</b></figcaption></figure>`;
+  box.innerHTML = `<figure><div class="chord-score"></div><figcaption>This chord holds the notes under the hand.</figcaption></figure>
+    <figure><div class="chord-score"></div><figcaption>The same note names stacked in thirds make <b>${chordSymbol(stacked)}</b>.</figcaption></figure>`;
   const [handBox, stackBox] = box.querySelectorAll('.chord-score');
   drawSmall(handBox, chordTune(hand, { clef: clefFor(hand) }), CHORD_WIDTH);
   drawSmall(stackBox, chordTune(stacked, { clef: clefFor(stacked) }), CHORD_WIDTH);

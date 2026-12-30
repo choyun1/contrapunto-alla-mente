@@ -143,7 +143,7 @@ function onlyVoices(voices, ids) {
  */
 export const dissonancesOf = (abc, ids) => worthShowing(dissonances(onlyVoices(timelines(abc), ids)));
 
-/** The parallel unisons, octaves and 5ths to list under an example (src/taneyev/parallels.js); `ids` as for dissonancesOf. */
+/** The parallel unisons, octaves, and 5ths to list under an example (src/taneyev/parallels.js); `ids` as for dissonancesOf. */
 export const parallelsOf = (abc, ids) => parallels(onlyVoices(timelines(abc), ids));
 
 /** The abc with each voice's |: … :| repeat written out `times` times, for playback (abcjs plays a repeat twice). */

@@ -15,7 +15,7 @@
 // Why there are always four note names: the voices sound n = entry − span
 // (canon.js), and up to octaves the consonances are four names (unison, 3rd,
 // 5th, 6th). The allowed spans are that set turned upside down and moved, which
-// keeps its size. At the unison the two sides share unison, 3rd and 6th
+// keeps its size. At the unison the two sides share unison, 3rd, and 6th
 // (inversion at the octave swaps 3rd and 6th) and differ in the 5th, so there
 // are five names: every name except a step away.
 //

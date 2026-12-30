@@ -31,7 +31,7 @@
 </nav>
 <h1>Three-voice shifts</h1>
 <p class="lead">J<sub>v</sub> is a vertical shift: how far one voice of a pair moves against the other, in steps (negative: the voices cross; see the <a href="charts.html">consonance charts</a>). With three voices every pair has its own J<sub>v</sub>, each measured against how that pair sounded in the original, and the pairs add up: J<sub>v</sub>(upper, lower) = J<sub>v</sub>(upper, middle) + J<sub>v</sub>(middle, lower). Pick the total shift, J<sub>v</sub>(upper, lower), to see every way the middle voice can split it. Click a row to hear that split and see its three charts. Intervals are zero-indexed (octave 7, 10th 9, 12th 11).</p>
-<p class="note see-notebook">Worked examples in the notebook: <a href="../notebook/#invertible">invertible counterpoint over a cantus</a>, three staves of which two sound at a time, and <a href="../notebook/#two-answers">one proposta with two answers</a>.</p>
+<p class="note see-notebook">The Notebook has worked examples of <a href="../notebook/#invertible">invertible counterpoint over a cantus</a>, on three staves of which two sound at a time, and of <a href="../notebook/#two-answers">one proposta with two answers</a>.</p>
 </header>
 <form id="total-pick" aria-label="Pick the total shift"></form>
 <form id="start-pick" class="controls" aria-label="Pick the starting note">
@@ -52,7 +52,7 @@
 <li><b>Fixed consonances</b> The intervals 0–9 that stay consonant under that pair’s shift.</li>
 <li><b>Example</b> <span class="kind-tag first">first species</span> a four-bar example note against note. <span class="kind-tag mixed">mixed species</span> strict first species has none, but suspensions and passing tones open one up. <span class="kind-none">none</span>: no four-bar example on this starting note.</li>
 </ul></section>
-<section class="chart" aria-label="Three-voice example"><h2>Hear the split in three voices</h2><div class="examples" id="demo"></div></section>
+<section class="chart" aria-label="Three-voice example"><h2>A four-bar example in three voices</h2><div class="examples" id="demo"></div></section>
 <div id="pair-charts" style="display:grid;gap:28px"></div>
 <details class="chart survey" id="survey"><summary>Answer key: every split with an example</summary><p class="note">Every split of every total J<sub>v</sub> that has a four-bar example from this starting note. Click one to hear it.</p><div class="scroll survey-body"></div></details>
 <p class="foot">Each inner pair is checked against its own chart, and the outer pair against the chart for the total. Source: [Taneyev 1909/1962], the chapters on three-voice shifting (section numbers not yet checked); full reference on the <a href="../intro/#sources-h">introduction</a>; the charts come from the same rules as the <a href="charts.html">consonance charts</a>.</p>

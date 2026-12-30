@@ -25,17 +25,17 @@ export const COMMON_SHIFTS = [0, -7, -9, -11];
  * `order` is null for 0 and −14, which he does not practice as separate kinds.
  */
 export const BOOK_SHIFTS = [
-  { jv: 0, order: null, note: 'The reference marks that every other chart is built from.' },
-  { jv: -7, order: 6, note: 'The textbook case.' },
+  { jv: 0, order: null, note: 'This chart holds the reference marks that every other chart is built from.' },
+  { jv: -7, order: 6, note: 'This is the textbook case.' },
   { jv: -14, order: null, note: 'The same as −7 up to the 10th. It differs at the 11th and 12th (10 and 11): at −7 a 12th becomes a 5th, at −14 it becomes a 4th. Use it when the voices sit more than an octave apart, as in Bach’s keyboard openings.' },
-  { jv: -11, order: 3, note: 'Taneyev’s most important kind.' },
-  { jv: -9, order: 2, note: 'Without suspensions or similar motion.' },
+  { jv: -11, order: 3, note: 'Taneyev treats this as the most important kind of shift.' },
+  { jv: -9, order: 2, note: 'It is written without suspensions or similar motion.' },
   { jv: -4, order: 4, note: '' },
   { jv: -2, order: 7, note: '' },
   { jv: 3, order: 5, note: 'Voices move apart without crossing.' },
   { jv: 5, order: 8, note: '' },
   { jv: -12, order: 9, note: '' },
-  { jv: -13, order: 10, note: 'Rare in real music.' },
+  { jv: -13, order: 10, note: 'It is rare in real music.' },
 ];
 
 const ORDINALS = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
@@ -74,7 +74,7 @@ export function shiftTitle(jv) {
 /** A sentence about the shift: Taneyev's note and practice order, or that it is outside the book. */
 export function shiftNote(jv) {
   const entry = bookEntry(jv);
-  if (!entry) return 'Not one of the shifts Taneyev works through; generated from the same rules.';
-  const order = entry.order ? `${ORDINALS[entry.order]} in Taneyev’s practice order.` : '';
+  if (!entry) return 'Taneyev does not work through this shift; its chart is generated from the same rules.';
+  const order = entry.order ? `It is ${ORDINALS[entry.order].toLowerCase()} in Taneyev’s practice order.` : '';
   return [entry.note, order].filter(Boolean).join(' ');
 }

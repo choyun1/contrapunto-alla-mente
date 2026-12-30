@@ -12,7 +12,7 @@ export const WIP_SECTIONS = [
   {
     id: 'sketches',
     title: 'Sketches',
-    intro: 'Pieces that were started and not finished.',
+    intro: 'This section holds pieces that were started and not finished.',
     procedure: [],
     examples: [
       {

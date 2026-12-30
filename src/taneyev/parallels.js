@@ -1,5 +1,5 @@
 // Consecutive perfect intervals between two florid voices: parallel unisons,
-// octaves and 5ths (simple or compound) from one attack to the next while
+// octaves, and 5ths (simple or compound) from one attack to the next while
 // both voices move. The rule is Fux's, as in src/taneyev/motion.js
 // (isForbiddenMove): a perfect consonance may not follow another of the same
 // size when both voices move, even in contrary motion. Here it is applied to
