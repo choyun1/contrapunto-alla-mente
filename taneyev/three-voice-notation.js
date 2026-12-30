@@ -20,6 +20,7 @@ const VOICES = [
 /** A whole bar (4 beats) of silence between the original and the shifted version. */
 const BAR_REST = { upper: null, middle: null, lower: null };
 
+/** A shift as a signed staff label, with a true minus sign: +2, −7. */
 const minus = (n) => (n < 0 ? `−${-n}` : `+${n}`);
 
 /** Returns the caption: how far each voice moves in the shifted version. */

@@ -6,10 +6,15 @@ import { renderNotation } from './notation.js';
 import { selfQuestions } from '../src/taneyev/self-questions.js';
 import { chart, baseMarks, isPerfect, intervalName, forbidsSimilarMotion, parallelSurvives } from '../src/taneyev/rules.js';
 
+/** A number with a true minus sign (−7, not -7). */
 const fmt = (n) => (n < 0 ? `−${-n}` : String(n));
+/** A shift as a signed label: +2, 0, −11. */
 export const sign = (jv) => (jv > 0 ? `+${jv}` : fmt(jv));
+/** The anchor id of a shift's chart card: jvm11 for −11, jvp2 for +2. */
 export const slug = (jv) => `jv${jv < 0 ? 'm' : 'p'}${Math.abs(jv)}`;
+/** An interval number for a chart row, in bold when it is a perfect interval. */
 const num = (i) => (isPerfect(i) ? `<b>${fmt(i)}</b>` : fmt(i));
+/** A row's cells: one <td> per value, all with class `cls`. */
 const tds = (xs, cls) => xs.map((x) => `<td class="${cls}">${x}</td>`).join('');
 /** Returns the chart's formula, e.g. "n = m + Jv = m − 7" (zero-indexed intervals; Taneyev's basic formula, § to check against the book). */
 function formula(jv) {
@@ -23,6 +28,7 @@ function askYourself(jv) {
   const items = selfQuestions(jv).map((q) => `<li><b>${q.question}</b> ${q.answer}</li>`);
   return items.length ? `<div class="ask"><h3>Ask yourself</h3><ul>${items.join('')}</ul></div>` : '';
 }
+/** A yes/no cell, colored by its answer. */
 const yn = (b) => `<span class="${b ? 'yes' : 'no'}">${b ? 'yes' : 'no'}</span>`;
 
 /**
