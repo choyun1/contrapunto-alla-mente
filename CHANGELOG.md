@@ -3,6 +3,10 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## Not yet merged
+
+- **Notebook and WIP, R's copies (PR #85):** each canon at the 4th, 5th or 12th gets a closed list of which notes R copies exactly and which in key. The infinite canons' intro and step 3 are reworded in Hatfield's terms (a returning subject, a second-order canon); no notes changed.
+
 ## 2026-12-30
 
 - **Site text** (working-rules audit): every page footer says the site was

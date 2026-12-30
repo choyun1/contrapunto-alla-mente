@@ -168,7 +168,7 @@ export const SECTIONS = [
         { file: 'ic25a-infinite-canon-octave.abc', bars: [1, 3], color: [['P', 1, 'a'], ['R', 2, 'a'], ['P', 2, 'b'], ['R', 3, 'b']] }),
       step('Steer P back to its own first bar. That bar is the last one before the repeat, and from then on the bars between go round, with R going round behind them.',
         { file: 'ic25a-infinite-canon-octave.abc', bars: [1, 4], color: [['P', 1, 'a'], ['P', 4, 'a']], labels: { P: { 1: 'bar 1', 4: 'bar 1 again' } } }),
-      step('Bar 1 is now a returning subject. In R it sits under P’s bar 2; back in P, before the repeat, it sits over R’s copy of bar 3. So the bar before the return must fit both the sounding R and the bar 1 about to come back (Hatfield, <i>Art of Canon</i> VI, 03:05). P returns two bars after R played that bar, not one, so in Hatfield’s terms this is a canon of the second order: there is no single J<sub>v</sub> to check, only these two pairs.',
+      step('Bar 1 is now a returning subject. In R it sits under P’s bar 2; back in P, before the repeat, it sits over R’s copy of bar 3. So the bar before the return must fit both the sounding R and the bar 1 about to come back [Hatfield 2026, VI, 03:05]. P returns two bars after R played that bar, not one, so in Hatfield’s terms this is a canon of the second order: there is no single J<sub>v</sub> to check, only these two pairs.',
         { file: 'ic25a-infinite-canon-octave.abc', bars: [2, 4], color: [['R', 2, 'a'], ['P', 4, 'a']], labels: { R: { 2: 'bar 1 below' }, P: { 4: 'bar 1 above' } } }),
       step('To stop, leave the loop at the end of a round and end both voices on a consonance, here whole notes on the third and the tonic.',
         { file: 'ic25a-infinite-canon-octave.abc', bars: [4, 5] }),
