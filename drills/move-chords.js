@@ -107,8 +107,8 @@ function drawAnswer() {
   const hand = handMoves(prompt.from, prompt.entry).map((move) => move.step);
   const stacked = stackedChord(prompt.from, prompt.entry);
   const box = document.getElementById('answer');
-  box.innerHTML = `<figure><div class="chord-score"></div><figcaption>Under the hand</figcaption></figure>
-    <figure><div class="chord-score"></div><figcaption>Stacked in thirds: <b>${symbolInKey(stacked)}</b></figcaption></figure>`;
+  box.innerHTML = `<figure><div class="chord-score"></div><figcaption>This chord holds the notes under the hand.</figcaption></figure>
+    <figure><div class="chord-score"></div><figcaption>The same note names stacked in thirds make <b>${symbolInKey(stacked)}</b>.</figcaption></figure>`;
   const clef = (steps) => (Math.min(...steps) < MIDDLE_C - 3 ? 'bass' : 'treble');
   const [handBox, stackBox] = box.querySelectorAll('.chord-score');
   const { steps: moved, abc: key } = signature();

@@ -3,6 +3,25 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## 2026-12-30 (evening)
+
+- **Site text, plain-text and Oxford-comma rules** (items 1–47 of the
+  plain-text review page): wording only, on all 18 pages and the README; no
+  notes, checks, or playback changed. Headings that were catchy phrases or
+  "X: Y" pairs now say what the section covers (home, models, three-voice,
+  canon proposta, handshapes, canon over a CF, ficta, and two drills).
+  Fragments, "Top: … Bottom: …" captions, and colon tails are now full
+  sentences, including the home page's link lines and Planned list (which the
+  README Roadmap matches), the chart notes for each shift, the handshape
+  captions, the Bathe wheel key and cell lines, the ficta checklist, and the
+  drills' background lines. Every Notebook and WIP caption now opens with a
+  sentence, "This example is from IC p. N, where the note beside it reads
+  …", in place of the bare page reference. The home Drills section drops its
+  four "In progress" badges, since its opening says it once. Lists of three
+  or more take the Oxford comma, including the "Parallel unisons, octaves, and
+  5ths" counter under every example. On the Intro page, only the opening
+  sentence, the glossary lead-in, and four commas changed.
+
 ## 2026-12-30 (later)
 
 From six pull requests merged the same afternoon (#71, #81–#85).

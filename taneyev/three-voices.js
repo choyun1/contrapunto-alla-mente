@@ -64,7 +64,7 @@ function showSplit(split, index) {
   chartsBox.innerHTML = [
     renderChart(upperMiddle, 'Upper and middle voices', 'Write the upper voice against the middle by this chart.', { id: 'pair-upper-middle' }),
     renderChart(middleLower, 'Middle and lower voices', 'Write the middle voice against the lower by this chart.', { id: 'pair-middle-lower' }),
-    renderChart(upperLower, 'Upper and lower voices', 'The outer pair, at the total shift.', { id: 'pair-upper-lower' }),
+    renderChart(upperLower, 'Upper and lower voices', 'This chart is for the outer pair, at the total shift.', { id: 'pair-upper-lower' }),
   ].join('');
   wireNotation(chartsBox);
   renderThreeVoiceExample(document.getElementById('demo'), split, lookup(split));

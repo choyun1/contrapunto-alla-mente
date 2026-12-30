@@ -65,9 +65,9 @@ export function mountWheel(root) {
   const buttons = [0, 1, 2, 3, 4, 5, 6].map((jv) => `<button type="button" data-jv="${jv}">${sign(jv)}</button>`).join(' ');
   root.innerHTML = `${svg()}<div class="wh-side"><div class="actions" aria-label="Jv">J<sub>v</sub> ${buttons}</div>
     <p class="note wh-caption" aria-live="polite"></p>
-    <p class="note"><span class="wh-key-in">●</span> consonant above the plain song (<i>m</i>);
-    <span class="wh-key-out">○</span> still consonant after the shift (<i>m</i> + J<sub>v</sub>);
-    <span class="wh-key-both">green</span>: both, the cell.</p></div>`;
+    <p class="note">A filled dot (<span class="wh-key-in">●</span>) marks an interval <i>m</i> that is consonant above the plain song,
+    and a hollow dot (<span class="wh-key-out">○</span>) one that is still consonant after the shift (<i>m</i> + J<sub>v</sub>).
+    <span class="wh-key-both">Green</span> marks both, which is Bathe’s cell.</p></div>`;
   root.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-jv]');
     if (button) show(root, Number(button.dataset.jv));

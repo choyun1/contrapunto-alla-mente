@@ -88,7 +88,7 @@ function drawGraph(ctx, project, pal, picks, onPage) {
  * Returns { highlight(jv) }, which picks that shift's dot as the first pick.
  */
 export function renderCayley(box, jvs, href, { bare = false } = {}) {
-  const help = bare ? '' : `<p class="model-note">Top ring: the seven shifts with the voices in order. Bottom ring: the seven inversions.
+  const help = bare ? '' : `<p class="model-note">The top ring holds the seven shifts with the voices in order, and the bottom ring holds the seven inversions.
     Solid lines are one step of shift; dashed lines are the octave flip. The number on each dot is how many of
     the four consonances that shift keeps; filled dots hold shifts Taneyev works through. Drag to turn. Tap a dot, then
     another, to see what the two make together.</p>`;

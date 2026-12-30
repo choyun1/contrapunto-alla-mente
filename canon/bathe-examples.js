@@ -40,8 +40,9 @@ function placeAbc(place, move) {
 function workedLine(place, move) {
   const worked = batheWorked(place + 1, upward(move));
   const parts = worked.map((w) => `<span class="bathe-try ${w.fits ? 'yes' : 'no'}">P ${w.leader} → R ${w.follower} ${w.fits ? '✓' : '✗'}</span>`);
-  const cell = worked.filter((w) => w.fits).map((w) => w.leader).join(' ') || 'nothing';
-  return `<div class="bathe-tries">${parts.join('')}</div><p class="note">Bathe’s cell: <b>${cell}</b></p>`;
+  const cell = worked.filter((w) => w.fits).map((w) => w.leader).join(' ');
+  const sentence = cell ? `Bathe’s cell here is <b>${cell}</b>.` : 'Bathe’s cell here is empty.';
+  return `<div class="bathe-tries">${parts.join('')}</div><p class="note">${sentence}</p>`;
 }
 
 /** Draws every place for one move of the plain song into `box`, one small card per place. */

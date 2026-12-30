@@ -20,9 +20,26 @@ async function load(file) {
   return response.text();
 }
 
-/** The caption under a score: the source page, Cho's note, then any reading notes. */
+/**
+ * The quotations a note opens with ('“Cadence.”', or '“A.” and “B.”'), or ''
+ * when it opens with the transcriber's own words.
+ */
+function openingQuotes(note) {
+  const match = note.match(/^(“[^”]*”)(\s*(and\s+)?“[^”]*”)*/);
+  return match ? match[0] : '';
+}
+
+/**
+ * The caption under a score as full sentences: where the example comes from,
+ * what Cho wrote beside it, then the rest of the note and any reading notes.
+ */
 function captionOf(example) {
-  const parts = [`<b>${example.source}.</b> ${example.note}`];
+  const quotes = openingQuotes(example.note);
+  const rest = example.note.slice(quotes.length).trim();
+  const from = quotes
+    ? `This example is from <b>${example.source}</b>, where the note beside it reads ${quotes}`
+    : `This example is from <b>${example.source}</b>.`;
+  const parts = [rest ? `${from} ${rest}` : from];
   if (example.caption) parts.push(`<i>${example.caption}</i>`);
   return parts.join(' ');
 }
@@ -62,14 +79,14 @@ function dissonanceList(abc, ids, label) {
 export const exampleId = (example) => example.file.replace(/\.abc$/, '');
 
 /**
- * A closed list of the example's parallel unisons, octaves and 5ths
+ * A closed list of the example's parallel unisons, octaves, and 5ths
  * (src/taneyev/parallels.js), limited to some voices like dissonanceList.
  */
 function parallelList(abc, ids, label) {
   const list = parallelsOf(abc, ids);
   const items = list.map((p) => `<li>${whereText(p.start)}: ${p.voices.join(' and ')}, ${intervalName(p.steps)}</li>`).join('');
   const which = label ? ` (${label})` : '';
-  return `<details class="notation"><summary>Parallel unisons, octaves and 5ths${which}: ${list.length}</summary>`
+  return `<details class="notation"><summary>Parallel unisons, octaves, and 5ths${which}: ${list.length}</summary>`
     + `<ul class="dissonances">${items}</ul></details>`;
 }
 

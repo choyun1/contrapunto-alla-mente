@@ -38,8 +38,8 @@ test('titles name the interval of inversion, zero-indexed (−11 is the 12th, �
 });
 
 test('notes say when a shift is outside the book', () => {
-  assert.match(shiftNote(-11), /Third in Taneyev’s practice order/);
-  assert.match(shiftNote(-8), /Not one of the shifts Taneyev works through/);
+  assert.match(shiftNote(-11), /It is third in Taneyev’s practice order/);
+  assert.match(shiftNote(-8), /Taneyev does not work through this shift/);
 });
 
 test('interval names past the 15th take the right ordinal (zero-indexed: 20 is the 21st)', () => {

@@ -57,7 +57,7 @@ export const SECTIONS = [
   {
     id: 'two-voice-canons',
     title: 'Two-part canons',
-    intro: 'The simplest: a proposta (P) and its risposta (R), with no cantus. R copies P one delay later, '
+    intro: 'The simplest kind has a proposta (P) and its risposta (R), with no cantus. R copies P one delay later, '
       + 'moved by the interval of entry.',
     procedure: [
       step('Choose the interval of entry and the delay. Intervals are zero-indexed: a 5th is 4, an octave 7, a 12th 11, negative when R is below.',
@@ -104,7 +104,7 @@ export const SECTIONS = [
         source: 'IC p. 19, second system',
         note: '“w/ ficta.” P leads in the alto clef and R answers a 5th above; the B♭s are the ficta. '
           + 'P drops to the low C for the last bar while R answers it. '
-          + 'R copies in key by default (<a href="../canon/ficta.html#spiral-h">the spiral, and two ways out</a>): '
+          + 'R copies in key by default (see <a href="../canon/ficta.html#spiral-h">why exact copies keep adding sharps</a>): '
           + 'P’s B♮ comes back as F♮, not F♯, so in bar 2 R’s F is a diminished 5th against P’s B, a passing liberty; '
           + 'an F♯ there would pull R toward G just before bar 4. Bar 4 is a deliberate turn to the flat side: both voices take B♭ (a C7 sound) and land in F. '
           + 'P’s leap to B♭ on beat 2, against R’s held E, is a liberty in strict style, though the B♭ falls to A as a 7th would.',
@@ -264,7 +264,7 @@ export const SECTIONS = [
       step('Write P so that it works as a canon at both intervals: at the 5th above and at the octave below.',
         { file: 'ic21-canon-5th-and-octave.abc', bars: [1, 3], color: [['P', 1, 'a'], ['R', 2, 'a'], ['R8', 2, 'a'], ['P', 2, 'b'], ['R', 3, 'b'], ['R8', 3, 'b']], labels: { R: { 2: 'a 5th above' }, R8: { 2: 'an octave below' } } }),
       step('List P’s allowed moves for each answer, side by side, and keep only the notes in both, as in the margin of IC p. 21 (“5 over 8: C → three-note chord”). Each row is the notes P may reach one delay later from C. '
-        + 'With R a 5th above and R8 an octave below, that leaves C, E and G: P may repeat its note, go a 3rd up or a 6th down, or a 5th up or a 4th down. The margin’s other chord, “8 over 5”, is the answers swapped (an octave above, a 5th below), which leaves C, A and F instead.',
+        + 'With R a 5th above and R8 an octave below, that leaves C, E, and G: P may repeat its note, go a 3rd up or a 6th down, or a 5th up or a 4th down. The margin’s other chord, “8 over 5”, is the answers swapped (an octave above, a 5th below), which leaves C, A and F instead.',
         null,
         [{ title: '5 over 8 (this canon)', answers: [{ label: 'R a 5th above', entry: 4 }, { label: 'R8 an octave below', entry: -7 }] },
           { title: '8 over 5', answers: [{ label: 'an octave above', entry: 7 }, { label: 'a 5th below', entry: -4 }] }]),
@@ -287,7 +287,7 @@ export const SECTIONS = [
   {
     id: 'canon-over-cantus',
     title: 'Canons over a cantus firmus, with the imaginary cantus',
-    intro: 'The hardest here: a two-part canon over a cantus firmus, written with the imaginary cantus (ICF) of the '
+    intro: 'The hardest kind here is a two-part canon over a cantus firmus, written with the imaginary cantus (ICF) of the '
       + '<a href="../canon/over-cantus.html">Canon over a CF</a> page. The gray ICF staff is drawn but not played. '
       + 'It is worked out from the cantus here, so it can sit an octave or two away from where it is on paper.',
     diagram: 'icf',
@@ -302,7 +302,7 @@ export const SECTIONS = [
         + 'The labels here are Bathe’s cells, counted from 1 as he prints them, and each of P’s downbeats is in its cell. <a href="../canon/bathe.html">Bathe’s table</a> has every cell, in his numbers and as Taneyev’s J<sub>v</sub>. '
         + 'With the cantus between the voices, as on IC p. 7, the table no longer applies, and the ICF does the same work.',
         { file: 'ic05a-canon-5th-above.abc', bars: [4, 6], voices: ['R', 'P', 'CF'], labels: { P: { 4: 'Bathe: 3 5', 5: '1 3 5', 6: '6' } } }),
-      step('Bellermann’s rule: every two-voice pair must work. With the ICF there are four voices and six pairs, but only the three with P are checked, as P is written: P + CF, P + R and P + ICF. '
+      step('Bellermann’s rule: every two-voice pair must work. With the ICF there are four voices and six pairs, but only the three with P are checked, as P is written: P + CF, P + R, and P + ICF. '
         + 'Of the other three, only R + CF sounds, and it is P + ICF again, a bar later and a 5th up, so it is already right. R + ICF and CF + ICF need no check: the ICF is silent, so they are never heard. '
         + 'The diagram below shows it bar by bar. WIP p. 11 makes the same point for a canon with three risposte, one of them imaginary: “Check: P + R1, P + R2, P + R3 … ⇒ R1 + R2 is guaranteed!”'),
       step('When the cantus ends, or the canon can go no further, leave it for a free cadence.',
@@ -314,7 +314,7 @@ export const SECTIONS = [
         title: 'Canon at the 5th above, delay of one bar',
         source: 'IC p. 5, top',
         note: '“CF + 2 part canon.” The ICF is a 5th below, “since R follows 5th above.” '
-          + 'Check P + CF, P + R and P + ICF; P + ICF never sounds but guarantees R + CF.',
+          + 'Check P + CF, P + R, and P + ICF; P + ICF never sounds but guarantees R + CF.',
         canon: canon(4, 1, [1, 5]),
         icf: true,
       },
