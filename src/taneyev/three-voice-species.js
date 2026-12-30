@@ -48,7 +48,9 @@ const TEXTURES = Object.values(RHYTHM)
   .flatMap((upper) => Object.values(RHYTHM).map((middle) => ({ upper, middle, lower: RHYTHM.WHOLE })))
   .filter((t) => t.upper !== RHYTHM.WHOLE || t.middle !== RHYTHM.WHOLE);
 
+/** Is a half-note beat the second of its bar? Beats count half notes from 0, two to a bar. */
 const isUpbeat = (beat) => beat % 2 === 1;
+/** The bar (from 0) that a half-note beat falls in. */
 const barOf = (beat) => Math.floor(beat / 2);
 
 /** Does a voice with this rhythm sing a new note on this beat? */

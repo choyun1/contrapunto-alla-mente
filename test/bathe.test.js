@@ -5,7 +5,7 @@ import {
   upward, followerEntry, coursesHolding, wheel,
 } from '../src/taneyev/bathe.js';
 import { moveChord } from '../src/taneyev/canon.js';
-import { chart } from '../src/taneyev/rules.js';
+import { chart, fixedConsonances } from '../src/taneyev/rules.js';
 
 // Bathe counts 1-indexed (unison 1, 5th 5); the guide interval is zero-indexed.
 
@@ -100,4 +100,10 @@ test('Cho’s 0–6 wheel (IC p. 27): the consonances are 0 2 4 5, and the corne
 
 test('the wheel’s outer ring is the consonance set turned back by Jv: at +3 it holds 1 2 4 6', () => {
   assert.deepEqual(wheel(3).filter((c) => c.shifted).map((c) => c.m), [1, 2, 4, 6]);
+});
+
+test('each Bathe cell (course 1) is the fixed consonances of the chart for its guide interval, Jv 0 to +6', () => {
+  for (let jv = 0; jv <= 6; jv++) {
+    assert.deepEqual(batheCell(jv + 1, 1), fixedConsonances(jv, 6).map((m) => m + 1));
+  }
 });

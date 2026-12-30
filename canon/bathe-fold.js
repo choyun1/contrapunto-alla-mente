@@ -4,8 +4,9 @@
 // motion). Display only: the cells and their Jv come from src/taneyev/bathe.js.
 // Bathe's numbers are 1-indexed; Jv is zero-indexed.
 
-import { PLACES, COURSES, batheTable, batheGuide, batheCell } from '../src/taneyev/bathe.js';
+import { PLACES, COURSES, batheTable, batheGuide } from '../src/taneyev/bathe.js';
 import { sign } from '../taneyev/chart-card.js';
+import { fixedConsonances } from '../src/taneyev/rules.js';
 
 const W = 62; // a cell's width, px
 const H = 30; // a cell's height, px
@@ -36,7 +37,7 @@ function placeAt(stage, row, col, jv) {
 
 /** Taneyev's reading of one row, zero-indexed: each m that stays consonant, as m → m + Jv. */
 function taneyevText(jv) {
-  const fits = batheCell(jv + 1, 1).map((leader) => leader - 1);
+  const fits = fixedConsonances(jv, 6);
   return `m → n: ${fits.map((m) => `${m} → ${m + jv}`).join(', ')}`;
 }
 

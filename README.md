@@ -32,7 +32,7 @@ It starts with Sergei Taneyev's vertical-shifting counterpoint, the method of hi
 
 - **Drills.** Practice at the keyboard with live feedback. **Move chords**: the site names a canon and the risposta's note, and you play every note the proposta may move to, timed, with the ones you miss coming back more often. **Lead the canon**: you improvise the proposta and the site plays it back as the risposta, marking each note as it sounds. **Follow the leader**: the site plays a fresh first-species proposta and you play (or sing) the risposta. Play on the on-screen keys, the computer keyboard (one octave per row of letters) or a MIDI keyboard, either waiting for each note or on a beat.
 - **Notebook.** Worked examples from Cho's handwritten counterpoint notebooks, notated and played back, each with its notebook page and the note written beside it. Sections run from the simplest to the hardest: two-part canons, infinite canons, invertible counterpoint over a cantus, one proposta with two answers, and canons over a cantus firmus with the imaginary cantus (drawn in gray, not played). Each section has a procedure with short excerpts, and the scores mark where a canon goes free or cadences.
-- **Bathe's canon table (c. 1596).** William Bathe's lookup table for two parts in one over a plain song, notated row by row and folded, step by step, into the seven Taneyev shifts it really is.
+- **Bathe's canon table (c. 1596).** William Bathe's lookup table for two parts in one over a plain song, notated row by row and folded, step by step, into seven Taneyev shifts, one per row.
 
 See the [Roadmap](#roadmap) for what comes next.
 
@@ -62,13 +62,22 @@ Intervals are zero-indexed, as Taneyev numbers them: unison 0, 2nd 1, 3rd 2, 5th
 | `src/taneyev/examples.js` | Builds the generated examples (interval strips, parallel chains) from the rules core. |
 | `src/taneyev/motion.js` | Motion between two dyads (similar, contrary, oblique) and which moves survive a shift (Fux; §101). |
 | `src/taneyev/first-species.js` | Finds a four-bar first-species phrase for a shift that is correct both before and after it. |
+| `src/taneyev/dissonance.js` | Dissonance under a vertical shift: which suspensions and passing tones stay correct in both versions. |
+| `src/taneyev/symmetry.js` | The shifts as symmetries of a heptagon (the group D7), for the 3D models and the Cayley graph. |
+| `src/taneyev/three-voice-chords.js`, `three-voice-species.js`, `three-voice-pick.js` | Three-voice chords and how they move, the mixed-species search, and which example the three-voice page shows for a split. |
+| `src/taneyev/canon-examples.js` | Generated first-species canons, one per interval of entrance, for the canon proposta page. |
+| `src/taneyev/canon-spans.js` | Where a Notebook canon is strict or free, and the imaginary cantus under it. |
+| `src/taneyev/bathe.js` | Bathe's canon table: his places and courses, each cell, and how it maps onto Taneyev's shifts. |
 | `src/notation/note-entry.js`, `src/notation/staff-click.js` | MuseScore-style note entry: which key does what, the nearest octave for a typed letter, and where on a drawn staff a click landed. |
 | `src/input/`, `src/audio/tone.js`, `src/drills/` | The drills' plumbing: notes from computer keys, clicks and MIDI (`key-map.js`, `listen.js`), short Web Audio tones, a run beat by beat (`run.js`) and a deck that favors what you miss (`deck.js`). No theory. |
+| `src/notation/playback.js`, `sustain.js`, `fade-out.js`, `final-chord.js`, `breaths.js`, `ritardando.js`, `clefs.js` | Drawing and playing examples with abcjs, and the playback shaping: long notes looped, the ending faded, a shared final chord, breaths and ritardandos, and clefs that avoid ledger lines. |
+| `src/ui/page-contents.js`, `src/ui/sub-nav.js` | The "On this page" contents panel and the notch on a section's tab tray. |
+| `scripts/`, `data/` | Scripts run by hand: `build-survey.js` writes `data/three-voice-survey.json` (the three-voice page's answer key), `favicon-png.js` draws the PNG icons. |
 | `src/notation/range.js` | Moves a generated example by whole octaves into singing range (F2 to G5), keeping every interval. |
 | `src/notation/`, `src/common/diatonic.js` | Turn diatonic pitches into abc notation, which the pages draw and play with [abcjs](https://www.abcjs.net/) (loaded from a CDN, pinned to 6.4.4). |
-| `taneyev/` | The consonance charts page and the three-voice shifts page. `chart-card.js` draws one chart card for both. |
+| `taneyev/` | The consonance charts page, the three-voice shifts page and the guide to the 3D models. `chart-card.js` draws one chart card for both; `notation.js` and `three-voice-notation.js` draw their examples; `shift-model.js` (coin and helix), `cayley.js` (Cayley graph), `model-dock.js` (the docked model on the charts page) and `models.js` (the guide page) draw the 3D models; `split-survey.js` lists the three-voice answer key. |
 | `canon/` | The canon pages: `proposta.html` (proposta tables and checker), `handshapes.html` (the moves as hand shapes and chords, on the keyboard from `src/ui/keyboard.js`) and `over-cantus.html` (canon over a cantus firmus: `over-cantus.js` runs it, `over-cantus-score.js` draws the editable score, `over-cantus-entry.js` handles the entry cursor, `over-cantus-table.js` the guide table), `ficta.html` (hexachords, mi–fa and the rules for ficta, static prose with links to the notebook) and `bathe.html` (William Bathe’s canon table of c. 1596, in his numbers and as Taneyev shifts; `bathe.js` draws it from `src/taneyev/bathe.js`, `bathe-examples.js` notates one row, `bathe-fold.js` animates the fold into Taneyev’s rows). `names.js` holds display names both use. |
-| `notebook/` | The notebook page: `examples/` holds one abc file per worked example, `examples.js` lists them with their source page and notes, `score.js` adds the imaginary cantus staff and builds what is heard for alternative staves (the upper pair, then the lower pair) and marks where each canon goes free or cadences, `icf-diagram.js` draws the imaginary-cantus diagram, `snippets.js` cuts the few bars that show each procedure step, `render.js` draws a section (scores, dissonance lists, procedure), and `notebook.js` draws the page with it, section by section from the simplest exercise to the hardest. |
+| `notebook/` | The notebook page: `examples/` holds one abc file per worked example, `examples.js` lists them with their source page and notes, `score.js` adds the imaginary cantus staff and builds what is heard for alternative staves (the upper pair, then the lower pair) and draws the marks where each canon goes free or cadences (computed in `src/taneyev/canon-spans.js`), `icf-diagram.js` draws the imaginary-cantus diagram, `snippets.js` cuts the few bars that show each procedure step, `render.js` draws a section (scores, dissonance lists, procedure), and `notebook.js` draws the page with it, section by section from the simplest exercise to the hardest. |
 | `wip/` | The work-in-progress page: `examples.js` lists the unfinished sketches, the reworks and the failed attempts (their abc files are in `notebook/examples/`), and `wip.js` draws them with `notebook/render.js`. |
 | `src/notation/abc-read.js` | Reads the small part of abc the notebook's hand-written examples use, key signature and accidentals included, for the tests, the dissonance list and adding a staff. |
 | `src/notation/beams.js` | Beams the notebook's eighths as engravers do in common time: by the beat, and four eighths across beats 1–2 or 3–4. The tests hold every example to it. |
@@ -90,14 +99,16 @@ See [AGENTS.md](AGENTS.md) for the code organization and style rules.
 
 ## Roadmap
 
-- **Tune screening.** Rank a tune's canon intervals and time distances by how hard their indices are, to find hymn tunes that take a canon well.
-- **More drills.** Counterpoint over a hymn tune (and hearing it shifted by J<sub>v</sub>), then a live canon over a hymn tune with imaginary-cantus hints, starting from standard Lutheran chorale tunes. Singing input through the microphone later.
-- **Reworks.** Cho's fixes for Notebook examples marked as not working (IC p. 19's last canon so far), on the WIP page, each linked to its original. IC p. 20's rework is the first.
-- **Notebook, IC p. 20.** The last page left to transcribe, once the scan can be read.
-- **Continue the proposta.** A drill built from the notebook canons: the site plays a few bars, you continue the proposta, and Cho's own continuation is the answer to compare with.
-- **Ficta in the move chords.** Flag the two B–F tritones Cho's paper chart marks (F♯ at the 2nd with the proposta on top, B♭ at the 4th with it below); the move chords are purely diatonic for now.
-- **Bathe's observations.** His six observations around the table (perfect intervals not to repeat, leader leaps to avoid) as checks on the canon over a CF page.
-- **Partimento.** Realizing unfigured and figured basses with the rule of the octave and the common schemata, as a section of its own beside Taneyev.
+The same list as the home page's Planned section. Each item's detail lives in its GitHub issue.
+
+- **Tune screening**: rank a tune's canon intervals and time distances by how hard their indices are, to find hymn tunes that take a canon well. ([#87](https://github.com/choyun1/contrapunto-alla-mente/issues/87))
+- **Drills over a hymn tune**: counterpoint over a chorale tune, heard shifted by J<sub>v</sub>, then a live canon over one with imaginary-cantus hints. ([#88](https://github.com/choyun1/contrapunto-alla-mente/issues/88), [#89](https://github.com/choyun1/contrapunto-alla-mente/issues/89))
+- **Continue the proposta**: a drill where the site plays the opening of a notebook canon and you continue the proposta. ([PR #71](https://github.com/choyun1/contrapunto-alla-mente/pull/71))
+- **Singing input**: sung notes through the microphone, for the drills. ([#90](https://github.com/choyun1/contrapunto-alla-mente/issues/90))
+- **Ficta in the move chords**: flag the two B–F tritones that the move chords now treat as diatonic. ([#91](https://github.com/choyun1/contrapunto-alla-mente/issues/91))
+- **Bathe's observations**: his six observations around the canon table, as checks on the canon over a CF page. ([#92](https://github.com/choyun1/contrapunto-alla-mente/issues/92))
+- **Notebook reworks**: fixes for Notebook examples marked as not working, on the WIP page. ([#94](https://github.com/choyun1/contrapunto-alla-mente/issues/94))
+- **Partimento**: realizing basses with the rule of the octave and the common schemata. ([#93](https://github.com/choyun1/contrapunto-alla-mente/issues/93))
 
 ## Sources, credits and license
 
