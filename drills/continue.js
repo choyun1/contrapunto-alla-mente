@@ -113,7 +113,7 @@ function drawKeys() {
 }
 
 /** Strip and score color class for a checked note, by its worst problem. */
-const KIND_OF = { miss: 'miss', check: 'check', pending: 'pending' };
+const KIND_OF = { miss: 'miss', check: 'check', pending: 'pending', mild: 'mild' };
 
 /** The strip of your notes so far, each with where it falls and its verdict. */
 function drawStrip() {
@@ -139,6 +139,7 @@ function drawProblems() {
     const where = `${whereName(writeWindow(drill, k).start)} (${spelledName(notes[k])})`;
     for (const text of result.misses) items.push(`<li class="miss">${where}: ${text}.</li>`);
     for (const text of result.checks) items.push(`<li class="check">${where}: check ${text}.</li>`);
+    for (const text of result.mild) items.push(`<li class="mild">${where}: mild, ${text}.</li>`);
     for (const text of result.pending) items.push(`<li class="pending">${where}: ${text} yet; it depends on the next note.</li>`);
   });
   document.getElementById('problems').innerHTML = items.reverse().join('');
@@ -183,7 +184,7 @@ function sourceHtml() {
 function doneText() {
   const { steps, results } = state;
   const count = (kind) => results.filter((result) => worstOf(result) === kind).length;
-  return `Done: ${count(null)} of ${steps.length} notes clean, ${count('miss')} against the rules, ${count('check')} to check.`;
+  return `Done: ${count(null)} of ${steps.length} notes clean, ${count('mild')} mild, ${count('miss')} against the rules, ${count('check')} to check.`;
 }
 
 /**

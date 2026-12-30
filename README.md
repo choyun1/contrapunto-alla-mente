@@ -59,7 +59,9 @@ Intervals are zero-indexed, as Taneyev numbers them: unison 0, 2nd 1, 3rd 2, 5th
 | `src/taneyev/canon-voices.js` | Where the cantus, proposta, and risposta sit (the six orders), and the setup that follows from an order, interval size, and delay. |
 | `src/taneyev/canon-check.js` | Checks a canon over a cantus bar by bar and says what is wrong in words. |
 | `src/taneyev/canon-over-cantus.js` | Finds a whole-note canon framework over a cantus by the imaginary-cantus method, and lists the setups that have one. |
-| `src/taneyev/florid.js` | Finds every dissonance between two voices of florid counterpoint and names it: a suspension (9–8, 7–6, 4–3 ...), a passing or neighbor tone, or "check" (a leap in or out, or a tritone). The notebook lists them under each example. |
+| `src/taneyev/florid.js` | Finds every dissonance between two voices of florid counterpoint, spots suspensions (9–8, 7–6, 4–3 ...), and has the rest graded. The notebook lists them under each example. |
+| `src/taneyev/dissonance-grade.js` | Grades a dissonance ok, mild, check, or miss from the figure that explains it (passing, neighbor, appoggiatura, ...) and where it falls in the bar, from one small table. |
+| `src/taneyev/voice-notes.js` | Reads one florid voice: the note sounding at a time, and where a tied note was struck and goes next. |
 | `src/taneyev/parallels.js` | Finds parallel unisons, octaves, and 5ths (simple or compound) between florid voices, from one attack to the next while both voices move, as in Fux. The notebook lists them under each example. |
 | `src/taneyev/examples.js` | Builds the generated examples (interval strips, parallel chains) from the rules core. |
 | `src/taneyev/motion.js` | Motion between two dyads (similar, contrary, oblique) and which moves survive a shift (Fux; §101). |

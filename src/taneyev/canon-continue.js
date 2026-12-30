@@ -14,8 +14,8 @@
 // So each note is checked in two windows: its own, against R and CF, and its
 // copy's, against the CF only. (What the proposta plays against that copy is
 // checked when you write it.) The checks are the florid ones the Notebook
-// page uses: florid.js for dissonance (passing, neighbor and suspension are
-// fine; anything else is not), parallels.js for consecutive perfects, plus the
+// page uses: florid.js for dissonance, graded ok, mild, check, or miss by its
+// figure and beat (dissonance-grade.js), parallels.js for consecutive perfects, plus the
 // melodic leaps and the voices keeping their sides.
 //
 // A dissonance on your newest note may still turn out to pass or resolve, so
@@ -27,7 +27,7 @@
 
 import { semitonesInKey } from '../common/diatonic.js';
 import { intervalName, simple } from './rules.js';
-import { alteredName, dissonances, isAltered, isStrongBeat, KIND } from './florid.js';
+import { alteredName, dissonances, isAltered, GRADE } from './florid.js';
 import { parallels } from './parallels.js';
 
 const EPS = 1e-9;
@@ -191,10 +191,11 @@ function involves(found, drill, window) {
 /** A pair of voices in words, e.g. "P and R" (the R in the copy's window is your note's copy). */
 const pairName = ([a, b]) => `${a} and ${b}`;
 
-/** The problem in words for one dissonance that is not passing, neighbor or suspension. */
+/** The problem in words for one dissonance graded past ok: what it is, between which voices, and its figure. */
 function dissonanceText(found) {
   if (found.tritone) return `${found.altered} between ${pairName(found.voices)}`;
-  return `${intervalName(simple(found.steps))} between ${pairName(found.voices)}, not passing or resolving`;
+  const between = `${intervalName(simple(found.steps))} between ${pairName(found.voices)}`;
+  return found.explainedBy ? `${between}, ${found.figure} in ${found.explainedBy}` : `${between}, not passing or resolving`;
 }
 
 /** A perfect consonance by its simple name: "unison", "octave" or "5th". */
@@ -243,19 +244,19 @@ function sideProblems(drill, voices, note, window) {
 
 /**
  * How serious a problem is. MISS: against the rules wherever it falls
- * (consecutive perfects, a forbidden leap, a dissonance on beat 1 or 3 that is
- * not a suspension). CHECK: worth a second look, as the Notebook page marks
- * them: a weak-beat dissonance that is not passing or neighbor (it may be a
- * figure the strict rules leave out, such as an escape tone), or the voices
- * crossing for a moment.
+ * (consecutive perfects, a forbidden leap, a dissonance graded miss, such as
+ * one on beat 1 or 3 with no figure to explain it). CHECK: worth a second
+ * look, as the Notebook page marks them: a dissonance graded check, or the
+ * voices crossing for a moment. MILD: a dissonance graded mild, such as an
+ * appoggiatura on a weak beat; it is shown but is not a mistake.
  */
-export const SEVERITY = { MISS: 'miss', CHECK: 'check' };
+export const SEVERITY = { MISS: 'miss', CHECK: 'check', MILD: 'mild' };
 
 /**
  * Checks the k-th note you write (counted from 0), given every note written
- * so far. Returns { misses, checks, pending }, each a list of problems in
- * words (SEVERITY); `pending` holds dissonances on your newest note that may
- * still pass or resolve, which wait for your next note.
+ * so far. Returns { misses, checks, mild, pending }, each a list of problems
+ * in words (SEVERITY); `pending` holds dissonances on your newest note that
+ * may still pass or resolve, which wait for your next note.
  */
 export function checkNote(drill, steps, k) {
   const voices = voicesWith(drill, steps);
@@ -265,14 +266,13 @@ export function checkNote(drill, steps, k) {
   const note = proposta[index];
   const before = proposta.slice(0, index).findLast((other) => other.step !== null);
   const isNewest = k === steps.length - 1 && !isComplete(drill, steps);
-  const result = { misses: [], checks: sideProblems(drill, voices, note, window), pending: [] };
+  const result = { misses: [], checks: sideProblems(drill, voices, note, window), mild: [], pending: [] };
   const leap = leapProblem(before, note);
   if (leap) result.misses.push(leap);
   for (const found of dissonances(voices)) {
-    if (found.kind !== KIND.CHECK || !involves(found, drill, window)) continue;
+    if (found.grade === GRADE.OK || !involves(found, drill, window)) continue;
     if (isNewest && !found.tritone) result.pending.push(dissonanceText(found));
-    else if (isStrongBeat(found.start)) result.misses.push(dissonanceText(found));
-    else result.checks.push(dissonanceText(found));
+    else result[LIST_FOR[found.grade]].push(dissonanceText(found));
   }
   for (const found of parallels(voices)) {
     if (involves(found, drill, window)) result.misses.push(`consecutive ${perfectName(found.steps)}s between ${pairName(found.voices)}`);
@@ -280,12 +280,16 @@ export function checkNote(drill, steps, k) {
   return result;
 }
 
-/** Every note you wrote, checked: [{ misses, checks, pending }], one per note. */
+/** Which list of checkNote's result a dissonance of each grade goes in. */
+const LIST_FOR = { [GRADE.MILD]: 'mild', [GRADE.CHECK]: 'checks', [GRADE.MISS]: 'misses' };
+
+/** Every note you wrote, checked: [{ misses, checks, mild, pending }], one per note. */
 export const checkAll = (drill, steps) => steps.map((_, k) => checkNote(drill, steps, k));
 
-/** The worst severity in a checked note: SEVERITY.MISS, SEVERITY.CHECK, 'pending' or null when it is clean. */
-export function worstOf({ misses, checks, pending }) {
+/** The worst severity in a checked note: SEVERITY.MISS, SEVERITY.CHECK, 'pending', SEVERITY.MILD, or null when it is clean. */
+export function worstOf({ misses, checks, mild = [], pending }) {
   if (misses.length) return SEVERITY.MISS;
   if (checks.length) return SEVERITY.CHECK;
-  return pending.length ? 'pending' : null;
+  if (pending.length) return 'pending';
+  return mild.length ? SEVERITY.MILD : null;
 }

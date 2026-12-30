@@ -3,6 +3,33 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## 2026-12-30 (graded dissonances)
+
+- **Dissonances graded ok, mild, check, or miss** (the dissonance lists under
+  all 22 Notebook and all 5 WIP examples, and the Continue the proposta
+  drill): each dissonance is now graded by the figure that explains it and by
+  where it falls in the bar, from one table in
+  `src/taneyev/dissonance-grade.js`, in place of allowed or "check". The note
+  a passing or neighbor tone is heard against may now have arrived by leap,
+  which undoes PR #71's rule for two notes struck together. A dissonance an
+  eighth long on a beat counts one grade milder. Of the 142 "check" marks the
+  pages listed (counting each pair of staves as listed), 23 are now ok (21 of
+  them drop off the lists, being on weak beats), 41 are mild, 70 stay check
+  (37 of them augmented or diminished intervals, unchanged), and 8 are miss. Of the 24 marks in items
+  2–14 of the review sheet, 13 are ok, 6 mild, and 5 check. No dissonance
+  that was ok before is graded worse. Each list's summary now counts mild,
+  check, and miss, and each entry names its figure and voice ("mild:
+  appoggiatura in R"). The Notebook opening has a new paragraph on the grades,
+  and the WIP opening points to it. In the drill, a mild dissonance is shown
+  in gray and is not a mistake; a dissonance graded check on beat 1 or 3 is
+  now a check instead of a miss. Two drill cases are stricter than before: a
+  passing tone on beat 1 against a held note is a check (Fux allows only a
+  suspension there), and two voices passing together on beat 3 are mild.
+  Tied notes are read as one held note, so a
+  tie into a dissonance is no longer treated as a note repeated on the beat.
+  A held note is graded as the dissonance only when it is syncopated (tied
+  over, or struck on a weaker beat); otherwise the other voice's note is.
+
 ## 2026-12-30 (later)
 
 - **Bar numbers on the Notebook and WIP scores** (all 22 Notebook examples

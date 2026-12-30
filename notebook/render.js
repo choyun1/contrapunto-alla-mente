@@ -5,7 +5,7 @@
 
 import { ICF, drawnAbc, withBarNumbers, dissonancesOf, heardAbc, parallelsOf, roleAt, systemFirstBars } from './score.js';
 import { snippetAbc } from './snippets.js';
-import { KIND } from '../src/taneyev/florid.js';
+import { FIGURE, GRADE } from '../src/taneyev/florid.js';
 import { intervalName } from '../src/taneyev/rules.js';
 import { voiceIds } from '../src/notation/abc-read.js';
 import { icfDiagram } from './icf-diagram.js';
@@ -53,12 +53,27 @@ function captionOf(example) {
   return parts.join(' ');
 }
 
-/** What a dissonance is, in words: '9–8 suspension', 'passing tone', 'check: tritone'. */
+/**
+ * What a dissonance is, in words, with its grade (src/taneyev/dissonance-grade.js):
+ * '9–8 suspension', 'passing tone in R', 'mild: appoggiatura in P',
+ * 'check: tritone'. An ok grade is not written out.
+ */
 function kindText(d) {
-  if (d.kind === KIND.SUSPENSION) return `${d.label} suspension`;
-  if (d.kind === KIND.PASSING) return 'passing tone';
-  if (d.kind === KIND.NEIGHBOR) return 'neighbor tone';
-  return d.tritone ? `<b>check:</b> ${d.altered}` : '<b>check:</b> approached or left by leap';
+  if (d.figure === FIGURE.SUSPENSION) return `${d.label} suspension`;
+  const what = d.tritone ? d.altered : d.figure;
+  const where = d.explainedBy ? ` in ${voiceName(d.explainedBy)}` : '';
+  if (d.grade === GRADE.OK) return `${what}${where}`;
+  const grade = d.grade === GRADE.MILD ? `${d.grade}:` : `<b>${d.grade}:</b>`;
+  return `${grade} ${what}${where}`;
+}
+
+/** How many of a list's dissonances have each grade past ok, in words: '2 mild, 1 to check, 1 miss'. */
+function gradeCounts(list) {
+  const count = (grade) => list.filter((d) => d.grade === grade).length;
+  const parts = [[GRADE.MILD, 'mild'], [GRADE.CHECK, 'to check'], [GRADE.MISS, 'miss']]
+    .filter(([grade]) => count(grade) > 0)
+    .map(([grade, words]) => `${count(grade)} ${words}`);
+  return parts.length ? parts.join(', ') : 'none to check';
 }
 
 /** Where a dissonance falls: 'Bar 3, beat 1', or 'beat 2½' for an eighth between beats. */
@@ -76,11 +91,10 @@ function whereText(start) {
  */
 function dissonanceList(abc, ids, label) {
   const list = dissonancesOf(abc, ids);
-  const checks = list.filter((d) => d.kind === KIND.CHECK).length;
   const items = list.map((d) => `<li>${whereText(d.start)}: ${d.voices.map(voiceName).join(' over ')}, `
     + `${intervalName(d.steps)}, ${kindText(d)}</li>`).join('');
   const which = label ? ` (${label})` : '';
-  return `<details class="notation"><summary>Dissonances${which}: ${list.length}, ${checks} to check</summary>`
+  return `<details class="notation"><summary>Dissonances${which}: ${list.length}; ${gradeCounts(list)}</summary>`
     + `<ul class="dissonances">${items}</ul></details>`;
 }
 
