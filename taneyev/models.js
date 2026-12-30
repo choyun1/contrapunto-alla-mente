@@ -6,7 +6,7 @@ import { renderModel } from './shift-model.js';
 import { renderCayley } from './cayley.js';
 import { sign, slug } from './chart-card.js';
 import { BOOK_SHIFTS } from '../src/taneyev/shifts.js';
-import { ALL_ELEMENTS, word, cycles, consonancesKept, tiName, representativeJv } from '../src/taneyev/symmetry.js';
+import { ALL_ELEMENTS, word, cycles, consonancesKept, tiName, representativeJv, shiftsActingAs } from '../src/taneyev/symmetry.js';
 import { intervalName } from '../src/taneyev/rules.js';
 
 // The shifts Taneyev works through: the Cayley graph fills their dots.
@@ -36,11 +36,7 @@ for (const [name, { jvs, start }] of Object.entries(PICKS)) {
 renderCayley(document.getElementById('graph'), BOOK_JVS, (jv) => `charts.html#${slug(jv)}`);
 
 /** The shifts that act as symmetry e, counted within two octaves: e.g. '−11, −4'. */
-function jvsFor(e) {
-  if (e.kind === 'turn') return [e.step, e.step + 7].map(sign).join(', ');
-  const k = e.step === 0 ? 7 : e.step;
-  return [-k - 7, -k].map(sign).join(', ');
-}
+const jvsFor = (e) => shiftsActingAs(e).map(sign).join(', ');
 
 /** One row of the names table: the symmetry's T/I name, word, cycles, meaning, shifts and consonances kept. */
 function nameRow(e) {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { splitShift, pairShifts, isEasySplit } from '../src/taneyev/three-voices.js';
 import { fixedConsonances } from '../src/taneyev/rules.js';
 
-test('every split of −11 adds back up to −11', () => {
+test('every split of −11 adds back up to −11 (Jv(upper, lower) = Jv(upper, middle) + Jv(middle, lower); Taneyev’s sections still to cite, issue #101)', () => {
   const splits = splitShift(-11);
   assert.equal(splits.length, 12);
   for (const s of splits) assert.equal(pairShifts(s).upperLower, -11);
@@ -27,6 +27,6 @@ test('easy splits need both inner pairs at 0, −7, −9 or −11', () => {
   assert.deepEqual(easy(-18), [[-11, -7], [-9, -9], [-7, -11]]);
 });
 
-test('fixed consonances follow the rules core (−7: 3rds, 6ths, 10ths and the octave)', () => {
+test('fixed consonances follow the rules core (−7: 3rds, 6ths, 10ths, and the octave, as on Taneyev’s chart for the octave)', () => {
   assert.deepEqual(fixedConsonances(-7), [0, 2, 5, 7, 9]);
 });

@@ -13,6 +13,15 @@ import { block, drawSmall, showWithAudio } from '../src/notation/playback.js';
 import { movesTableHtml } from './moves-table.js';
 import { copyKinds, isFifthLike } from '../src/taneyev/canon-copies.js';
 
+/**
+ * Readers' names for the short voice ids of the invertible examples, where
+ * O is the original line and D the derivative (the same line moved by Jv).
+ */
+const VOICE_NAMES = { O: 'original', D: 'derivative' };
+
+/** The name a reader sees for voice `id`: 'original' for O, else the id itself. */
+const voiceName = (id) => VOICE_NAMES[id] ?? id;
+
 /** The text of one example's abc file. */
 async function load(file) {
   const response = await fetch(new URL(`examples/${file}`, import.meta.url));
@@ -68,7 +77,7 @@ function whereText(start) {
 function dissonanceList(abc, ids, label) {
   const list = dissonancesOf(abc, ids);
   const checks = list.filter((d) => d.kind === KIND.CHECK).length;
-  const items = list.map((d) => `<li>${whereText(d.start)}: ${d.voices.join(' over ')}, `
+  const items = list.map((d) => `<li>${whereText(d.start)}: ${d.voices.map(voiceName).join(' over ')}, `
     + `${intervalName(d.steps)}, ${kindText(d)}</li>`).join('');
   const which = label ? ` (${label})` : '';
   return `<details class="notation"><summary>Dissonances${which}: ${list.length}, ${checks} to check</summary>`
@@ -149,8 +158,8 @@ async function drawExample(parent, example) {
   if (example.alternatives) {
     // two settings of the middle voice: each pair is checked, and heard, on its own
     const { upper, shared, lower } = example.alternatives;
-    wrap.insertAdjacentHTML('beforeend', checksHtml(abc, [upper, shared], `${upper} over ${shared}`)
-      + checksHtml(abc, [shared, lower], `${shared} over ${lower}`));
+    wrap.insertAdjacentHTML('beforeend', checksHtml(abc, [upper, shared], `${voiceName(upper)} over ${voiceName(shared)}`)
+      + checksHtml(abc, [shared, lower], `${voiceName(shared)} over ${voiceName(lower)}`));
     showWithAudio(wrap, drawnAbc(abc, example), heardAbc(abc, example), playbackOf(example));
     return;
   }

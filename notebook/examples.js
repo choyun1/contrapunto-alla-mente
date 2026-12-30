@@ -120,7 +120,8 @@ export const SECTIONS = [
         title: 'Canon at the 5th below, in F, with ficta',
         source: 'IC p. 19, third and fourth systems',
         note: '“w/ ficta.” R follows to bar 14; its bar 15 is free, with a C♯ into the close. '
-          + 'Still to be fixed: octaves on the eighth going into bar 6, and unisons at the end of bar 14.',
+          + 'The octaves on the eighth going into bar 6 and the unisons at the end of bar 14 are not fixed yet; '
+          + '<a href="https://github.com/choyun1/contrapunto-alla-mente/issues/94">issue #94</a> tracks the rework.',
         caption: 'R’s last note is drawn on C; it is read here as D, after the C♯.',
         canon: canon(-4, 1, [1, 13]),
         icf: false,

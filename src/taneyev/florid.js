@@ -24,7 +24,7 @@
 // and length in whole notes, step diatonic (src/common/diatonic.js) and
 // semitones from C0 with accidentals applied (src/notation/abc-read.js).
 //
-// Sources: Fux, Gradus ad Parnassus, second to fifth species; Taneyev,
+// Sources: Fux, Gradus ad Parnassum, second to fifth species; Taneyev,
 // Convertible Counterpoint §§81–82 (suspensions) and dissonance.js here.
 
 import { isConsonant, simple } from './rules.js';

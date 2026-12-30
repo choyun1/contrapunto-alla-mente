@@ -37,7 +37,7 @@ export const VOICE = { P: 'P', R: 'R', CF: 'CF' };
 
 /**
  * Melodic leaps the proposta may make, by simple size in steps: repeat, 2nd,
- * 3rd, 4th, 5th, 6th and the octave; never a 7th, a leap past the octave, or
+ * 3rd, 4th, 5th, 6th, and the octave; never a 7th, a leap past the octave, or
  * an augmented or diminished interval (Fux, first species; Taneyev's
  * examples).
  */

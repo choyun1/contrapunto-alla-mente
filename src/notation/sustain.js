@@ -20,7 +20,7 @@ export const MAX_NOTE_SECONDS = 5.5;
 
 /**
  * The part of every sample that is repeated, in seconds. Measured on the
- * violin, viola, cello and flute samples: after about 0.75 s their loudness
+ * violin, viola, cello, and flute samples: after about 0.75 s their loudness
  * stays within 1 dB until about 5.75 s.
  */
 export const LOOP = { from: 1, to: 5.5, crossfade: 1 };
