@@ -3,6 +3,14 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## 2026-12-30 (later)
+
+- **Bar numbers on the Notebook and WIP scores** (all 22 Notebook examples
+  and all 5 WIP examples): each full score now shows a bar number over every
+  bar of its top staff, counted from 1 as the dissonance and parallel lists
+  count them. Bar 1 is left unnumbered, as abcjs does. The small excerpts in
+  the procedures, notes, checks, and playback are unchanged.
+
 ## 2026-12-30 (night)
 
 - **Terms, numbering, plans, and sources** (items 48–59 of the review page):
