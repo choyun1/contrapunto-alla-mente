@@ -3,6 +3,10 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## Not yet merged
+
+- **Canon proposta, infinite canon index (PR #81):** a new panel with two pickers (interval of entrance, collateral interval) that gives the Jv the counterpoint must survive, with a link to its chart.
+
 ## 2026-12-30
 
 - **Site text** (working-rules audit): every page footer says the site was
