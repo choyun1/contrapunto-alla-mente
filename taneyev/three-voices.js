@@ -4,7 +4,8 @@
 
 import { renderChart, wireNotation, sign } from './chart-card.js';
 import { renderThreeVoiceExample } from './three-voice-notation.js';
-import { splitShift, pairShifts, isEasySplit, isEasyShift, fixedConsonances } from '../src/taneyev/three-voices.js';
+import { splitShift, pairShifts, isEasySplit, isEasyShift } from '../src/taneyev/three-voices.js';
+import { fixedConsonances } from '../src/taneyev/rules.js';
 import { exampleForSplit, STARTING_NOTES } from '../src/taneyev/three-voice-pick.js';
 import { shiftTitle } from '../src/taneyev/shifts.js';
 import { mountJvPicker } from '../src/ui/jv-picker.js';

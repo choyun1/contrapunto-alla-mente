@@ -9,18 +9,18 @@
 // src/taneyev/symmetry.js; this file only draws it.
 
 import { intervalName } from '../src/taneyev/rules.js';
-import { element, compose, consonancesKept, ALL_ELEMENTS, word, tiName } from '../src/taneyev/symmetry.js';
+import { element, compose, consonancesKept, ALL_ELEMENTS, word, tiName, representativeJv } from '../src/taneyev/symmetry.js';
 import { TAU, onCircle, camera } from './shift-geometry.js';
 
 const VIEW = { yaw: 0.35, pitch: 0.42, distance: 9, focal: 1.6 };
 const RING = 1.3;
 const LEVEL = 1.25; // height of the shift ring; the inversion ring sits at −LEVEL
 
+/** Are two symmetries the same element of D7? */
 const same = (x, y) => x.kind === y.kind && x.step === y.step;
+/** A dot's 3D position: on the upper ring for a shift (turn), on the lower ring for an inversion (flip). */
 const where = (e) => onCircle(e.step, RING, e.kind === 'turn' ? LEVEL : -LEVEL);
 
-/** A representative Jv for a dot: the shift itself, or the inversion at the octave and above. */
-const jvOf = (e) => (e.kind === 'turn' ? e.step : -(7 + e.step));
 
 /** The dot's name in the charts' terms. */
 function nameOf(e) {
@@ -74,7 +74,7 @@ function drawGraph(ctx, project, pal, picks, onPage) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = pal.ink;
-    ctx.fillText(String(consonancesKept(jvOf(e))), s[0], s[1] + 0.5);
+    ctx.fillText(String(consonancesKept(representativeJv(e))), s[0], s[1] + 0.5);
     ctx.font = `${picked ? 700 : 400} 12px ${pal.body}`;
     ctx.fillStyle = picked ? pal.ink : pal.muted;
     ctx.fillText(shortName(e), s[0], s[1] + (e.kind === 'turn' ? -22 : 24));
@@ -103,7 +103,7 @@ export function renderCayley(box, jvs, href, { bare = false } = {}) {
   const links = (e) => onPage(e).map((jv) => `<a href="${href(jv)}">${jv > 0 ? '+' : ''}${String(jv).replace('-', '−')}</a>`).join(', ') || 'none Taneyev works through';
   const describe = () => {
     if (!state.second) {
-      readout.innerHTML = `In view: <b>${nameOf(state.first)}</b>, which keeps ${consonancesKept(jvOf(state.first))} of the
+      readout.innerHTML = `In view: <b>${nameOf(state.first)}</b>, which keeps ${consonancesKept(representativeJv(state.first))} of the
         four consonances (charts: ${links(state.first)}). Tap another dot to see what it makes after this one.`;
       return;
     }
