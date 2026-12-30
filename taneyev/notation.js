@@ -16,6 +16,7 @@ const KIND_COLORS = {
   'fixed-dissonance': 'var(--fd-ink)',
 };
 
+/** A number with a true minus sign (−7, not -7), for staff labels. */
 const minus = (n) => (n < 0 ? `−${-n}` : String(n));
 
 /** Text over a dyad: "m = 0 → n = −7" on the first, "1 → −6" after that. */

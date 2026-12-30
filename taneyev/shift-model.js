@@ -130,6 +130,7 @@ function coinBody(jv, t) {
   return (p) => rotY(p, rotationSteps(jv) * STEP * t);
 }
 
+/** Draws the coin model: the seven fixed slots, then the seven-sided disc moved part way (t from 0 to 1) through shift jv. */
 function drawCoin(ctx, pal, project, jv, t) {
   for (let n = 0; n < 7; n += 1) slot(ctx, pal, project, n);
   const move = coinBody(jv, t);
@@ -157,6 +158,7 @@ function drawCoin(ctx, pal, project, jv, t) {
   for (const { m, pose } of poses) label(ctx, pal, project, m, jv, pose);
 }
 
+/** Draws the helix model: the spiral of intervals from HELIX_LOW to HELIX_HIGH, then the discs for m = 0 to 9 at their pose in the replay (helixPose). */
 function drawHelix(ctx, pal, project, jv, phase, t) {
   ctx.beginPath();
   for (let s = HELIX_LOW * 8; s <= HELIX_HIGH * 8; s += 1) {

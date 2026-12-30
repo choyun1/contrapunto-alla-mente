@@ -79,6 +79,13 @@ export function element(jv) {
   return { kind: 'flip', step: mod7(-jv) };
 }
 
+/**
+ * One Jv that acts as symmetry e: the shift itself for a turn (0 to +6), and
+ * for a flip the inversion at the octave or above, Jv = −(7 + k), so that the
+ * pages can name it "inversion at the 8ve", "at the 9th" and so on.
+ */
+export const representativeJv = (e) => (e.kind === 'turn' ? e.step : -(7 + e.step));
+
 /** Where a symmetry sends step n (0–6). */
 export function act(e, n) {
   return e.kind === 'turn' ? mod7(n + e.step) : mod7(e.step - n);

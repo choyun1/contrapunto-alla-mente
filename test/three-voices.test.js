@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { splitShift, pairShifts, isEasySplit, fixedConsonances } from '../src/taneyev/three-voices.js';
+import { splitShift, pairShifts, isEasySplit } from '../src/taneyev/three-voices.js';
+import { fixedConsonances } from '../src/taneyev/rules.js';
 
 test('every split of −11 adds back up to −11', () => {
   const splits = splitShift(-11);

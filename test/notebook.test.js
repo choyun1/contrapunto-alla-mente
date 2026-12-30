@@ -5,7 +5,8 @@ import { readBars, readVoices, voiceIds } from '../src/notation/abc-read.js';
 import { beamedAbc } from '../src/notation/beams.js';
 import { SECTIONS } from '../notebook/examples.js';
 import { WIP_SECTIONS } from '../wip/examples.js';
-import { ICF, roleAt, systemFirstBars, canonMarks, delayAt, drawnAbc, heardAbc, imaginaryBars, withMarks, overrideMarks } from '../notebook/score.js';
+import { ICF, roleAt, systemFirstBars, drawnAbc, heardAbc, withMarks, overrideMarks } from '../notebook/score.js';
+import { canonMarks, delayAt, imaginaryBars } from '../src/taneyev/canon-spans.js';
 
 // the WIP page's examples are checked the same way as the Notebook's
 const EXAMPLES = [...SECTIONS, ...WIP_SECTIONS].flatMap((section) => section.examples);
