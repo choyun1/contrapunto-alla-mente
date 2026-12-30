@@ -99,6 +99,9 @@ tr.r td.nm{font-size:1.02rem;border-radius:4px}
 .foot{color:var(--muted);font-size:.85rem;max-width:70ch}
 .foot .github{display:inline-flex;color:var(--muted)}
 .foot .github:hover{color:var(--ink)}
+/* the credit line beside the GitHub mark: who built the site, and with what help */
+footer.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+footer.foot .credit a{color:inherit}
 @media (max-width:520px){h1{font-size:1.7rem}}
 /* Hierarchy, on every page: a card (h2, serif) > a disclosure pill > example boxes (h3, sans). */
 details.notation{border-top:1px solid var(--line);padding-top:12px}
@@ -120,7 +123,7 @@ ul.dissonances{margin:8px 0 4px;padding-left:20px;font-size:.88rem;line-height:1
 .example button{font:inherit;font-size:.85rem;font-weight:600;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 12px;cursor:pointer}
 .example button:hover{border-color:var(--accent)}
 .score{color:var(--ink);max-width:720px}
-/* a staff that is drawn but not played, such as the imaginary cantus (I.C.F.) */
+/* a staff that is drawn but not played, such as the imaginary cantus (ICF) */
 .silent-voice{color:var(--muted);opacity:.7}
 /* the logo (assets/logo.svg) before the site name, sized to the text it sits in */
 .brand{display:inline-flex;align-items:center;gap:.35em}
@@ -208,7 +211,7 @@ ul.dissonances{margin:8px 0 4px;padding-left:20px;font-size:.88rem;line-height:1
 .checkform input{width:5em}.checkform input.wide{width:min(28em,80vw)}
 .checkform button{font:inherit;font-weight:600;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 14px;cursor:pointer}
 table.spans td{padding:3px 10px;text-align:left}table.spans th{text-align:left;padding:3px 10px}table.spans td.c{text-align:center}
-/* Bathe's canon table on the canon over a c.f. page: the cells the setup uses */
+/* Bathe's canon table on the canon over a CF page: the cells the setup uses */
 table.bathe td.bathe-on{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}table.bathe small{font-weight:400;color:var(--muted)}
 /* section tabs: pages that belong together under one site-nav entry */
 /* A tinted tray under the site nav. src/ui/sub-nav.js adds a notch pointing up at the current section. */

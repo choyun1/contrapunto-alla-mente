@@ -32,7 +32,7 @@ It starts with Sergei Taneyev's vertical-shifting counterpoint, the method of hi
 
 - **Drills.** Practice at the keyboard with live feedback. **Move chords**: the site names a canon and the risposta's note, and you play every note the proposta may move to, timed, with the ones you miss coming back more often. **Lead the canon**: you improvise the proposta and the site plays it back as the risposta, marking each note as it sounds. **Follow the leader**: the site plays a fresh first-species proposta and you play (or sing) the risposta. Play on the on-screen keys, the computer keyboard (one octave per row of letters) or a MIDI keyboard, either waiting for each note or on a beat.
 - **Notebook.** Worked examples from Cho's handwritten counterpoint notebooks, notated and played back, each with its notebook page and the note written beside it. Sections run from the simplest to the hardest: two-part canons, infinite canons, invertible counterpoint over a cantus, one proposta with two answers, and canons over a cantus firmus with the imaginary cantus (drawn in gray, not played). Each section has a procedure with short excerpts, and the scores mark where a canon goes free or cadences.
-- **Bathe's canon table (c. 1596).** William Bathe's lookup table for two parts in one over a plain song, notated row by row and folded, step by step, into the seven Taneyev shifts it really is.
+- **Bathe's canon table (c. 1596).** William Bathe's lookup table for two parts in one over a plain song, notated row by row and folded, step by step, into seven Taneyev shifts, one per row.
 
 See the [Roadmap](#roadmap) for what comes next.
 
@@ -90,14 +90,16 @@ See [AGENTS.md](AGENTS.md) for the code organization and style rules.
 
 ## Roadmap
 
-- **Tune screening.** Rank a tune's canon intervals and time distances by how hard their indices are, to find hymn tunes that take a canon well.
-- **More drills.** Counterpoint over a hymn tune (and hearing it shifted by J<sub>v</sub>), then a live canon over a hymn tune with imaginary-cantus hints, starting from standard Lutheran chorale tunes. Singing input through the microphone later.
-- **Reworks.** Cho's fixes for Notebook examples marked as not working (IC p. 19's last canon so far), on the WIP page, each linked to its original. IC p. 20's rework is the first.
-- **Notebook, IC p. 20.** The last page left to transcribe, once the scan can be read.
-- **Continue the proposta.** A drill built from the notebook canons: the site plays a few bars, you continue the proposta, and Cho's own continuation is the answer to compare with.
-- **Ficta in the move chords.** Flag the two B–F tritones Cho's paper chart marks (F♯ at the 2nd with the proposta on top, B♭ at the 4th with it below); the move chords are purely diatonic for now.
-- **Bathe's observations.** His six observations around the table (perfect intervals not to repeat, leader leaps to avoid) as checks on the canon over a CF page.
-- **Partimento.** Realizing unfigured and figured basses with the rule of the octave and the common schemata, as a section of its own beside Taneyev.
+The same list as the home page's Planned section. Each item's detail lives in its GitHub issue.
+
+- **Tune screening**: rank a tune's canon intervals and time distances by how hard their indices are, to find hymn tunes that take a canon well. ([#87](https://github.com/choyun1/contrapunto-alla-mente/issues/87))
+- **Drills over a hymn tune**: counterpoint over a chorale tune, heard shifted by J<sub>v</sub>, then a live canon over one with imaginary-cantus hints. ([#88](https://github.com/choyun1/contrapunto-alla-mente/issues/88), [#89](https://github.com/choyun1/contrapunto-alla-mente/issues/89))
+- **Continue the proposta**: a drill where the site plays the opening of a notebook canon and you continue the proposta. ([PR #71](https://github.com/choyun1/contrapunto-alla-mente/pull/71))
+- **Singing input**: sung notes through the microphone, for the drills. ([#90](https://github.com/choyun1/contrapunto-alla-mente/issues/90))
+- **Ficta in the move chords**: flag the two B–F tritones that the move chords now treat as diatonic. ([#91](https://github.com/choyun1/contrapunto-alla-mente/issues/91))
+- **Bathe's observations**: his six observations around the canon table, as checks on the canon over a CF page. ([#92](https://github.com/choyun1/contrapunto-alla-mente/issues/92))
+- **Notebook reworks**: fixes for Notebook examples marked as not working, on the WIP page. ([#94](https://github.com/choyun1/contrapunto-alla-mente/issues/94))
+- **Partimento**: realizing basses with the rule of the octave and the common schemata. ([#93](https://github.com/choyun1/contrapunto-alla-mente/issues/93))
 
 ## Sources, credits and license
 
