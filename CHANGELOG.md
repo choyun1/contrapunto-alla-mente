@@ -3,6 +3,10 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## Not yet merged
+
+- **Imaginary voices (PR #84):** a new prose page, `canon/imaginary-voices.html`, as a third tab under Canon proposta, with an "Also" link on the home page.
+
 ## 2026-12-30
 
 - **Site text** (working-rules audit): every page footer says the site was
