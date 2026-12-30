@@ -3,6 +3,10 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## Not yet merged
+
+- **Canon in more voices (PR #83):** a new page, `taneyev/more-voices.html`, as a tab beside Three-voice shifts, with an "Also" link on the home page: the Jv of every pair of voices from a canon's row of imitation intervals. Includes the infinite canon index panel of PR #81, on which it is stacked.
+
 ## 2026-12-30
 
 - **Site text** (working-rules audit): every page footer says the site was

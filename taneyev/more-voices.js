@@ -61,6 +61,7 @@ function render(text, cyclic) {
 
 const form = document.getElementById('row-pick');
 const output = document.getElementById('rows');
+/** Reads the row from the form and redraws the table of pairs under it. */
 const redraw = () => {
   const cyclic = document.getElementById('kind').value === 'infinite';
   output.innerHTML = render(document.getElementById('row').value, cyclic);
