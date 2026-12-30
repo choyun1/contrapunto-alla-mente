@@ -1,18 +1,14 @@
 // Dissonance in florid (mixed-value) counterpoint: finds every dissonance
-// between two voices and says what kind it is. Rules core.
+// between two voices, says what figure it makes, and grades how tolerable it
+// is (ok, mild, check, or miss). Rules core.
 //
-// Strict style admits a dissonance in three shapes only (Fux, second to
-// fifth species; the rules themselves are in dissonance.js):
-//
-//   suspension  held over (tied, or struck on a weaker beat) from a consonant
-//               preparation, dissonant on a strong beat, then a step down
-//               to a consonance;
-//   passing     a step in and a step on, the same way;
-//   neighbor    a step away and back, on a weak beat only.
-//
-// Anything else is reported as "check": a dissonance approached or left by
-// leap, or an augmented or diminished interval (a tritone above all) that the
-// diatonic count alone would call a 4th or 5th.
+// A suspension is found here: held over (tied, or struck on a weaker beat)
+// from a consonant preparation, dissonant on a strong beat, then a step down
+// to a consonance (Fux, fourth species; the marks are in dissonance.js). It
+// is always ok. An augmented or diminished interval (a tritone above all)
+// that the diatonic count alone would call a 4th or 5th is always "check".
+// Every other dissonance is graded by dissonance-grade.js from the figure
+// that explains it (passing, neighbor, appoggiatura, ...) and its beat.
 //
 // Beats: the examples are in 4/4 with bars a whole note long. Beat 1 is
 // strong and beat 3 is the secondary strong beat; everything else is weak.
@@ -28,16 +24,17 @@
 // Convertible Counterpoint §§81–82 (suspensions) and dissonance.js here.
 
 import { isConsonant, simple } from './rules.js';
-import { isPassingTone, maySuspend, resolutionOf } from './dissonance.js';
+import { maySuspend, resolutionOf } from './dissonance.js';
+import { FIGURE, GRADE, gradeOf } from './dissonance-grade.js';
+import { EPS, after, noteAt, struck } from './voice-notes.js';
+
+export { FIGURE, GRADE };
 
 /** The semitone sizes each simple interval may have and stay diatonic (2nd 1 or 2, 3rd 3 or 4, ...). */
 const SIZES = [[0], [1, 2], [3, 4], [5], [7], [8, 9], [10, 11]];
 
-/** The kinds of dissonance this reports. */
-export const KIND = { SUSPENSION: 'suspension', PASSING: 'passing', NEIGHBOR: 'neighbor', CHECK: 'check' };
-
 /** Is time t (in whole notes) on beat 1 or beat 3 of a 4/4 bar? */
-export const isStrongBeat = (t) => Math.abs((t * 2) - Math.round(t * 2)) < 1e-9;
+export const isStrongBeat = (t) => Math.abs((t * 2) - Math.round(t * 2)) < EPS;
 
 /** Is the interval from `lower` to `upper` augmented or diminished: the wrong size in semitones for its steps? */
 export function isAltered(lower, upper) {
@@ -76,26 +73,6 @@ export function isDissonantPair(lower, upper, lowerIsBass) {
   return !isConsonant(steps);
 }
 
-/** The note of a voice sounding at time t, with its index, or null. */
-function noteAt(voice, t) {
-  const index = voice.findIndex((note) => t >= note.start - 1e-9 && t < note.start + note.length - 1e-9);
-  return index < 0 || voice[index].step === null ? null : { ...voice[index], index };
-}
-
-/** The first note of the tie chain that holds `index`: where a held note was struck. */
-function struck(voice, index) {
-  let first = index;
-  while (first > 0 && voice[first - 1].tie && voice[first - 1].step === voice[first].step) first -= 1;
-  return voice[first];
-}
-
-/** The note after the tie chain that holds `index`, or undefined. */
-function after(voice, index) {
-  let last = index;
-  while (voice[last]?.tie && voice[last + 1]?.step === voice[last].step) last += 1;
-  return voice[last + 1];
-}
-
 /** The conventional one-based name of an interval in steps, by its simple size: 2 to 8 (a unison is 1). */
 const simpleName = (steps) => (simple(steps) === 0 && steps > 0 ? 8 : simple(steps) + 1);
 
@@ -111,7 +88,7 @@ function suspensionName(steps, resolved) {
 
 /** The weight of time t in a 4/4 bar: 2 on beat 1, 1 on beat 3, 0 anywhere else. */
 function weight(t) {
-  if (Math.abs(t - Math.round(t)) < 1e-9) return 2;
+  if (Math.abs(t - Math.round(t)) < EPS) return 2;
   return isStrongBeat(t) ? 1 : 0;
 }
 
@@ -127,7 +104,7 @@ const consonant = (a, b, bassIsLower) => {
  * beat 1 and still sounding on beat 3, such as a cantus whole note, is not.
  */
 function syncopated(line, held, first, t) {
-  const tiedIntoT = first !== line[held.index] && Math.abs(held.start - t) < 1e-9;
+  const tiedIntoT = first !== line[held.index] && Math.abs(held.start - t) < EPS;
   return tiedIntoT || weight(first.start) < weight(t);
 }
 
@@ -138,7 +115,7 @@ function syncopated(line, held, first, t) {
  */
 function suspensionLabel(line, held, otherLine, t, bassBelow) {
   const first = struck(line, held.index);
-  if (first.start >= t - 1e-9) return null; // struck now: not held over
+  if (first.start >= t - EPS) return null; // struck now: not held over
   if (!syncopated(line, held, first, t)) return null;
   const prepared = noteAt(otherLine, first.start);
   if (prepared && !consonant(first, prepared, bassBelow)) return null;
@@ -153,16 +130,6 @@ function suspensionLabel(line, held, otherLine, t, bassBelow) {
   return suspensionName(steps, resolutionOf(steps, voice));
 }
 
-/** How a struck dissonant note moves: 'passing', 'neighbor' or null. (Fux, second and third species) */
-function motionKind(line, note) {
-  const before = line[note.index - 1];
-  const next = line[note.index + 1];
-  if (!before || !next || before.step === null || next.step === null) return null;
-  if (isPassingTone(before.step, note.step, next.step)) return KIND.PASSING;
-  if (Math.abs(note.step - before.step) === 1 && next.step === before.step) return KIND.NEIGHBOR;
-  return null;
-}
-
 /** Every time a note starts in any voice, in order. */
 function attackTimes(voices) {
   const times = new Set(Object.values(voices).flat().filter((n) => n.step !== null).map((n) => n.start));
@@ -174,7 +141,7 @@ function classify(voices, a, b, t, bassId) {
   const x = noteAt(voices[a], t);
   const y = noteAt(voices[b], t);
   if (!x || !y) return null;
-  if (x.start < t - 1e-9 && y.start < t - 1e-9) return null; // both held: counted when struck
+  if (x.start < t - EPS && y.start < t - EPS) return null; // both held: counted when struck
   const [lowerId, upperId] = x.step <= y.step ? [a, b] : [b, a];
   const lower = lowerId === a ? x : y;
   const upper = lowerId === a ? y : x;
@@ -183,23 +150,17 @@ function classify(voices, a, b, t, bassId) {
   if (found.tritone) found.altered = alteredName(lower, upper);
   for (const [id, note, other] of [[a, x, b], [b, y, a]]) {
     const label = suspensionLabel(voices[id], note, voices[other], t, lowerId === bassId);
-    if (label) return { ...found, kind: KIND.SUSPENSION, label, suspended: id };
+    if (label) return { ...found, grade: GRADE.OK, figure: FIGURE.SUSPENSION, label, suspended: id };
   }
-  // a struck note explains the dissonance if it passes or neighbors. When both
-  // voices are struck together, both must move so: a note that leaps or
-  // repeats into the dissonance is not covered by the other voice's step
-  // (Fux, third species: the dissonance is a note on its way by step, against
-  // a note that holds; struck against a fresh leap or repeat it is heard as one)
-  const struckNow = [[a, x], [b, y]].filter(([, note]) => note.start >= t - 1e-9);
-  const moves = struckNow.map(([id, note]) => ({ id, kind: motionKind(voices[id], note) }));
-  const isAllowed = ({ kind }) => kind === KIND.PASSING || (kind === KIND.NEIGHBOR && !isStrongBeat(t));
-  if (!found.tritone && moves.every(isAllowed)) return { ...found, kind: moves[0].kind, moving: moves[0].id };
-  return { ...found, kind: KIND.CHECK };
+  if (found.tritone) return { ...found, grade: GRADE.CHECK, figure: FIGURE.NONE };
+  const isConsonantHere = (p, q) => consonant(p, q, lowerId === bassId);
+  return { ...found, ...gradeOf(voices, [a, x], [b, y], t, isConsonantHere) };
 }
 
 /**
  * Every dissonance in a passage, in time order: [{ start, voices, steps,
- * tritone, kind, label?, suspended? }]. `voices` maps an id to its notes.
+ * tritone, altered?, grade, figure, explainedBy?, label?, suspended? }].
+ * `voices` maps an id to its notes.
  */
 export function dissonances(voices) {
   const ids = Object.keys(voices);
@@ -217,5 +178,5 @@ export function dissonances(voices) {
   return found;
 }
 
-/** The dissonances worth showing: all on strong beats, and any marked "check" on a weak beat. */
-export const worthShowing = (list) => list.filter((d) => isStrongBeat(d.start) || d.kind === KIND.CHECK);
+/** The dissonances worth showing: all on strong beats, and any graded mild or worse on a weak beat. */
+export const worthShowing = (list) => list.filter((d) => isStrongBeat(d.start) || d.grade !== GRADE.OK);

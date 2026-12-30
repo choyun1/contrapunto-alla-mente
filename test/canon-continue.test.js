@@ -161,9 +161,17 @@ test('your own rhythm: a rest takes time but is not a note to check', () => {
   assert.equal(checkAll(own.drill, own.steps).length, 1);
 });
 
-test('IC p. 27: a repeated G struck against R’s neighbor F makes a 7th the neighbor does not cover (Fux, third species)', () => {
+test('IC p. 27: a repeated G struck against R’s neighbor F on beat 4 is ok, since the neighbor explains the 7th (graded table)', () => {
   const { canon, file } = example('ic27a');
   const drill = drillFrom(load(file), canon, 2);
   const steps = ['B3', 'B3', 'G3', 'F3', 'G3', 'G3', 'A3'].map(p);
-  assert.ok(checkNote(drill, steps, 5).checks.includes('7th between R and P, not passing or resolving'));
+  assert.equal(worstOf(checkNote(drill, steps, 5)), null);
+});
+
+test('a free figure is mild, not a mistake: an appoggiatura on beat 2 against R', () => {
+  const drill = octaveDrill();
+  // against R's C5: E4 (a 6th), then B4 leapt into (a 2nd below C5) and left down by step to A4
+  const result = checkNote(drill, [p('E4'), p('B4'), p('A4')], 1);
+  assert.deepEqual(result.mild, ['2nd between R and P, appoggiatura in P']);
+  assert.equal(worstOf(result), 'mild');
 });
