@@ -68,6 +68,7 @@ export function baseMarks(i) {
   return i < 0 ? { above: below, below: above } : { above, below };
 }
 
+/** The stricter of two suspension marks, by STRICTNESS: combine keeps the stricter mark across versions (§128). */
 const stricter = (a, b) => (STRICTNESS[a] >= STRICTNESS[b] ? a : b);
 
 /**
@@ -121,4 +122,15 @@ export const forbidsSimilarMotion = (jv) => [1, 2, 5, 6].includes(simple(jv));
 export function parallelSurvives(m, jv) {
   const n = m + jv;
   return isConsonant(m) && !isPerfect(m) && isConsonant(n) && !isPerfect(n);
+}
+
+/**
+ * The fixed consonances of a shift: each original interval m from 0 to `width`
+ * (a 10th, 9, by default) that is consonant and stays consonant as m + Jv.
+ * Bathe's table cells are these with width 6 (bathe.js).
+ */
+export function fixedConsonances(jv, width = 9) {
+  return chart(jv, { width })
+    .filter((col) => col.kind === 'fixed-consonance')
+    .map((col) => col.m);
 }

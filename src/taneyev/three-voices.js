@@ -11,7 +11,7 @@
 // check against the book). Intervals and shifts are zero-indexed, as in
 // rules.js: −7 is the octave, −9 the 10th, −11 the 12th.
 
-import { chart, isConsonant, simple } from './rules.js';
+import { isConsonant, simple } from './rules.js';
 import { isCommonShift } from './shifts.js';
 
 /**
@@ -44,13 +44,6 @@ export function pairShifts({ upper, lower }) {
 
 /** Are both inner pairs easy shifts? */
 export const isEasySplit = ({ upper, lower }) => isEasyShift(upper) && isEasyShift(lower);
-
-/** Intervals 0–9 that stay consonant under a shift (fixed consonances, from rules.js). */
-export function fixedConsonances(jv) {
-  return chart(jv, { width: 9 })
-    .filter((col) => col.kind === 'fixed-consonance')
-    .map((col) => col.m);
-}
 
 /**
  * Is interval i consonant between two voices of a three-voice chord? As in two

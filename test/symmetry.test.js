@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   crosses, motion, landing, mirrorStep, rotationSteps, consonancesKept, consonanceSymmetries,
-  element, act, compose, ALL_ELEMENTS, word, cycles, pieces, tiName,
+  element, act, compose, representativeJv, ALL_ELEMENTS, word, cycles, pieces, tiName,
 } from '../src/taneyev/symmetry.js';
 import { baseMarks, simple } from '../src/taneyev/rules.js';
 
@@ -154,4 +154,13 @@ test('Iₖ swaps corners that add to k: I₆ after T₁ is I₅', () => {
   const i6 = { kind: 'flip', step: 6 };
   for (let n = 0; n < 7; n += 1) assert.equal((n + act(i6, n)) % 7, 6);
   assert.equal(tiName(compose(i6, element(1))), 'I₅');
+});
+
+test('representativeJv acts as its own symmetry, and names flips as inversions at the octave and above', () => {
+  for (const e of ALL_ELEMENTS) {
+    const jv = representativeJv(e);
+    assert.deepEqual(element(jv), e);
+    if (e.kind === 'flip') assert.ok(jv <= -7 && jv >= -13);
+    else assert.ok(jv >= 0 && jv <= 6);
+  }
 });
