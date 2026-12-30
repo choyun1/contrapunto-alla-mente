@@ -18,7 +18,7 @@
 // place − course, which is the guide interval of the imaginary cantus method
 // (imaginary-cantus.js) and the Jv of a Taneyev chart (rules.js).
 
-import { isConsonant } from './rules.js';
+import { fixedConsonances, isConsonant } from './rules.js';
 
 /** Bathe's columns, as printed: places up, with the place down that shares each column. */
 export const PLACES = [
@@ -56,12 +56,7 @@ export function batheGuide(place, course) {
 
 /** The intervals the leader may take above the plain song, 1-indexed (1 3 5 6 at most): one cell of the table. */
 export function batheCell(place, course) {
-  const guide = batheGuide(place, course);
-  const fits = [];
-  for (let leader = 0; leader < 7; leader++) {
-    if (isConsonant(leader) && isConsonant(leader + guide)) fits.push(leader + 1);
-  }
-  return fits;
+  return fixedConsonances(batheGuide(place, course), 6).map((leader) => leader + 1);
 }
 
 /** The place up that shares a column with a place down (2 down is 7 up), both 1-indexed. */

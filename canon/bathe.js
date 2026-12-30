@@ -5,7 +5,7 @@
 // zero-indexed (unison 0, 5th 4, octave 7), and each table says which it uses.
 
 import { PLACES, COURSES, MISPRINT, batheTable, batheGuide } from '../src/taneyev/bathe.js';
-import { chart, intervalName } from '../src/taneyev/rules.js';
+import { chart, fixedConsonances, intervalName } from '../src/taneyev/rules.js';
 import { slug, sign } from '../taneyev/chart-card.js';
 import { MOVES, drawMove } from './bathe-examples.js';
 import { mountFold } from './bathe-fold.js';
@@ -66,7 +66,7 @@ function taneyevRow(jv) {
     const { kind } = marks[m];
     return `<td class="c"><span class="sw k-${kind}" title="${intervalName(m)} becomes ${intervalName(m + jv)}">${m} → ${m + jv}</span></td>`;
   });
-  const fits = COLUMNS.filter((m) => marks[m].kind === 'fixed-consonance').map((m) => m + 1).join(' ');
+  const fits = fixedConsonances(jv, 6).map((m) => m + 1).join(' ');
   return `<tr id="bathe-jv${jv}"><th class="c"><a href="../taneyev/charts.html#${slug(jv)}">${sign(jv)}</a></th>${cells.join('')}<td class="c">${fits}</td></tr>`;
 }
 
