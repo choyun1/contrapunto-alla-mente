@@ -15,6 +15,20 @@ change. Treat these as rules, not suggestions.
 - Cho previews site changes before merge: publish a preview, number the
   examples, and fold corrections into the same PR.
 
+## Commits, issues and changes
+
+- Work on a branch and open a pull request; Cho reviews and merges every one.
+- Commits are authored as Adrian Cho, with a `Co-Authored-By` trailer for the
+  AI assistant that helped.
+- Open a GitHub issue for any idea or bug not done in the same sitting, saying
+  what is wanted, how it came up and what counts as done. A pull request that
+  finishes one says `Closes #N`. Close a declined idea as "not planned", with
+  its reason. A fix done in the same sitting needs no issue.
+- Any change to what a page shows or plays is listed in `CHANGELOG.md` with
+  its size (which examples, which pages), and said in the pull request.
+- Comments state the reason itself, so they read without a design document;
+  a decision label ("D4") may follow as a pointer, never replace the reason.
+
 ## Organization
 
 - **One rules core per method.** Music logic (intervals, marks, checks) lives in
@@ -28,8 +42,9 @@ change. Treat these as rules, not suggestions.
 - **Fixed music examples** are LilyPond files in `scores/`, named for what they
   show (`parallel-thirds-jv-7.ly`). CI compiles them; don't commit generated SVG.
 - **Plans live in one place.** What the site plans to add is listed only in the
-  home page's Planned section (and the README Roadmap). Other pages, like
-  `intro/`, link there instead of naming plans.
+  home page's Planned section and the README Roadmap, which hold the same
+  items, each pointing to its GitHub issue. Other pages, like `intro/`, link
+  there instead of naming plans.
 - **No build step and no dependencies** unless there's a clear need. Plain ES
   modules that run as-is in the browser and in Node.
 
@@ -60,3 +75,7 @@ change. Treat these as rules, not suggestions.
 - Hedge historical claims.
 - Spell out centuries ("fifteenth century"), since "15th" also reads as an interval.
 - Keep notes neutral; no disparaging remarks about examples or attempts.
+- Say only what was checked: a claim on the site names its source, test or
+  listening, and a guess is called a guess. No self-praise ("simply", "really").
+- Define a term the first time a page uses it (J<sub>v</sub>, CF, ICF, proposta).
+- The site says, in every page footer, that it was built with Claude.
