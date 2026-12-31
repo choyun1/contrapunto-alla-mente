@@ -11,19 +11,16 @@ import { screenTune, screenSetting, withSketch, compareSketched } from '../src/t
 import { parseSpelledPitch } from '../src/common/diatonic.js';
 import { ORDERS } from '../src/taneyev/canon-voices.js';
 import { SAMPLE_TUNES } from './screen-tunes.js';
-import { drawSketchCard } from './screen-score.js';
+import { drawSketchCard, settingLabel } from './screen-score.js';
 import { samplesHtml, sampleSourceHtml } from './screen-compare.js';
 
 const $ = (id) => document.getElementById(id);
-
-/** How many settings are shown at first, and added by each "more" click. */
-const PAGE = 6;
 
 /** Settings worked out per pause, so the page stays responsive while it works. */
 const BATCH = 6;
 
 /** The page's state: the tune, which notes lost an accidental, and the ranked settings. */
-const state = { cantus: [], dropped: [], ranked: [], shown: 0, run: 0 };
+const state = { cantus: [], dropped: [], ranked: [], run: 0 };
 
 /** Reads the tune. Returns { steps, dropped } (zero-based bars that lost a sharp or flat) or { error }. */
 function readTune(text) {
@@ -67,20 +64,19 @@ function rankSample(tune, cantus) {
     .sort(compareSketched);
 }
 
-/** Draws the next PAGE settings as cards and shows or hides the "more" button. */
-function showMore() {
-  const next = state.ranked.slice(state.shown, state.shown + PAGE);
-  next.forEach((setting, k) => drawSketchCard($('sc-cards'), state.cantus, setting, state.shown + k + 1, state.dropped));
-  state.shown += next.length;
-  $('sc-more').hidden = state.shown >= state.ranked.length;
+/** Draws the setting chosen in the results menu, alone, so the page holds one score at a time. */
+function showPicked() {
+  const index = Number($('sc-pick').value);
+  $('sc-cards').replaceChildren();
+  drawSketchCard($('sc-cards'), state.cantus, state.ranked[index], index + 1, state.dropped);
 }
 
-/** Shows a ranked list from the start. */
+/** Fills the results menu with a ranked list, easiest first, and shows the easiest. */
 function showRanked(ranked) {
   state.ranked = ranked;
-  state.shown = 0;
-  $('sc-cards').replaceChildren();
-  showMore();
+  $('sc-pick').innerHTML = ranked.map((setting, k) => `<option value="${k}">${settingLabel(setting, k + 1)}</option>`).join('');
+  $('sc-pick-row').hidden = false;
+  showPicked();
 }
 
 /** Reads the tune field and shows its easiest canons, using worked-out results for an unchanged sample. */
@@ -98,7 +94,7 @@ async function run() {
     return;
   }
   $('sc-cards').replaceChildren();
-  $('sc-more').hidden = true;
+  $('sc-pick-row').hidden = true;
   const ranked = await rankAll(steps, state.run);
   if (ranked) showRanked(ranked);
 }
@@ -124,7 +120,7 @@ function wire() {
   $('sc-run').addEventListener('click', run);
   $('sc-notes').addEventListener('change', () => { $('sc-sample').value = ''; $('sc-source').innerHTML = ''; run(); });
   $('sc-sample').addEventListener('change', () => useSample($('sc-sample').value));
-  $('sc-more').addEventListener('click', showMore);
+  $('sc-pick').addEventListener('change', showPicked);
   $('sc-samples').addEventListener('click', (event) => {
     const button = event.target.closest('[data-sample]');
     if (!button) return;

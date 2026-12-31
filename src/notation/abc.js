@@ -138,9 +138,10 @@ export function twoVoiceTune(measures, { names = ['I', 'II'] } = {}) {
  * voices: [{ id, key, textKey, name }], where `key` names each measure's pitch
  * for that voice and `textKey` its text. With sortByPitch, higher-sounding
  * voices get higher staves (voices that sit level keep the order given);
- * without it, the staves keep the order given.
+ * without it, the staves keep the order given. `key` is an abc key name
+ * (default 'C'); the steps are read as notes of that key's scale.
  */
-export function voicesTune(measures, voices, { sortByPitch = true } = {}) {
+export function voicesTune(measures, voices, { sortByPitch = true, key = 'C' } = {}) {
   const starts = lineStarts(measures);
   const staves = voices.map((voice) => {
     const steps = fillRests(measures.map((m) => firstStep(m[voice.key])));
@@ -159,7 +160,7 @@ export function voicesTune(measures, voices, { sortByPitch = true } = {}) {
     'X:1',
     'M:none',
     'L:1',
-    'K:C',
+    `K:${key}`,
     `%%score ${order.join(' ')}`,
     ...staves.map((staff) => `V:${staff.id} clef=${staff.clefs[0]} name="${staff.name}"`),
     ...interleave(staves, starts.length),

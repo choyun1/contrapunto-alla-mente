@@ -102,6 +102,20 @@ export function canonOverCantus(setup) {
 const BROKEN_BAR_COST = 100;
 
 /**
+ * Extra cost, per scale step, for a sketch's proposta further than a 6th from
+ * the cantus. Wide spacing pushed the three voices across three octaves and
+ * onto many ledger lines (Cho, 2026-12-31); this keeps them closer when the
+ * rules allow it, without ever breaking a bar to do so.
+ */
+const SPREAD_COST = 1;
+
+/** The spread cost of the proposta's newest note. */
+function spreadCost(proposta, setup, bar) {
+  const distance = Math.abs(proposta[bar] - setup.cantus[bar]);
+  return Math.max(0, distance - 5) * SPREAD_COST;
+}
+
+/**
  * Notes the nearest sketch may try in one bar: those step 3 allows, or when
  * none fits, every note on the proposta's side of the cantus, from a 3rd to a
  * 10th away, that is consonant with the cantus alone. Returns steps.
@@ -120,7 +134,7 @@ function sketchChoices(setup, bar) {
 
 /**
  * The nearest whole-note sketch over the cantus: the proposta that breaks the
- * fewest bars, and among those the smoothest, by the same search as
+ * fewest bars, and among those the smoothest and closest to the cantus, by the same search as
  * canonOverCantus. Unlike that search it always returns a proposta, so every
  * setup can be heard; the bars it breaks are where the composer needs a
  * suspension, a decorated line, or a free passage.
@@ -134,7 +148,7 @@ export function nearestSketch(setup) {
       for (const note of sketchChoices(setup, bar)) {
         const longer = [...proposta, note];
         const broken = passesBar(longer, setup, bar) ? 0 : BROKEN_BAR_COST;
-        const total = cost + broken + barCost(longer, setup, bar);
+        const total = cost + broken + barCost(longer, setup, bar) + spreadCost(longer, setup, bar);
         const key = tailKey(longer, setup.delay);
         if (!next.has(key) || total < next.get(key).cost) next.set(key, { proposta: longer, cost: total });
       }

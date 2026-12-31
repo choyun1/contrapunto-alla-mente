@@ -13,7 +13,8 @@
 import { imaginaryCantus, propostaChoices, guideTable } from '../src/taneyev/imaginary-cantus.js';
 import { VOICE, LABEL, ORDERS, isAbove, setupFor } from '../src/taneyev/canon-voices.js';
 import { voicesTune } from '../src/notation/abc.js';
-import { block, show } from '../src/notation/playback.js';
+import { block, showWithAudio, withVoiceSounds, TEMPO, TRIO } from '../src/notation/playback.js';
+import { bestTransposition } from '../src/notation/register.js';
 import { pitchName } from '../src/common/diatonic.js';
 import { setupName } from './over-cantus-table.js';
 import { sign } from './names.js';
@@ -27,14 +28,18 @@ function staves(order) {
   return [...pair, imaginary];
 }
 
-/** One measure per tune note: the cantus, the allowed proposta notes (lowest first), the ICF, and Jv. */
-function measuresFor(setup) {
+/**
+ * One measure per tune note: the cantus, the allowed proposta notes (lowest
+ * first), the ICF, and Jv, every pitch moved by `move` scale steps.
+ */
+function measuresFor(setup, move) {
   const imaginary = imaginaryCantus(setup.cantus, setup.entry, setup.delay);
   const rows = guideTable(setup);
+  const moved = (step) => (step === null ? null : step + move);
   return setup.cantus.map((note, bar) => ({
-    cantus: note,
-    options: { chord: propostaChoices(setup, bar, { allowFourth: true }).sort((a, b) => a - b) },
-    imaginary: imaginary[bar],
+    cantus: moved(note),
+    options: { chord: propostaChoices(setup, bar, { allowFourth: true }).sort((a, b) => a - b).map(moved) },
+    imaginary: moved(imaginary[bar]),
     text: rows[bar].jv === null ? undefined : sign(rows[bar].jv),
   }));
 }
@@ -50,11 +55,14 @@ function colorScore(element, measures, voices) {
   });
 }
 
-/** Draws the score for one setup (canon-voices.js setupFor) into `element`. */
-export function drawSettingScore(element, setup) {
+/**
+ * Draws the allowed notes for one setup (canon-voices.js setupFor) into
+ * `element`, in the key and octave its sketch is drawn in.
+ */
+export function drawSettingScore(element, setup, { move = 0, key = 'C' } = {}) {
   const voices = staves(setup.order);
-  const measures = measuresFor(setup);
-  const abc = voicesTune(measures, voices, { sortByPitch: false });
+  const measures = measuresFor(setup, move);
+  const abc = voicesTune(measures, voices, { sortByPitch: false, key });
   ABCJS.renderAbc(element, abc, { add_classes: true, foregroundColor: 'currentColor', responsive: 'resize', staffwidth: 640 });
   colorScore(element, measures, voices);
 }
@@ -87,10 +95,64 @@ function reworkLink(cantus, setting) {
   return `over-cantus.html?${query}`;
 }
 
-/** The sketch as an abc tune: one staff per sounding voice, in the setting's order. */
-function sketchTune(setting) {
-  const voices = setting.order.map((key) => ({ id: LABEL[key], key, name: LABEL[key] }));
-  return voicesTune(setting.sketch.chords, voices, { sortByPitch: false });
+/** Every voice of the sketch, top staff first, as lists of steps (null where silent). */
+const voiceLines = (setting) => setting.order.map((key) => setting.sketch.chords.map((chord) => chord[key]));
+
+/** The sketch's bars moved by `move` scale steps, so the score sits where it reads best. */
+const movedChords = (setting, move) => setting.sketch.chords.map((chord) => Object.fromEntries(
+  Object.entries(chord).map(([voice, step]) => [voice, step === null ? null : step + move]),
+));
+
+/**
+ * The bars with each canon voice's first note shortened to a half note after a
+ * half rest, so P enters half a bar after the CF and R copies that entrance.
+ * The late entrance sets the CF apart from the canonic voices (Cho, 2026-12-31). Only the first note changes; every later note keeps its
+ * downbeat, so the sketch is still the whole-note counterpoint that was checked.
+ */
+function withHalfBarEntrances(chords) {
+  const entered = new Set();
+  return chords.map((chord) => Object.fromEntries(Object.entries(chord).map(([voice, step]) => {
+    if (voice === VOICE.CANTUS || step === null || entered.has(voice)) return [voice, step];
+    entered.add(voice);
+    return [voice, [{ step: null, length: '1/2' }, { step, length: '1/2' }]];
+  })));
+}
+
+/**
+ * The opening dynamic of each staff: the cantus a level above the canon
+ * voices, so the tune the canon is built on stays in the ear (Cho, 2026-12-31).
+ */
+const dynamicOf = (voice) => (voice === VOICE.CANTUS ? '!mf!' : '!mp!');
+
+/**
+ * The sketch as abc, moved to the key and octave with the fewest ledger lines
+ * (register.js): one staff per sounding voice, in the setting's order.
+ * Returns { abc, audioAbc }, where audioAbc gives each staff its trio
+ * instrument from the top (flute, violin, cello) and its opening dynamic.
+ */
+function sketchTunes(setting) {
+  const { move, key } = bestTransposition(voiceLines(setting));
+  const voices = setting.order.map((voice) => ({ id: LABEL[voice], key: voice, name: LABEL[voice] }));
+  const abc = voicesTune(withHalfBarEntrances(movedChords(setting, move)), voices, { sortByPitch: false, key });
+  const soundOf = (id) => {
+    const index = voices.findIndex((voice) => voice.id === id);
+    return { program: TRIO[index], dynamic: dynamicOf(voices[index].key) };
+  };
+  return { abc, soundOf, move, key };
+}
+
+/** Draws every note in the given bars in red. */
+function markBroken(wrap, brokenBars) {
+  for (const bar of brokenBars) {
+    wrap.querySelectorAll(`.abcjs-note.abcjs-mm${bar}`).forEach((note) => { note.style.color = 'var(--no)'; });
+  }
+}
+
+/** The menu entry for one setting: its rank, its name, and how many bars break a rule. */
+export function settingLabel(setting, rank) {
+  const broken = setting.sketch.brokenBars.length;
+  const bars = broken === 0 ? 'no bar breaks a rule' : `${broken} bar${broken === 1 ? '' : 's'} break${broken === 1 ? 's' : ''} a rule`;
+  return `${rank}. ${setupName(setting)} (${bars})`;
 }
 
 /**
@@ -99,14 +161,15 @@ function sketchTune(setting) {
  * `rank` counts from 1; `dropped` lists bars whose accidental was dropped.
  */
 export function drawSketchCard(parent, cantus, setting, rank, dropped) {
-  const broken = new Set(setting.sketch.brokenBars);
+  const { abc, soundOf, move, key } = sketchTunes(setting);
   const wrap = block(parent, `${rank}. ${setupName(setting)}`, sketchCaption(setting.sketch.brokenBars, dropped));
-  show(wrap, sketchTune(setting), (bar) => (broken.has(bar) ? 'var(--no)' : ''));
+  showWithAudio(wrap, abc, abc, { tempo: TEMPO.EXAMPLE, voiceSounds: (text) => withVoiceSounds(text, soundOf) });
+  markBroken(wrap, setting.sketch.brokenBars);
   wrap.insertAdjacentHTML('beforeend', `<p class="note"><a href="${reworkLink(cantus, setting)}">Rework this sketch on the Write a canon page</a></p>
     <details class="allowed"><summary>Show the notes each bar allows</summary><div class="allowed-score"></div></details>`);
   const details = wrap.querySelector('details');
   details.addEventListener('toggle', () => {
     const box = details.querySelector('.allowed-score');
-    if (details.open && !box.childElementCount) drawSettingScore(box, setupFor({ cantus, ...setting }));
+    if (details.open && !box.childElementCount) drawSettingScore(box, setupFor({ cantus, ...setting }), { move, key });
   });
 }

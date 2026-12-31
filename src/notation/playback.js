@@ -78,7 +78,8 @@ const LINE_BREAKS = { minSpacing: 1.8, maxSpacing: 2.7, preferredMeasuresPerLine
 
 /**
  * Renders abc into a block and wires the play button to `audioAbc`, which
- * may differ from what is drawn, played by a string trio (inStrings). Staff `silentVoice` (counted from 0, top
+ * may differ from what is drawn, played by a string trio (inStrings) unless
+ * `voiceSounds` gives each voice another sound (withVoiceSounds). Staff `silentVoice` (counted from 0, top
  * down), when given, is drawn in gray: the audio leaves it out, so it is seen
  * but not heard (the imaginary cantus). It plays at `tempo`, TEMPO.NOTEBOOK
  * unless an example asks for its own, with any `breaths` the example lists
@@ -86,7 +87,7 @@ const LINE_BREAKS = { minSpacing: 1.8, maxSpacing: 2.7, preferredMeasuresPerLine
  * playback tune is made at the first click, so a page of many examples draws
  * only what it shows.
  */
-export function showWithAudio(wrap, abc, audioAbc, { silentVoice, tempo = TEMPO.NOTEBOOK, breaths, ritardando } = {}) {
+export function showWithAudio(wrap, abc, audioAbc, { silentVoice, tempo = TEMPO.NOTEBOOK, breaths, ritardando, voiceSounds = inStrings } = {}) {
   const score = wrap.querySelector('.score');
   const [tune] = ABCJS.renderAbc(score, abc, { ...RENDER_OPTIONS, wrap: LINE_BREAKS });
   if (silentVoice !== undefined) {
@@ -100,7 +101,7 @@ export function showWithAudio(wrap, abc, audioAbc, { silentVoice, tempo = TEMPO.
     shape: (voices) => holdFinalNotes(stretchNotes(breatheAt(voices, times), playedTime)),
     playedTime,
   };
-  button.addEventListener('click', () => toggle(audioTune(inStrings(audioAbc)), button, STRINGS.treble, tempo, timing));
+  button.addEventListener('click', () => toggle(audioTune(voiceSounds(audioAbc)), button, STRINGS.treble, tempo, timing));
   return tune;
 }
 
@@ -158,21 +159,46 @@ export const SOUND = {
 const STRINGS = { treble: 40, alto: 41, tenor: 41, bass: 42 };
 
 /**
- * The abc with each voice set to its string instrument: a `%%MIDI program`
- * line ahead of the voice's first music line, chosen by the clef on its
+ * The abc with each voice given its own sound: a `%%MIDI program` line ahead
+ * of the voice's first music line, and the voice's opening dynamic (such as
+ * '!mf!') in front of its first note when there is one. `soundOf(id, clef)`
+ * returns { program, dynamic } for a voice, from its id and the clef on its
  * `V:` header line.
  */
-export function inStrings(abc) {
+export function withVoiceSounds(abc, soundOf) {
   const clefs = Object.fromEntries([...abc.matchAll(/^V:\s*(\S+).*?clef=(\w+)/gm)].map((m) => [m[1], m[2]]));
   const seen = new Set();
-  return abc.split('\n').map((line) => {
-    const id = /^\[V:\s*([^\]\s]+)\]/.exec(line)?.[1];
-    if (!id || seen.has(id)) return line;
-    seen.add(id);
-    const program = STRINGS[clefs[id]] ?? STRINGS.treble;
-    return `[V:${id}]\n%%MIDI program ${program}\n${line.replace(/^\[V:[^\]]+\]\s*/, '')}`;
-  }).join('\n');
+  const out = [];
+  let pendingDynamic = ''; // a dynamic waiting for the voice's first line of notes
+  for (const line of abc.split('\n')) {
+    // a voice line may carry more after its name, as in [V:P clef=treble]
+    const voiceLine = /^(\[V:\s*([^\]\s]+)[^\]]*\])\s*(.*)$/.exec(line);
+    if (voiceLine && !seen.has(voiceLine[2])) {
+      const [, head, id, rest] = voiceLine;
+      seen.add(id);
+      const { program, dynamic = '' } = soundOf(id, clefs[id]);
+      out.push(head, `%%MIDI program ${program}`);
+      pendingDynamic = dynamic;
+      if (rest) { out.push(pendingDynamic + rest); pendingDynamic = ''; }
+    } else if (pendingDynamic && line.trim() && !/^(%|\[V:)/.test(line)) {
+      out.push(pendingDynamic + line);
+      pendingDynamic = '';
+    } else {
+      out.push(line);
+    }
+  }
+  return out.join('\n');
 }
+
+/** The abc with each voice set to its string instrument, chosen by its clef. */
+export const inStrings = (abc) => withVoiceSounds(abc, (id, clef) => ({ program: STRINGS[clef] ?? STRINGS.treble }));
+
+/**
+ * The trio the Screen a tune page plays in, by staff from the top: flute,
+ * violin, and cello (General MIDI 73, 40, and 42), as Cho asked (2026-12-31),
+ * so the three voices are told apart by sound as well as by register.
+ */
+export const TRIO = [SOUND.FLUTE, 40, 42];
 
 /**
  * Where the recorded notes come from: the soundfont made for abcjs, whose
