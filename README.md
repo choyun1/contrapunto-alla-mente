@@ -5,7 +5,7 @@
 
 Contrapunto alla mente is a website for learning to improvise counterpoint. Its name is the Italian term for counterpoint made up in the mind while singing, without writing it down; the site's Introduction gives the sources for that term [Morucci 2013]. The site does not write counterpoint for you. It shows the rules so that they can be learned and checked, with fast drills for recall and a workbench for slower exercises. Every page draws its notation and plays it back in the browser. All pages use one rules core, and its tests check it against Taneyev's charts as shown in the *Movable Counterpoint* video course [Gran 2024, 2].
 
-The first sections cover Sergei Taneyev's vertical-shifting counterpoint, the method of his *Convertible Counterpoint in the Strict Style* [Taneyev 1909/1962], and the canon. In a canon the proposta (the leading voice) is copied by the risposta (the voice that imitates it) after a delay. The near-term goal is to write a two-voice canon over a hymn tune used as a cantus firmus (CF), the given melody. Other methods, such as partimento, could become sections of their own, and the [Roadmap](#roadmap) lists the planned ones. [The site](https://choyun1.github.io/contrapunto-alla-mente/) runs in the browser, with nothing to install.
+The first sections cover Sergei Taneyev's vertical-shifting counterpoint, the method of his *Convertible Counterpoint in the Strict Style* [Taneyev 1909/1962], and the canon. In a canon the proposta (the leading voice) is copied by the risposta (the voice that imitates it) after a delay. The near-term goal is to write a two-voice canon over a hymn tune used as a cantus firmus (CF), the given melody. Other methods, such as partimento, could become sections of their own, and the [planned additions](#planned-additions) are listed as GitHub issues. [The site](https://choyun1.github.io/contrapunto-alla-mente/) runs in the browser, with nothing to install.
 
 ## The pages of the site
 
@@ -22,17 +22,9 @@ The [Introduction](https://choyun1.github.io/contrapunto-alla-mente/intro/) defi
 
 The site numbers intervals from zero, as Taneyev does, so the unison is 0, the 2nd is 1, the 3rd is 2, the 5th is 4, and the octave is 7. Shifting interval m by J<sub>v</sub> gives the interval n = m + J<sub>v</sub>. A negative interval means the voices have crossed.
 
-## Roadmap
+## Planned additions
 
-This is the same list as the home page's Planned section. Each item's detail lives in its GitHub issue.
-
-- A tune screener would rank a tune's canon intervals and time distances by how hard their indices are, to find hymn tunes that take a canon well ([#87](https://github.com/choyun1/contrapunto-alla-mente/issues/87)).
-- Two drills would work over a hymn tune: a counterpoint over a chorale tune, heard shifted by J<sub>v</sub>, and then a live canon over one, with imaginary-cantus hints ([#88](https://github.com/choyun1/contrapunto-alla-mente/issues/88), [#89](https://github.com/choyun1/contrapunto-alla-mente/issues/89)).
-- The drills would take sung notes through the microphone ([#90](https://github.com/choyun1/contrapunto-alla-mente/issues/90)).
-- The move chords would flag the two B–F tritones that they now treat as diatonic, where ficta is needed ([#91](https://github.com/choyun1/contrapunto-alla-mente/issues/91)).
-- Bathe's six observations around his canon table would become checks on the Canon over a cantus firmus page ([#92](https://github.com/choyun1/contrapunto-alla-mente/issues/92)).
-- Cho's fixes for Notebook examples marked as not working would go on the WIP page ([#94](https://github.com/choyun1/contrapunto-alla-mente/issues/94)).
-- A partimento section would cover realizing basses with the rule of the octave and the common schemata ([#93](https://github.com/choyun1/contrapunto-alla-mente/issues/93)).
+What the site plans to add is listed in the [open enhancement issues](https://github.com/choyun1/contrapunto-alla-mente/issues?q=is%3Aissue%20is%3Aopen%20label%3Aenhancement). Each issue says what is wanted, how it came up, and what would count as done.
 
 ## Sources, credits, and license
 
