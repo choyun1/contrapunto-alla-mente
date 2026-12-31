@@ -14,7 +14,7 @@ import { imaginaryCantus, propostaChoices, guideTable } from '../src/taneyev/ima
 import { VOICE, LABEL, ORDERS, isAbove, setupFor } from '../src/taneyev/canon-voices.js';
 import { voicesTune } from '../src/notation/abc.js';
 import { block, showWithAudio, withVoiceSounds, TEMPO, TRIO } from '../src/notation/playback.js';
-import { bestTransposition } from '../src/notation/register.js';
+import { bestTransposition, staffClefs, clefFor } from '../src/notation/register.js';
 import { pitchName } from '../src/common/diatonic.js';
 import { setupName } from './over-cantus-table.js';
 import { sign } from './names.js';
@@ -59,9 +59,14 @@ function colorScore(element, measures, voices) {
  * Draws the allowed notes for one setup (canon-voices.js setupFor) into
  * `element`, in the key and octave its sketch is drawn in.
  */
-export function drawSettingScore(element, setup, { move = 0, key = 'C' } = {}) {
-  const voices = staves(setup.order);
+export function drawSettingScore(element, setup, { move = 0, key = 'C', clefs = {} } = {}) {
   const measures = measuresFor(setup, move);
+  // one clef per staff for the whole piece: P and CF as in the sketch above,
+  // the ICF in whichever of treble or bass needs fewer ledger lines
+  const voices = staves(setup.order).map((voice) => ({
+    ...voice,
+    clef: clefs[voice.id] ?? clefFor(measures.map((measure) => measure[voice.key])),
+  }));
   const abc = voicesTune(measures, voices, { sortByPitch: false, key });
   ABCJS.renderAbc(element, abc, { add_classes: true, foregroundColor: 'currentColor', responsive: 'resize', staffwidth: 640 });
   colorScore(element, measures, voices);
@@ -127,18 +132,21 @@ const dynamicOf = (voice) => (voice === VOICE.CANTUS ? '!mf!' : '!mp!');
 /**
  * The sketch as abc, moved to the key and octave with the fewest ledger lines
  * (register.js): one staff per sounding voice, in the setting's order.
- * Returns { abc, audioAbc }, where audioAbc gives each staff its trio
- * instrument from the top (flute, violin, cello) and its opening dynamic.
+ * Each staff keeps one clef throughout. Returns { abc, soundOf, move, key,
+ * clefOf }, where soundOf gives each staff its trio instrument from the top
+ * (flute, violin, cello) and its opening dynamic.
  */
 function sketchTunes(setting) {
   const { move, key } = bestTransposition(voiceLines(setting));
-  const voices = setting.order.map((voice) => ({ id: LABEL[voice], key: voice, name: LABEL[voice] }));
+  const clefs = staffClefs(setting.order.length);
+  const voices = setting.order.map((voice, k) => ({ id: LABEL[voice], key: voice, name: LABEL[voice], clef: clefs[k] }));
   const abc = voicesTune(withHalfBarEntrances(movedChords(setting, move)), voices, { sortByPitch: false, key });
   const soundOf = (id) => {
     const index = voices.findIndex((voice) => voice.id === id);
     return { program: TRIO[index], dynamic: dynamicOf(voices[index].key) };
   };
-  return { abc, soundOf, move, key };
+  const clefOf = Object.fromEntries(voices.map((voice) => [voice.id, voice.clef]));
+  return { abc, soundOf, move, key, clefOf };
 }
 
 /** Draws every note in the given bars in red. */
@@ -161,7 +169,7 @@ export function settingLabel(setting, rank) {
  * `rank` counts from 1; `dropped` lists bars whose accidental was dropped.
  */
 export function drawSketchCard(parent, cantus, setting, rank, dropped) {
-  const { abc, soundOf, move, key } = sketchTunes(setting);
+  const { abc, soundOf, move, key, clefOf } = sketchTunes(setting);
   const wrap = block(parent, `${rank}. ${setupName(setting)}`, sketchCaption(setting.sketch.brokenBars, dropped));
   showWithAudio(wrap, abc, abc, { tempo: TEMPO.EXAMPLE, voiceSounds: (text) => withVoiceSounds(text, soundOf) });
   markBroken(wrap, setting.sketch.brokenBars);
@@ -170,6 +178,6 @@ export function drawSketchCard(parent, cantus, setting, rank, dropped) {
   const details = wrap.querySelector('details');
   details.addEventListener('toggle', () => {
     const box = details.querySelector('.allowed-score');
-    if (details.open && !box.childElementCount) drawSettingScore(box, setupFor({ cantus, ...setting }), { move, key });
+    if (details.open && !box.childElementCount) drawSettingScore(box, setupFor({ cantus, ...setting }), { move, key, clefs: clefOf });
   });
 }

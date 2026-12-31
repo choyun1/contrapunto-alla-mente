@@ -13,7 +13,8 @@ leave every page the same are not listed. See AGENTS.md.
   bars a sketch breaks in red, a link to rework it on Write a canon, and a
   fold that draws the notes each bar allows as stacked chords. Each score is
   moved to the key and octave with the fewest ledger lines for a flute, a
-  violin, and a cello (`src/notation/register.js`), and plays in that trio
+  violin, and a cello (`src/notation/register.js`), each staff keeping one
+  clef throughout (treble, treble, and bass from the top), and plays in that trio
   from the top staff down, with the CF a dynamic level louder (mf against
   mp). P and R each enter after a half rest with a half note, so the CF
   stands apart; later notes keep their downbeats. The sketch search prefers P

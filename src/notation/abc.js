@@ -58,7 +58,7 @@ function fillRests(steps) {
   return filled;
 }
 
-/** The clef each measure of one voice is drawn in, as voicesTune draws it (key: e.g. 'voiceI'). */
+/** The clef each measure of one voice is drawn in, as voicesTune draws it unless given a clef (key: e.g. 'voiceI'). */
 export function clefsOf(measures, key) {
   return clefsForVoice(fillRests(measures.map((m) => firstStep(m[key]))));
 }
@@ -139,13 +139,15 @@ export function twoVoiceTune(measures, { names = ['I', 'II'] } = {}) {
  * for that voice and `textKey` its text. With sortByPitch, higher-sounding
  * voices get higher staves (voices that sit level keep the order given);
  * without it, the staves keep the order given. `key` is an abc key name
- * (default 'C'); the steps are read as notes of that key's scale.
+ * (default 'C'); the steps are read as notes of that key's scale. A voice
+ * with a `clef` keeps that clef throughout; others change clef where it saves
+ * ledger lines (clefs.js).
  */
 export function voicesTune(measures, voices, { sortByPitch = true, key = 'C' } = {}) {
   const starts = lineStarts(measures);
   const staves = voices.map((voice) => {
     const steps = fillRests(measures.map((m) => firstStep(m[voice.key])));
-    const clefs = clefsOf(measures, voice.key);
+    const clefs = voice.clef ? measures.map(() => voice.clef) : clefsOf(measures, voice.key);
     return {
       ...voice,
       middle: median(steps),

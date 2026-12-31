@@ -24,3 +24,16 @@ test('a key with sharps or flats is chosen only when it saves ledger lines', () 
   assert.equal(typeof key, 'string');
   assert.ok(Math.abs(move) <= 11);
 });
+
+test('each staff keeps one clef: treble on top and in the middle, bass at the bottom', async () => {
+  const { staffClefs } = await import('../src/notation/register.js');
+  assert.deepEqual(staffClefs(3), ['treble', 'treble', 'bass']);
+});
+
+test('voicesTune keeps a voice given a clef in that clef, with no clef change', async () => {
+  const { voicesTune } = await import('../src/notation/abc.js');
+  const measures = [{ low: parsePitch('C2') }, { low: parsePitch('C5') }, { low: parsePitch('C2') }];
+  const abc = voicesTune(measures, [{ id: 'B', key: 'low', name: 'B', clef: 'bass' }]);
+  assert.doesNotMatch(abc, /K:clef=/);
+  assert.match(abc, /\[V:B clef=bass\]/);
+});

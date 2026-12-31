@@ -32,25 +32,36 @@ const KEY_BY_LETTER = [
 const ACCIDENTAL_COST = 2;
 
 /**
- * How each staff is read and played, by its place in the score: its clefs
- * and the lowest note of the trio instrument that plays it (playback.js TRIO).
+ * How each staff is read and played, by its place in the score: its one clef,
+ * kept for the whole piece (Cho, 2026-12-31: no clef changes mid-piece), and
+ * the lowest note of the trio instrument that plays it (playback.js TRIO).
  * The top staff is a flute in treble (lowest C4), a middle staff a violin in
- * treble or alto (lowest G3), and the bottom staff a cello in bass (lowest C2).
+ * treble (lowest G3), and the bottom staff a cello in bass (lowest C2).
  */
 const PLACES = {
-  top: { clefs: ['treble'], lowest: 28 },
-  middle: { clefs: ['treble', 'alto'], lowest: 25 },
-  bottom: { clefs: ['bass'], lowest: 14 },
+  top: { clef: 'treble', lowest: 28 },
+  middle: { clef: 'treble', lowest: 25 },
+  bottom: { clef: 'bass', lowest: 14 },
 };
 
 /** Cost of each note below its instrument's lowest note, in ledger lines. */
 const BELOW_RANGE_COST = 5;
 
-/** Ledger lines a voice needs in the best of its clefs, plus the cost of notes its instrument can't reach. */
-function voiceCost(steps, { clefs, lowest }) {
+/** Ledger lines a voice needs in its clef, plus the cost of notes its instrument can't reach. */
+function voiceCost(steps, { clef, lowest }) {
   const sounding = steps.filter((step) => step !== null);
-  const lines = Math.min(...clefs.map((clef) => sounding.reduce((sum, step) => sum + ledgerLines(step, clef), 0)));
+  const lines = sounding.reduce((sum, step) => sum + ledgerLines(step, clef), 0);
   return lines + BELOW_RANGE_COST * sounding.filter((step) => step < lowest).length;
+}
+
+/** The clef of each staff, top to bottom, for a score of `count` staves. */
+export const staffClefs = (count) => Array.from({ length: count }, (_, k) => PLACES[placeOf(k, count)].clef);
+
+/** The clef, treble or bass, in which a voice needs fewer ledger lines (treble on a tie). */
+export function clefFor(steps) {
+  const sounding = steps.filter((step) => step !== null);
+  const lines = (clef) => sounding.reduce((sum, step) => sum + ledgerLines(step, clef), 0);
+  return lines('bass') < lines('treble') ? 'bass' : 'treble';
 }
 
 /** The place of a staff from its index, top to bottom. */
