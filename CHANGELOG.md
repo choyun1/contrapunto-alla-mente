@@ -8,10 +8,16 @@ leave every page the same are not listed. See AGENTS.md.
 - **New page, Screen a tune** (`canon/screen.html`, a new tab beside Write a
   canon under Canon over a CF): it takes one tune, tries every voice order,
   interval of entrance up to a 15th, and delay of 1 to 3 tune notes, writes
-  the nearest whole-note sketch for each (`nearestSketch`), and shows the six
-  easiest as playable scores, with the bars a sketch breaks in red, a link to
-  rework each on Write a canon, and a fold that draws the notes each bar
-  allows as stacked chords. More appear six at a time. A menu offers 20
+  the nearest whole-note sketch for each (`nearestSketch`), and lists them
+  easiest first in a menu that shows one playable score at a time, with the
+  bars a sketch breaks in red, a link to rework it on Write a canon, and a
+  fold that draws the notes each bar allows as stacked chords. Each score is
+  moved to the key and octave with the fewest ledger lines for a flute, a
+  violin, and a cello (`src/notation/register.js`), and plays in that trio
+  from the top staff down, with the CF a dynamic level louder (mf against
+  mp). P and R each enter after a half rest with a half note, so the CF
+  stands apart; later notes keep their downbeats. The sketch search prefers P
+  within a 6th of the CF. A menu offers 20
   sample hymn tunes read from Mutopia Project LilyPond files, with their best
   settings worked out ahead, and a list compares them. A typed tune is worked
   out in the page with a progress line (several seconds). Typed sharps and
