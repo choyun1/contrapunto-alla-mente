@@ -33,6 +33,14 @@ leave every page the same are not listed. See AGENTS.md.
   so the screen's links open it filled in, with the sketch as the proposta. Without those, the page is as before.
 - **Home page and README** list the new tab.
 
+## 2026-12-31 (plans move to issues)
+
+- **The home page's Planned list is now one link** (home page, the Planned
+  section, renamed Planned additions). The seven planned items it listed are
+  open GitHub issues labeled enhancement (#87 to #94), and the section now
+  links to that list instead of repeating it, so the plans are kept in one
+  place. The README's Roadmap is replaced by the same link.
+
 ## 2026-12-31 (bug hunt)
 
 - **Handshapes keyboards light the allowed notes again** (Canon handshapes
