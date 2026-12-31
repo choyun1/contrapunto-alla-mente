@@ -43,6 +43,15 @@ export function intervalName(i) {
   return i < 0 ? `${name} (crossed)` : name;
 }
 
+/**
+ * A name with "a" or "an" before it, chosen by how it is said: "an octave",
+ * "an 11th", "an 18th", "an augmented 2nd", but "a 3rd", "a unison" ("yoo").
+ */
+export function withArticle(name) {
+  const saidWithVowel = /^([aeio]|8|11th|18th)/i.test(name);
+  return `${saidWithVowel ? 'an' : 'a'} ${name}`;
+}
+
 // Jv = 0 marks for simple intervals, [upper voice suspended, lower voice suspended].
 // Taneyev §90; matches frame 0055 of video 2.
 const BASE = [

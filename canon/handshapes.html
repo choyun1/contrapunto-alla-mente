@@ -91,8 +91,8 @@
 .from-pick select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 .chords{display:flex;flex-wrap:wrap;gap:6px 18px}.chords figure{margin:0;color:var(--ink)}
 .chords .chord-score{width:110px}.chords figcaption{font-size:.85rem;color:var(--muted)}
-.shape{margin:0;display:grid;gap:6px}.shape>figcaption{font-weight:600}
-.shape .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.shape{margin:0;display:grid;gap:6px;min-width:0}.shape>figcaption{font-weight:600}
+.shape .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;min-width:0}.shape .row>.scroll{max-width:100%}
 .prose{display:grid;gap:10px}.prose p{margin:0;max-width:65ch}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>

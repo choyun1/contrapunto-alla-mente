@@ -96,6 +96,7 @@ test('melodic leaps: a 7th, a 9th and a tritone are not allowed; a 6th and an oc
   const at = (name) => ({ step: p(name), semitones: semitonesInKey(p(name)) });
   assert.equal(leapProblem(at('C4'), at('B4')), 'P leaps a 7th');
   assert.equal(leapProblem(at('C4'), at('D5')), 'P leaps a 9th');
+  assert.equal(leapProblem(at('C4'), at('F5')), 'P leaps an 11th');
   assert.equal(leapProblem(at('F4'), at('B4')), 'P leaps a tritone');
   assert.equal(leapProblem(at('C4'), at('A4')), null);
   assert.equal(leapProblem(at('C4'), at('C5')), null);
