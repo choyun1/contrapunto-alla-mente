@@ -46,6 +46,9 @@ and change. Treat these as rules, not suggestions.
   home page's Planned section and the README Roadmap, which hold the same
   items, each pointing to its GitHub issue. Other pages, like `intro/`, link
   there instead of naming plans.
+- **The code map is in `CONTRIBUTING.md`.** Its table says what each folder
+  and core file holds; add a row when you add one. The README is for people
+  who use the site, so it names pages, not files.
 - **No build step and no dependencies** unless there's a clear need. Plain ES
   modules that run as-is in the browser and in Node.
 
