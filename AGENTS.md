@@ -42,10 +42,9 @@ and change. Treat these as rules, not suggestions.
   something truly local.
 - **Fixed music examples** are LilyPond files in `scores/`, named for what they
   show (`parallel-thirds-jv-7.ly`). CI compiles them; don't commit generated SVG.
-- **Plans live in one place.** What the site plans to add is listed only in the
-  home page's Planned section and the README Roadmap, which hold the same
-  items, each pointing to its GitHub issue. Other pages, like `intro/`, link
-  there instead of naming plans.
+- **Plans live in one place,** the GitHub issues labeled `enhancement`. The
+  home page's Planned additions section and the README link to that list
+  instead of naming plans, and other pages, like `intro/`, name none.
 - **The code map is in `CONTRIBUTING.md`.** Its table says what each folder
   and core file holds; add a row when you add one. The README is for people
   who use the site, so it names pages, not files.
