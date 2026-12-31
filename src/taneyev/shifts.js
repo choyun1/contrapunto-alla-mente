@@ -4,7 +4,7 @@
 // −9 at the 10th, −11 at the 12th. Negative shifts cross the voices (inverse
 // shift); positive ones move them apart (direct shift).
 
-import { intervalName } from './rules.js';
+import { intervalName, withArticle } from './rules.js';
 
 /**
  * The shifts the site offers: up to three octaves either way (±21, inversion
@@ -56,9 +56,6 @@ export const isCommonShift = (jv) => COMMON_SHIFTS.includes(jv);
 /** The BOOK_SHIFTS entry for jv, or undefined when Taneyev does not treat it. */
 export const bookEntry = (jv) => BOOK_SHIFTS.find((entry) => entry.jv === jv);
 
-/** "a" or "an" before an interval name, by sound: "an octave", "an 11th", "an 18th". */
-const article = (name) => (/^(octave|8|11|18)/.test(name) ? 'an' : 'a');
-
 /**
  * The chart's title, e.g. "Invertible at the 12th" for −11 or "Direct shift up
  * a 4th" for +3. An inverse shift of −k inverts at the interval numbered k
@@ -68,7 +65,7 @@ export function shiftTitle(jv) {
   if (jv === 0) return 'Simple counterpoint';
   if (jv < 0) return `Invertible at the ${intervalName(-jv)}`;
   const name = intervalName(jv);
-  return `Direct shift up ${article(name)} ${name}`;
+  return `Direct shift up ${withArticle(name)}`;
 }
 
 /** A sentence about the shift: Taneyev's note and practice order, or that it is outside the book. */

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { allShifts, inRange, isCommonShift, bookEntry, shiftTitle, shiftNote, BOOK_SHIFTS } from '../src/taneyev/shifts.js';
-import { intervalName } from '../src/taneyev/rules.js';
+import { intervalName, withArticle } from '../src/taneyev/rules.js';
 import { isEasyShift } from '../src/taneyev/three-voices.js';
 
 test('the charts page offers every Jv from −21 to +21, as the three-voice page does', () => {
@@ -47,4 +47,15 @@ test('interval names past the 15th take the right ordinal (zero-indexed: 20 is t
   assert.equal(intervalName(20), '21st');
   assert.equal(intervalName(21), '22nd');
   assert.equal(intervalName(-21), '22nd (crossed)');
+});
+
+test('"a" or "an" goes by how the name is said: an octave, an 11th, an 18th, a unison, a 3rd', () => {
+  assert.equal(withArticle('octave'), 'an octave');
+  assert.equal(withArticle(intervalName(10)), 'an 11th');
+  assert.equal(withArticle(intervalName(17)), 'an 18th');
+  assert.equal(withArticle('augmented 2nd'), 'an augmented 2nd');
+  assert.equal(withArticle('unison'), 'a unison');
+  assert.equal(withArticle(intervalName(2)), 'a 3rd');
+  assert.equal(withArticle(intervalName(11)), 'a 12th');
+  assert.equal(shiftTitle(10), 'Direct shift up an 11th');
 });

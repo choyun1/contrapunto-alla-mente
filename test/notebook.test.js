@@ -236,3 +236,10 @@ test('every bar of every Notebook and WIP example is a whole bar, so the drawn b
     }
   }
 });
+
+test('the dissonance count under a score says "misses" for more than one (IC p. 29 has two)', async () => {
+  const { gradeCounts } = await import('../notebook/render.js');
+  assert.equal(gradeCounts([{ grade: 'miss' }, { grade: 'miss' }, { grade: 'mild' }]), '1 mild, 2 misses');
+  assert.equal(gradeCounts([{ grade: 'miss' }]), '1 miss');
+  assert.equal(gradeCounts([{ grade: 'ok' }]), 'none to check');
+});

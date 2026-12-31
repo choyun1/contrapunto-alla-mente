@@ -6,7 +6,7 @@ import {
   handMoves, stackedChord, chordSymbol, rispostaNote, sameNamesBelow,
 } from '../src/taneyev/canon-hands.js';
 import { intervalName } from '../src/taneyev/rules.js';
-import { parsePitch, pitchName, letterOf, MIDDLE_C } from '../src/common/diatonic.js';
+import { parsePitch, pitchName, letterOf, semitonesOf, MIDDLE_C } from '../src/common/diatonic.js';
 import { chordTune } from '../src/notation/abc.js';
 import { drawSmall } from '../src/notation/playback.js';
 import { mountJvPicker } from '../src/ui/jv-picker.js';
@@ -26,16 +26,19 @@ function spanName(span) {
 /** Treble or bass, whichever suits the notes. */
 const clefFor = (steps) => (Math.min(...steps) < MIDDLE_C - 3 ? 'bass' : 'treble');
 
-/** The allowed notes lit on the keyboard (no finger numbers on the keys). */
-const litMoves = (moves) => new Map(moves.map((m) => [m.step, 'kb-on']));
+/** The allowed notes lit on the keyboard, keyed by semitones as keyboard() takes them (no finger numbers on the keys). */
+const litMoves = (moves) => new Map(moves.map((m) => [semitonesOf(m.step), 'kb-on']));
+
+/** A letter tag on the key of a diatonic step: { semitones, text, kind }, as keyboard() takes it. */
+const tagOn = (step, text, kind) => ({ semitones: semitonesOf(step), text, kind });
 
 /** The keyboard for one canon from `from`, with P on the old note and R on the risposta's. */
 function canonKeyboard(from, entry) {
   const moves = handMoves(from, entry);
   const risposta = rispostaNote(from, entry);
   const steps = [...moves.map((m) => m.step), from, risposta];
-  const tags = [{ step: risposta, text: 'R', kind: 'r' }];
-  if (from !== risposta) tags.push({ step: from, text: 'P', kind: 'p' });
+  const tags = [tagOn(risposta, 'R', 'r')];
+  if (from !== risposta) tags.push(tagOn(from, 'P', 'p'));
   return keyboard(Math.min(...steps) - 1, Math.max(...steps) + 1, tags, { lit: litMoves(moves) });
 }
 
@@ -85,7 +88,7 @@ function showShapes() {
     const moves = handMoves(from, entry);
     const steps = moves.map((m) => m.step);
     figure.querySelector('.kb').innerHTML = keyboard(Math.min(...steps) - 1, Math.max(...steps) + 1,
-      [{ step: c4, text: 'R', kind: 'r' }], { lit: litMoves(moves) });
+      [tagOn(c4, 'R', 'r')], { lit: litMoves(moves) });
     drawChords(figure.querySelector('.chords'), from, entry);
   }
 }

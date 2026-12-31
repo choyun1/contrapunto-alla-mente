@@ -67,12 +67,13 @@ function kindText(d) {
   return `${grade} ${what}${where}`;
 }
 
-/** How many of a list's dissonances have each grade past ok, in words: '2 mild, 1 to check, 1 miss'. */
-function gradeCounts(list) {
+/** How many of a list's dissonances have each grade past ok, in words: '2 mild, 1 to check, 2 misses'. */
+export function gradeCounts(list) {
   const count = (grade) => list.filter((d) => d.grade === grade).length;
-  const parts = [[GRADE.MILD, 'mild'], [GRADE.CHECK, 'to check'], [GRADE.MISS, 'miss']]
+  const missWord = (n) => (n === 1 ? 'miss' : 'misses');
+  const parts = [[GRADE.MILD, () => 'mild'], [GRADE.CHECK, () => 'to check'], [GRADE.MISS, missWord]]
     .filter(([grade]) => count(grade) > 0)
-    .map(([grade, words]) => `${count(grade)} ${words}`);
+    .map(([grade, words]) => `${count(grade)} ${words(count(grade))}`);
   return parts.length ? parts.join(', ') : 'none to check';
 }
 
