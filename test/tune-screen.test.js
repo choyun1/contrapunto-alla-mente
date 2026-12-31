@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { screenTune, screenSetting, compareSettings, clearSettings } from '../src/taneyev/tune-screen.js';
+import { screenTune, screenSetting, compareSettings, clearSettings, withSketch, compareSketched } from '../src/taneyev/tune-screen.js';
 import { propostaChoices } from '../src/taneyev/imaginary-cantus.js';
+import { canonOverCantus } from '../src/taneyev/canon-over-cantus.js';
 import { ORDERS, setupFor } from '../src/taneyev/canon-voices.js';
 import { parsePitch, parseSpelledPitch } from '../src/common/diatonic.js';
 
@@ -20,7 +21,7 @@ test('the list is sorted by no-note bars, then parallel dissonant guides, then d
 });
 
 test('on Fux’s cantus every setting with a whole-note framework has no no-note bar and no parallel dissonant guides', () => {
-  const found = screenTune(FUX).filter((setting) => setting.hasFramework);
+  const found = screenTune(FUX).filter((setting) => canonOverCantus(setupFor({ cantus: FUX, ...setting })));
   assert.equal(found.length, 5);
   for (const setting of found) {
     assert.deepEqual(setting.emptyBars, []);
@@ -32,11 +33,22 @@ test('the Write a canon default at one bar has a 9th guide in bar 4, Jv −8 [Gr
   const setting = screenSetting(FUX, { order: R_CF_P, size: 11, delay: 1 });
   assert.equal(setting.jv[3], -8);
   assert.ok(setting.dissonantBars.includes(3));
-  assert.equal(setting.hasFramework, false);
 });
 
-test('the Write a canon default at three bars has a whole-note framework', () => {
-  assert.equal(screenSetting(FUX, { order: R_CF_P, size: 11, delay: 3 }).hasFramework, true);
+test('a sketch breaks no bar exactly when a whole-note framework exists: the default at three bars, not at one', () => {
+  assert.deepEqual(withSketch(FUX, { order: R_CF_P, size: 11, delay: 3 }).sketch.brokenBars, []);
+  assert.ok(withSketch(FUX, { order: R_CF_P, size: 11, delay: 1 }).sketch.brokenBars.length > 0);
+});
+
+test('the nearest sketch at one bar, where no framework exists, breaks a single bar', () => {
+  assert.equal(withSketch(FUX, { order: R_CF_P, size: 11, delay: 1 }).sketch.brokenBars.length, 1);
+});
+
+test('sketched settings sort by broken bars first', () => {
+  const sketched = screenTune(FUX).slice(0, 30).map((setting) => withSketch(FUX, setting)).sort(compareSketched);
+  for (let k = 1; k < sketched.length; k += 1) {
+    assert.ok(sketched[k - 1].sketch.brokenBars.length <= sketched[k].sketch.brokenBars.length);
+  }
 });
 
 test('a no-note bar is one where propostaChoices, with a 4th against the ICF allowed, is empty', () => {

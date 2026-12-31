@@ -20,7 +20,7 @@
 // no further back than that, so nothing better is thrown away.
 
 import { isConsonant, isPerfect, simple } from './rules.js';
-import { propostaChoices } from './imaginary-cantus.js';
+import { propostaChoices, SIDE } from './imaginary-cantus.js';
 import { barProblems, chordAt } from './canon-check.js';
 import { ORDERS, setupFor } from './canon-voices.js';
 
@@ -52,9 +52,15 @@ function edgeCost(proposta, setup, bar) {
   return 0;
 }
 
+/**
+ * The cost of a leap MOVE_COST leaves out (a 6th, a 7th, or wider than an
+ * octave). Only the nearest sketch below meets one, in a bar it breaks anyway.
+ */
+const FORBIDDEN_MOVE_COST = 6;
+
 /** The cost of adding bar k to the proposta. */
 function barCost(proposta, setup, bar) {
-  const move = bar === 0 ? 0 : MOVE_COST[Math.abs(proposta[bar] - proposta[bar - 1])];
+  const move = bar === 0 ? 0 : MOVE_COST[Math.abs(proposta[bar] - proposta[bar - 1])] ?? FORBIDDEN_MOVE_COST;
   return move + contourCost(proposta, bar) + edgeCost(proposta, setup, bar);
 }
 
@@ -86,6 +92,59 @@ export function canonOverCantus(setup) {
   if (!winner) return null;
   const chords = setup.cantus.map((_, bar) => chordAt(winner.proposta, setup, bar));
   return { proposta: winner.proposta, risposta: chords.map((c) => c.risposta), chords };
+}
+
+/**
+ * The cost of a bar that breaks a rule, in the nearest sketch. It is larger
+ * than any total of melodic costs a bar can add, so the search breaks as few
+ * bars as it can before it looks at smoothness.
+ */
+const BROKEN_BAR_COST = 100;
+
+/**
+ * Notes the nearest sketch may try in one bar: those step 3 allows, or when
+ * none fits, every note on the proposta's side of the cantus, from a 3rd to a
+ * 10th away, that is consonant with the cantus alone. Returns steps.
+ */
+function sketchChoices(setup, bar) {
+  const allowed = propostaChoices(setup, bar, { allowFourth: true });
+  if (allowed.length) return allowed;
+  const direction = setup.side === SIDE.ABOVE ? 1 : -1;
+  const notes = [];
+  for (let distance = 2; distance <= 9; distance += 1) {
+    const note = setup.cantus[bar] + direction * distance;
+    if (isConsonant(note - setup.cantus[bar])) notes.push(note);
+  }
+  return notes;
+}
+
+/**
+ * The nearest whole-note sketch over the cantus: the proposta that breaks the
+ * fewest bars, and among those the smoothest, by the same search as
+ * canonOverCantus. Unlike that search it always returns a proposta, so every
+ * setup can be heard; the bars it breaks are where the composer needs a
+ * suspension, a decorated line, or a free passage.
+ * Returns { proposta, risposta, chords, brokenBars } (brokenBars zero-based).
+ */
+export function nearestSketch(setup) {
+  let best = new Map([['', { proposta: [], cost: 0 }]]);
+  for (let bar = 0; bar < setup.cantus.length; bar += 1) {
+    const next = new Map();
+    for (const { proposta, cost } of best.values()) {
+      for (const note of sketchChoices(setup, bar)) {
+        const longer = [...proposta, note];
+        const broken = passesBar(longer, setup, bar) ? 0 : BROKEN_BAR_COST;
+        const total = cost + broken + barCost(longer, setup, bar);
+        const key = tailKey(longer, setup.delay);
+        if (!next.has(key) || total < next.get(key).cost) next.set(key, { proposta: longer, cost: total });
+      }
+    }
+    best = next;
+  }
+  const winner = [...best.values()].sort((a, b) => a.cost - b.cost)[0];
+  const chords = setup.cantus.map((_, bar) => chordAt(winner.proposta, setup, bar));
+  const brokenBars = setup.cantus.map((_, bar) => bar).filter((bar) => !passesBar(winner.proposta, setup, bar));
+  return { proposta: winner.proposta, risposta: chords.map((c) => c.risposta), chords, brokenBars };
 }
 
 /**

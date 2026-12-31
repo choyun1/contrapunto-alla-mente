@@ -31,8 +31,8 @@
 <a href="ficta.html">Ficta</a>
 </nav>
 <h1>Screen a tune for a canon</h1>
-<p class="lead">This page tries every setting of a two-voice canon over one tune and lists the settings from the one that leaves the proposta (P, the leading voice) the most room to the one that leaves it the least. A setting is the order of the three voices, the interval of entrance of the risposta (R, the following voice), and the delay. The page does not write the canon; each row opens the <a href="over-cantus.html">Write a canon</a> page with that setting, where the proposta is written.</p>
-<p class="lead">Each tune note counts as one bar, as on the Write a canon page, so the delay is a number of tune notes, and note lengths are not read. Pitches are diatonic: transpose the tune to C major or a church mode first. A sharp or flat may be typed (F#4, Bb3), but it is dropped before screening, and the bars where that happened are marked.</p>
+<p class="lead">This page tries every two-voice canon over a tune and plays the easiest ones first. A canon here has a proposta (P, the leading voice) and a risposta (R, its copy), over the tune as cantus firmus (CF). The page tries each order of the three voices, each interval of entrance up to a 15th, and a delay of one to three notes. For each, the computer writes the nearest whole-note sketch, a proposta with one note per tune note that breaks as few rules as it can, and the canons are listed by how few bars their sketch breaks. Red bars are where a sketch breaks a rule, which is where the composer needs a suspension, a decorated line, or a free passage. A sketch is a way to hear what a setting offers, not a finished canon; each one opens on the <a href="over-cantus.html">Write a canon</a> page to be reworked.</p>
+<p class="lead">Each tune note counts as one bar, so note lengths are not read and passing eighth notes count as notes. Pitches are read as notes of the scale: move a tune to C major or a church mode first. A typed sharp or flat (F#4, Bb3) is dropped, and the page says where.</p>
 </header>
 <section class="chart" aria-labelledby="tune-h">
 <h2 id="tune-h">The tune</h2>
@@ -41,26 +41,24 @@
 </div>
 <p class="note" id="sc-source"></p>
 <div class="checkform">
-<label><span>Tune, one note per bar</span> <input id="sc-notes" class="wide" type="text" value="D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4" spellcheck="false"></label>
+<label><span>Tune, one note per bar</span> <input id="sc-notes" class="wide" type="text" spellcheck="false"></label>
 </div>
-<div class="actions"><button type="button" id="sc-run">Screen this tune</button></div>
+<div class="actions"><button type="button" id="sc-run">Find canons over this tune</button></div>
 <p class="no" id="sc-error" role="alert"></p>
 <p class="note" id="sc-dropped"></p>
 </section>
-<section class="chart" aria-labelledby="rank-h">
-<h2 id="rank-h">Settings from the most room to the least</h2>
-<p class="note">The settings are sorted by three counts, in this order. The first (no-note bars) counts bars where no proposta note is consonant with both the cantus firmus (CF) and the imaginary cantus firmus (ICF, the copy of the CF that shows what R will meet), so that bar needs a suspension or a decorated line. The second (parallel guides) counts bars where the guide intervals between the CF and the ICF run in parallel 2nds, 7ths, or 9ths, which soon leads to parallel 5ths [Gran 2024, 4, 06:25–07:45]. The third counts bars whose guide interval is dissonant. Ties go to the shorter delay and then the smaller interval. The Framework column says whether the page finds a framework of one note per bar that passes every check. A setting without one may still work with suspensions, as the default of the Write a canon page does.</p>
-<p class="note">The J<sub>v</sub> column gives the vertical shift each bar of the proposta is written in (zero-indexed, so −7 is an octave down). A dissonant guide is shown in red, a dash marks the last bars, which R never copies, and a ° marks a bar whose accidental was dropped.</p>
-<p class="note">The Score button under each setting draws the cantus, the imaginary cantus in gray, and on the proposta’s staff every note the rules allow in each bar, stacked as one chord, with the J<sub>v</sub> above. A red rest marks a bar where no note fits. The chords show the choices, not a proposta; the proposta is written on the Write a canon page.</p>
-<div id="sc-results"></div>
+<section class="chart" aria-labelledby="cards-h">
+<h2 id="cards-h">The easiest canons over this tune</h2>
+<p class="note" id="sc-progress" aria-live="polite"></p>
+<div class="examples" id="sc-cards"></div>
+<div class="actions"><button type="button" id="sc-more" hidden>Show six more</button></div>
 </section>
-<section class="chart" aria-labelledby="compare-h">
-<h2 id="compare-h">The sample tunes compared</h2>
-<p class="note">This table screens every sample tune and counts its clear settings, the ones with no bar where no note fits and no parallel dissonant guides. A longer tune has more bars that can go wrong, so it tends to have fewer clear settings. Each tune’s note count includes passing eighth notes, since note lengths are not read. Click a tune to screen it above.</p>
-<div class="actions"><button type="button" id="sc-compare">Compare the sample tunes</button></div>
-<div id="sc-comparison"></div>
+<section class="chart" aria-labelledby="samples-h">
+<h2 id="samples-h">How the sample tunes compare</h2>
+<p class="note">Each sample tune is listed by how few bars the best sketch over it breaks, worked out ahead over every setting. A longer tune has more bars that can go wrong, so its count runs higher. Click a tune to hear its easiest canons above. The melodies were read by a script from the soprano parts of public-domain LilyPond files in the <a href="https://www.mutopiaproject.org">Mutopia Project</a> [Mutopia]; each names its file when chosen. Whether each tune is in The Hymnal 1982, and in the same version, has not been checked.</p>
+<div id="sc-samples"></div>
 </section>
-<p class="foot">The sample tunes are read from the soprano parts of public-domain LilyPond files in the <a href="https://www.mutopiaproject.org">Mutopia Project</a> [Mutopia]; each tune names its file when chosen. This ranking was checked against one cantus only, Fux’s Dorian cantus, where the 5 settings with a whole-note framework all had no bar of the first two kinds; it is a guide to where to start, not a proof that a setting fails. Sources for the method are on the <a href="over-cantus.html">Write a canon</a> page. The plan behind this page is in <a href="https://github.com/choyun1/contrapunto-alla-mente/issues/87">issue #87</a>. Full references are on the <a href="../intro/#sources-h">introduction</a>.</p>
+<p class="foot">The order of the canons is a guide to where to start, not a proof that a setting fails: a sketch looks for whole notes only, and a red bar may be fine once it is decorated. Sources for the method are on the <a href="over-cantus.html">Write a canon</a> page, and the plan behind this page is in <a href="https://github.com/choyun1/contrapunto-alla-mente/issues/87">issue #87</a>. Full references are on the <a href="../intro/#sources-h">introduction</a>.</p>
 <footer class="foot">
   <a class="github" href="https://github.com/choyun1/contrapunto-alla-mente" aria-label="Source on GitHub" title="Source on GitHub">
     <!-- GitHub mark, from Primer Octicons (MIT) -->
@@ -72,10 +70,10 @@
 <style>.wrap>*{min-width:0}.chart{grid-template-columns:minmax(0,1fr)}
 .actions{display:flex;flex-wrap:wrap;gap:6px}
 .actions button{font:inherit;font-size:.85rem;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 12px;cursor:pointer}
-.jv{font-variant-numeric:tabular-nums;min-width:22ch}.jv .no{font-weight:600}.setting{white-space:nowrap}
-.score-row td{padding:4px 0 12px}.setting-score{max-width:100%}
+#sc-cards .example{max-width:720px}
+.samples{padding-left:1.2em;margin:6px 0 0;display:grid;gap:4px}.allowed summary{cursor:pointer;color:var(--accent)}
 button.link{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
-.score-toggle{font:inherit;font-size:.8rem;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 10px;cursor:pointer}</style>
+</style>
 <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
 <script type="module" src="screen.js"></script>
 <script type="module" src="../src/ui/sub-nav.js"></script>

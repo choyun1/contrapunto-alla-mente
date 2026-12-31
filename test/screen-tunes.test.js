@@ -21,3 +21,13 @@ test('a chord in a bar is written as stacked notes, and an empty chord as a rest
   const abc = voicesTune([{ p: { chord: [30, 32] } }, { p: { chord: [] } }], [{ id: 'P', key: 'p', name: 'P' }], { sortByPitch: false });
   assert.match(abc, /\[EG\]1 \| z1 \|\]/);
 });
+
+test('St. Anne’s stored best setting is the first that withSketch and compareSketched find', async () => {
+  const { screenTune, withSketch, compareSketched } = await import('../src/taneyev/tune-screen.js');
+  const { ORDERS } = await import('../src/taneyev/canon-voices.js');
+  const stAnne = SAMPLE_TUNES.find((tune) => tune.title === 'St. Anne');
+  const cantus = stAnne.notes.split(' ').map((name) => parseSpelledPitch(name).step);
+  const [first] = screenTune(cantus).map((setting) => withSketch(cantus, setting)).sort(compareSketched);
+  const [order, size, delay, broken] = stAnne.best[0];
+  assert.deepEqual([ORDERS[order], size, delay, broken], [first.order, first.size, first.delay, first.sketch.brokenBars.length]);
+});

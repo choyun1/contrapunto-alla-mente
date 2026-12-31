@@ -214,8 +214,9 @@ function wire() {
 
 /**
  * Takes a setting from the page address, as the Screen a tune page links it:
- * ?cf=D4 F4 …&order=0&size=11&delay=3. Anything missing or out of range keeps
- * the page's default.
+ * ?cf=D4 F4 …&order=0&size=11&delay=3, and p=… for a proposta to start from.
+ * Anything missing or out of range keeps the page's default. Returns the
+ * proposta text, or null.
  */
 function readAddress() {
   const query = new URLSearchParams(location.search);
@@ -226,9 +227,14 @@ function readAddress() {
   if (query.has('size') && Number.isInteger(size) && size >= 0 && size <= 14) state.size = size;
   const delay = Number(query.get('delay'));
   if (Number.isInteger(delay) && delay >= 1 && delay <= 8) state.delay = delay;
+  return query.get('p');
 }
 
-readAddress();
+const startingProposta = readAddress();
 initControls();
 wire();
 apply(readCantus);
+if (startingProposta) {
+  $('p-notes').value = startingProposta;
+  apply(readProposta);
+}

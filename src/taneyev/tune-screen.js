@@ -18,9 +18,12 @@
 // with a whole-note framework had no bar of kind 1 or 2, while the plain count
 // of kind 3 left many dead settings near the top. It is a ranking of how much
 // the rules leave free, not a proof that a setting can or cannot be written.
+// The three counts look only at the cantus and its imaginary copy, not at the
+// canon pair itself (P against R), so the page ranks by compareSketched below,
+// which counts the bars a full sketch has to break, and uses them for ties.
 
 import { guideTable, parallelDissonantGuides, propostaChoices, GUIDE } from './imaginary-cantus.js';
-import { canonOverCantus } from './canon-over-cantus.js';
+import { nearestSketch } from './canon-over-cantus.js';
 import { ORDERS, setupFor } from './canon-voices.js';
 
 /** The widest interval of entrance tried: a 15th (14, zero-indexed). */
@@ -40,7 +43,7 @@ function emptyBars(setup) {
 
 /**
  * One setting screened. Returns { order, size, delay, jv, emptyBars,
- * parallelBars, dissonantBars, hasFramework }, where jv lists each bar's shift
+ * parallelBars, dissonantBars }, where jv lists each bar's shift
  * (null once the cantus has run out), parallelBars are the second bars of each
  * parallel pair, and dissonantBars are the bars with a dissonant guide.
  */
@@ -55,7 +58,6 @@ export function screenSetting(cantus, { order, size, delay }) {
     emptyBars: emptyBars(setup),
     parallelBars: parallelDissonantGuides(rows),
     dissonantBars: rows.filter((row) => row.kind === GUIDE.DISSONANT).map((row) => row.bar),
-    hasFramework: canonOverCantus(setup) !== null,
   };
 }
 
@@ -101,3 +103,21 @@ export function screenTune(cantus, { widest = WIDEST, longest = LONGEST } = {}) 
  * many settings of each tune pass this is a quick way to compare tunes.
  */
 export const clearSettings = (settings) => settings.filter((setting) => setting.emptyBars.length === 0 && setting.parallelBars.length === 0);
+
+/**
+ * A screened setting with its nearest whole-note sketch (canon-over-cantus.js)
+ * added as `sketch`: { proposta, risposta, chords, brokenBars }.
+ */
+export function withSketch(cantus, setting) {
+  return { ...setting, sketch: nearestSketch(setupFor({ cantus, ...setting })) };
+}
+
+/**
+ * Negative when sketched setting a is easier than b: fewer bars of its sketch
+ * break a rule, then the screening order above. The sketch checks the canon
+ * pair itself (P against R) as well as both against the cantus, which the
+ * three counts do not, so it is the better guide; the counts break ties.
+ */
+export function compareSketched(a, b) {
+  return a.sketch.brokenBars.length - b.sketch.brokenBars.length || compareSettings(a, b);
+}

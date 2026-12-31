@@ -1,25 +1,29 @@
-// Runs the Screen a tune page (screen.html): reads the tune, screens every
-// setting with src/taneyev/tune-screen.js, and lists them easiest first. Each
-// row links to the Write a canon page with that setting filled in. Display
-// only; the ranking and its reasons are in tune-screen.js.
+// Runs the Screen a tune page (screen.html): reads the tune, tries every
+// setting of a canon over it, and shows the easiest as playable scores, each
+// with the computer's nearest whole-note sketch. The ranking is in
+// src/taneyev/tune-screen.js and the sketch in canon-over-cantus.js; this file
+// only handles the page. Sample tunes come with their best settings worked out
+// ahead (screen-tunes.js), so they show at once; a typed tune is worked out
+// here, a few settings at a time, with a progress line.
 // Intervals are zero-indexed (unison 0, 5th 4, octave 7, 12th 11).
 
-import { screenTune } from '../src/taneyev/tune-screen.js';
-import { parseSpelledPitch, pitchName } from '../src/common/diatonic.js';
-import { ORDERS, setupFor } from '../src/taneyev/canon-voices.js';
-import { setupName } from './over-cantus-table.js';
-import { sign } from './names.js';
-import { drawSettingScore } from './screen-score.js';
+import { screenTune, screenSetting, withSketch, compareSketched } from '../src/taneyev/tune-screen.js';
+import { parseSpelledPitch } from '../src/common/diatonic.js';
+import { ORDERS } from '../src/taneyev/canon-voices.js';
 import { SAMPLE_TUNES } from './screen-tunes.js';
-import { compareSamples, sampleSourceHtml } from './screen-compare.js';
+import { drawSketchCard } from './screen-score.js';
+import { samplesHtml, sampleSourceHtml } from './screen-compare.js';
 
 const $ = (id) => document.getElementById(id);
 
-/** How many settings are listed before the rest are folded away. */
-const SHOWN = 20;
+/** How many settings are shown at first, and added by each "more" click. */
+const PAGE = 6;
 
-/** The tune being screened, as steps, for drawing a setting's score. */
-let current = [];
+/** Settings worked out per pause, so the page stays responsive while it works. */
+const BATCH = 6;
+
+/** The page's state: the tune, which notes lost an accidental, and the ranked settings. */
+const state = { cantus: [], dropped: [], ranked: [], shown: 0, run: 0 };
 
 /** Reads the tune. Returns { steps, dropped } (zero-based bars that lost a sharp or flat) or { error }. */
 function readTune(text) {
@@ -27,98 +31,76 @@ function readTune(text) {
   const notes = names.map(parseSpelledPitch);
   const bad = names.filter((_, k) => notes[k] === null);
   if (bad.length) return { error: `Can’t read: ${bad.join(', ')}. Use names like D4, F#4, or Bb3.` };
-  if (notes.length < 2) return { error: 'Type at least two notes.' };
+  if (notes.length < 4) return { error: 'Type at least four notes.' };
   const dropped = notes.flatMap((note, bar) => (note.accidental === 0 ? [] : [bar]));
   return { steps: notes.map((note) => note.step), dropped };
 }
 
 /** The sentence naming the bars whose accidental was dropped, or ''. */
-function droppedText(names, dropped) {
+function droppedText(dropped) {
   if (!dropped.length) return '';
-  const list = dropped.map((bar) => `bar ${bar + 1} (${names[bar]})`).join(', ');
-  return `The screen uses the diatonic note in ${list}, since sharps and flats are not yet part of the rules core.`;
+  const bars = dropped.map((bar) => bar + 1).join(', ');
+  return `The sharp or flat in bar${dropped.length === 1 ? '' : 's'} ${bars} is dropped, since the rules core reads only the notes of the scale.`;
 }
 
-/** Bar numbers from 1, as a short list, or '—' when there are none. */
-const barList = (bars) => (bars.length ? bars.map((bar) => bar + 1).join(', ') : '—');
+/** Waits for the browser to draw, so a long search doesn't freeze the page. */
+const pause = () => new Promise((resolve) => { setTimeout(resolve, 0); });
 
-/** The J<sub>v</sub> of each bar, dissonant ones in red and dropped-accidental bars marked °. */
-function jvCell(setting, dropped) {
-  const cells = setting.jv.map((jv, bar) => {
-    const mark = dropped.includes(bar) ? '°' : '';
-    if (jv === null) return `–${mark}`;
-    const text = `${sign(jv)}${mark}`;
-    return setting.dissonantBars.includes(bar) ? `<span class="no">${text}</span>` : text;
-  });
-  return `<td class="jv">${cells.join(' ')}</td>`;
+/** Every setting of the tune with its sketch, easiest first, reporting progress as it goes. */
+async function rankAll(cantus, run) {
+  const settings = screenTune(cantus);
+  const sketched = [];
+  for (let k = 0; k < settings.length; k += BATCH) {
+    if (run !== state.run) return null; // a newer tune was asked for
+    sketched.push(...settings.slice(k, k + BATCH).map((setting) => withSketch(cantus, setting)));
+    $('sc-progress').textContent = `Trying every canon over this tune: ${sketched.length} of ${settings.length}.`;
+    await pause();
+  }
+  $('sc-progress').textContent = '';
+  return sketched.sort(compareSketched);
 }
 
-/** The Write a canon page's address with this tune and setting filled in. */
-function writeLink(cantus, setting) {
-  const query = new URLSearchParams({
-    cf: cantus.map(pitchName).join(' '),
-    order: String(ORDERS.findIndex((order) => order.join(' ') === setting.order.join(' '))),
-    size: String(setting.size),
-    delay: String(setting.delay),
-  });
-  return `over-cantus.html?${query}`;
+/** The worked-out best settings of a sample tune, with their sketches. */
+function rankSample(tune, cantus) {
+  return tune.best
+    .map(([order, size, delay]) => withSketch(cantus, screenSetting(cantus, { order: ORDERS[order], size, delay })))
+    .sort(compareSketched);
 }
 
-/** The index of a setting's voice order in ORDERS, as the score button carries it. */
-const orderIndex = (setting) => ORDERS.findIndex((order) => order.join(' ') === setting.order.join(' '));
-
-/** One table row for a setting, followed by a hidden row that holds its score once opened. */
-function settingRow(setting, rank, cantus, dropped) {
-  const framework = setting.hasFramework ? '<span class="yes">yes</span>' : '—';
-  const data = `data-order="${orderIndex(setting)}" data-size="${setting.size}" data-delay="${setting.delay}"`;
-  return `<tr><td class="c">${rank}</td><td class="setting"><a href="${writeLink(cantus, setting)}">${setupName(setting)}</a></td>
-    <td class="c">${barList(setting.emptyBars)}</td><td class="c">${barList(setting.parallelBars)}</td>
-    <td class="c">${setting.dissonantBars.length}</td><td class="c">${framework}</td>${jvCell(setting, dropped)}
-    <td><button type="button" class="score-toggle" ${data} aria-expanded="false">Score</button></td></tr>
-    <tr class="score-row" hidden><td colspan="8"><div class="setting-score"></div></td></tr>`;
+/** Draws the next PAGE settings as cards and shows or hides the "more" button. */
+function showMore() {
+  const next = state.ranked.slice(state.shown, state.shown + PAGE);
+  next.forEach((setting, k) => drawSketchCard($('sc-cards'), state.cantus, setting, state.shown + k + 1, state.dropped));
+  state.shown += next.length;
+  $('sc-more').hidden = state.shown >= state.ranked.length;
 }
 
-/** Opens or closes the score under a setting's row, drawing it the first time. */
-function toggleScore(button) {
-  const scoreRow = button.closest('tr').nextElementSibling;
-  const opening = scoreRow.hidden;
-  scoreRow.hidden = !opening;
-  button.setAttribute('aria-expanded', String(opening));
-  const box = scoreRow.querySelector('.setting-score');
-  if (!opening || box.childElementCount) return;
-  const { order, size, delay } = button.dataset;
-  drawSettingScore(box, setupFor({ cantus: current, order: ORDERS[Number(order)], size: Number(size), delay: Number(delay) }));
+/** Shows a ranked list from the start. */
+function showRanked(ranked) {
+  state.ranked = ranked;
+  state.shown = 0;
+  $('sc-cards').replaceChildren();
+  showMore();
 }
 
-/** A table of settings, numbered from `first`. */
-function settingsTable(settings, first, cantus, dropped) {
-  const rows = settings.map((setting, k) => settingRow(setting, first + k, cantus, dropped));
-  return `<div class="scroll"><table class="spans"><thead><tr><th>Rank</th><th>Setting</th>
-    <th>No-note bars</th><th>Parallel guides</th><th>Dissonant guides</th>
-    <th>Framework</th><th>J<sub>v</sub> by bar</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-}
-
-/** The results: a count, the first SHOWN settings, and the rest folded. */
-function resultsHtml(settings, cantus, dropped) {
-  const withFramework = settings.filter((setting) => setting.hasFramework).length;
-  const count = `<p class="note">Of ${settings.length} settings, ${withFramework} have a whole-note framework.</p>`;
-  const first = settingsTable(settings.slice(0, SHOWN), 1, cantus, dropped);
-  const rest = settings.length > SHOWN
-    ? `<details><summary>The other ${settings.length - SHOWN} settings</summary>${settingsTable(settings.slice(SHOWN), SHOWN + 1, cantus, dropped)}</details>`
-    : '';
-  return count + first + rest;
-}
-
-/** Reads the tune field and redraws the results, or shows what could not be read. */
-function run() {
-  const text = $('sc-notes').value;
-  const { steps, dropped, error } = readTune(text);
+/** Reads the tune field and shows its easiest canons, using worked-out results for an unchanged sample. */
+async function run() {
+  const { steps, dropped, error } = readTune($('sc-notes').value);
   $('sc-error').textContent = error ?? '';
   if (error) return;
-  const names = text.split(/[\s,]+/).filter(Boolean);
-  $('sc-dropped').textContent = droppedText(names, dropped);
-  current = steps;
-  $('sc-results').innerHTML = resultsHtml(screenTune(steps), steps, dropped);
+  state.run += 1;
+  state.cantus = steps;
+  state.dropped = dropped;
+  $('sc-dropped').textContent = droppedText(dropped);
+  const sample = SAMPLE_TUNES[Number($('sc-sample').value)];
+  if ($('sc-sample').value !== '' && sample.notes === $('sc-notes').value.trim()) {
+    showRanked(rankSample(sample, steps));
+    return;
+  }
+  $('sc-cards').replaceChildren();
+  $('sc-more').hidden = true;
+  const ranked = await rankAll(steps, state.run);
+  if (ranked) showRanked(ranked);
 }
 
 /** Puts a sample tune (by its index in SAMPLE_TUNES, or '' for none) in the field, names its source, and screens it. */
@@ -130,10 +112,11 @@ function useSample(index) {
   run();
 }
 
-/** Fills the sample menu: Fux's cantus first, then the hymn tunes by title. */
+/** Fills the sample menu and the list comparing the samples. */
 function initSamples() {
   const options = SAMPLE_TUNES.map((tune, k) => `<option value="${k}">${tune.title}</option>`);
-  $('sc-sample').innerHTML = `<option value="">Fux’s Dorian cantus, or your own tune</option>${options.join('')}`;
+  $('sc-sample').innerHTML = `<option value="">Your own tune</option>${options.join('')}`;
+  $('sc-samples').innerHTML = samplesHtml();
 }
 
 /** Wires every control on the page. */
@@ -141,11 +124,8 @@ function wire() {
   $('sc-run').addEventListener('click', run);
   $('sc-notes').addEventListener('change', () => { $('sc-sample').value = ''; $('sc-source').innerHTML = ''; run(); });
   $('sc-sample').addEventListener('change', () => useSample($('sc-sample').value));
-  $('sc-results').addEventListener('click', (event) => {
-    if (event.target.matches('.score-toggle')) toggleScore(event.target);
-  });
-  $('sc-compare').addEventListener('click', () => { $('sc-comparison').innerHTML = compareSamples(); });
-  $('sc-comparison').addEventListener('click', (event) => {
+  $('sc-more').addEventListener('click', showMore);
+  $('sc-samples').addEventListener('click', (event) => {
     const button = event.target.closest('[data-sample]');
     if (!button) return;
     useSample(button.dataset.sample);
@@ -155,4 +135,4 @@ function wire() {
 
 initSamples();
 wire();
-run();
+useSample(String(SAMPLE_TUNES.findIndex((tune) => tune.title === 'St. Anne')));

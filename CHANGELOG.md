@@ -7,19 +7,18 @@ leave every page the same are not listed. See AGENTS.md.
 
 - **New page, Screen a tune** (`canon/screen.html`, a new tab beside Write a
   canon under Canon over a CF): it takes one tune, tries every voice order,
-  interval of entrance up to a 15th, and delay of 1 to 3 tune notes (264
-  settings for an 11-note tune, after dropping 6 unison settings that repeat
-  another), and ranks them by bars where no proposta note fits, then parallel
-  dissonant guides, then dissonant guides. Each row shows J<sub>v</sub> bar by
-  bar and whether a whole-note framework exists, and links to Write a canon
-  with that setting. Typed sharps and flats are dropped and their bars marked.
-  A Score button under each setting draws the cantus, the imaginary cantus,
-  and every note the rules allow the proposta in each bar, stacked as a chord.
-  A menu offers 20 sample hymn tunes read from Mutopia Project LilyPond files,
-  and a button compares them by how many settings are clear of no-note bars
-  and parallel dissonant guides. The introduction's sources add [Mutopia].
-- **Write a canon reads a setting from its address** (`?cf=…&order=…&size=…&delay=…`),
-  so the screen's links open it filled in. Without those, the page is as before.
+  interval of entrance up to a 15th, and delay of 1 to 3 tune notes, writes
+  the nearest whole-note sketch for each (`nearestSketch`), and shows the six
+  easiest as playable scores, with the bars a sketch breaks in red, a link to
+  rework each on Write a canon, and a fold that draws the notes each bar
+  allows as stacked chords. More appear six at a time. A menu offers 20
+  sample hymn tunes read from Mutopia Project LilyPond files, with their best
+  settings worked out ahead, and a list compares them. A typed tune is worked
+  out in the page with a progress line (several seconds). Typed sharps and
+  flats are dropped and their bars named. The introduction's sources add
+  [Mutopia].
+- **Write a canon reads a setting from its address** (`?cf=…&order=…&size=…&delay=…&p=…`),
+  so the screen's links open it filled in, with the sketch as the proposta. Without those, the page is as before.
 - **Home page and README**: the Planned item for the tune screener (#87) is
   replaced by two follow-ups, beat delays (#107) and accidentals (#108), and the
   home page lists the new tab.
