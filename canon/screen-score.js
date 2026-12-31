@@ -80,12 +80,13 @@ function barWords(bars) {
 }
 
 /** The caption under a sketch: what is red and why, or that every bar passes. */
-function sketchCaption(brokenBars, dropped) {
+function sketchCaption(brokenBars, dropped, freeEnding) {
   const red = brokenBars.length
     ? `The sketch breaks a rule in bar${brokenBars.length === 1 ? '' : 's'} ${barWords(brokenBars)}, drawn in red: there a suspension, a decorated line, or a free passage is needed.`
     : 'Every bar of this sketch keeps the rules, so a whole-note framework exists.';
   const lost = dropped.length ? ` Accidentals were dropped in bar${dropped.length === 1 ? '' : 's'} ${barWords(dropped)}.` : '';
-  return `${red}${lost}`;
+  const free = freeEnding ? ' R’s last note leaves the canon so that the piece ends on a full tonic chord.' : '';
+  return `${red}${free}${lost}`;
 }
 
 /** The Write a canon page's address with this tune, setting, and sketch filled in. */
@@ -124,6 +125,17 @@ function withHalfBarEntrances(chords) {
 }
 
 /**
+ * Puts the CF's own rhythm into the sketch's bars (hymn-rhythm.js
+ * cantusBars), moved by `move` scale steps like the rest, so the hymn can be
+ * recognized while P and R stay in whole notes (Cho, 2026-12-31).
+ */
+function withHymnRhythm(measures, rhythmBars, move) {
+  measures.forEach((measure, bar) => {
+    measure[VOICE.CANTUS] = rhythmBars[bar].map((note) => ({ ...note, step: note.step + move }));
+  });
+}
+
+/**
  * The opening dynamic of each staff: the cantus a level above the canon
  * voices, so the tune the canon is built on stays in the ear (Cho, 2026-12-31).
  */
@@ -136,11 +148,13 @@ const dynamicOf = (voice) => (voice === VOICE.CANTUS ? '!mf!' : '!mp!');
  * clefOf }, where soundOf gives each staff its trio instrument from the top
  * (flute, violin, cello) and its opening dynamic.
  */
-function sketchTunes(setting) {
+function sketchTunes(setting, rhythmBars) {
   const { move, key } = bestTransposition(voiceLines(setting));
   const clefs = staffClefs(setting.order.length);
   const voices = setting.order.map((voice, k) => ({ id: LABEL[voice], key: voice, name: LABEL[voice], clef: clefs[k] }));
-  const abc = voicesTune(withHalfBarEntrances(movedChords(setting, move)), voices, { sortByPitch: false, key });
+  const measures = withHalfBarEntrances(movedChords(setting, move));
+  if (rhythmBars) withHymnRhythm(measures, rhythmBars, move);
+  const abc = voicesTune(measures, voices, { sortByPitch: false, key });
   const soundOf = (id) => {
     const index = voices.findIndex((voice) => voice.id === id);
     return { program: TRIO[index], dynamic: dynamicOf(voices[index].key) };
@@ -168,9 +182,9 @@ export function settingLabel(setting, rank) {
  * a link to rework it, and a fold that draws the allowed notes when opened.
  * `rank` counts from 1; `dropped` lists bars whose accidental was dropped.
  */
-export function drawSketchCard(parent, cantus, setting, rank, dropped) {
-  const { abc, soundOf, move, key, clefOf } = sketchTunes(setting);
-  const wrap = block(parent, `${rank}. ${setupName(setting)}`, sketchCaption(setting.sketch.brokenBars, dropped));
+export function drawSketchCard(parent, cantus, setting, rank, dropped, rhythmBars = null) {
+  const { abc, soundOf, move, key, clefOf } = sketchTunes(setting, rhythmBars);
+  const wrap = block(parent, `${rank}. ${setupName(setting)}`, sketchCaption(setting.sketch.brokenBars, dropped, setting.sketch.freeEnding));
   showWithAudio(wrap, abc, abc, { tempo: TEMPO.EXAMPLE, voiceSounds: (text) => withVoiceSounds(text, soundOf) });
   markBroken(wrap, setting.sketch.brokenBars);
   wrap.insertAdjacentHTML('beforeend', `<p class="note"><a href="${reworkLink(cantus, setting)}">Rework this sketch on the Write a canon page</a></p>

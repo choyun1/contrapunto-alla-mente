@@ -7,7 +7,7 @@ leave every page the same are not listed. See AGENTS.md.
 
 - **New page, Screen a tune** (`canon/screen.html`, a new tab beside Write a
   canon under Canon over a CF): it takes one tune, tries every voice order,
-  interval of entrance up to a 15th, and delay of 1 to 3 tune notes, writes
+  interval of entrance up to a 15th, and delay of 1 to 3 bars, writes
   the nearest whole-note sketch for each (`nearestSketch`), and lists them
   easiest first in a menu that shows one playable score at a time, with the
   bars a sketch breaks in red, a link to rework it on Write a canon, and a
@@ -18,7 +18,12 @@ leave every page the same are not listed. See AGENTS.md.
   from the top staff down, with the CF a dynamic level louder (mf against
   mp). P and R each enter after a half rest with a half note, so the CF
   stands apart; later notes keep their downbeats. The sketch search prefers P
-  within a 6th of the CF. A menu offers 20
+  within a 6th of the CF. A sample tune's CF keeps its hymn rhythm, one hymn
+  beat to a canon bar (`src/common/hymn-rhythm.js`), while P and R stay in
+  whole notes; the rules are checked against the CF note on each downbeat.
+  Every sketch ends on a root-position chord with a third
+  (`src/taneyev/cadence.js`), with R's last note leaving the canon when the
+  copied note can't make one. A menu offers 20
   sample hymn tunes read from Mutopia Project LilyPond files, with their best
   settings worked out ahead, and a list compares them. A typed tune is worked
   out in the page with a progress line (several seconds). Typed sharps and

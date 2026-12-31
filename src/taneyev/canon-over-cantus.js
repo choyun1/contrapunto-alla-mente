@@ -23,6 +23,7 @@ import { isConsonant, isPerfect, simple } from './rules.js';
 import { propostaChoices, SIDE } from './imaginary-cantus.js';
 import { barProblems, chordAt } from './canon-check.js';
 import { ORDERS, setupFor } from './canon-voices.js';
+import { finalChord } from './cadence.js';
 
 /** Cost of each melodic move: steps are cheapest, a repeated note is a last resort. */
 const MOVE_COST = { 0: 4, 1: 0, 2: 1, 3: 2, 4: 3, 7: 4 };
@@ -116,6 +117,16 @@ function spreadCost(proposta, setup, bar) {
 }
 
 /**
+ * Does bar k of the sketch keep the rules? Every bar but the last is checked
+ * as a strict canon; the last passes if some free last note for R makes a
+ * full root-position tonic chord there (cadence.js finalChord).
+ */
+function sketchPassesBar(proposta, setup, bar) {
+  if (bar === setup.cantus.length - 1) return finalChord(proposta, setup) !== null;
+  return passesBar(proposta, setup, bar);
+}
+
+/**
  * Notes the nearest sketch may try in one bar: those step 3 allows, or when
  * none fits, every note on the proposta's side of the cantus, from a 3rd to a
  * 10th away, that is consonant with the cantus alone. Returns steps.
@@ -137,8 +148,11 @@ function sketchChoices(setup, bar) {
  * fewest bars, and among those the smoothest and closest to the cantus, by the same search as
  * canonOverCantus. Unlike that search it always returns a proposta, so every
  * setup can be heard; the bars it breaks are where the composer needs a
- * suspension, a decorated line, or a free passage.
- * Returns { proposta, risposta, chords, brokenBars } (brokenBars zero-based).
+ * suspension, a decorated line, or a free passage. Its last bar must also
+ * be a root-position chord with a third (cadence.js), with R's last note free
+ * if need be, or it counts as broken.
+ * Returns { proposta, risposta, chords, brokenBars, freeEnding } (brokenBars
+ * zero-based; freeEnding is true when R's last note leaves the canon).
  */
 export function nearestSketch(setup) {
   let best = new Map([['', { proposta: [], cost: 0 }]]);
@@ -147,7 +161,7 @@ export function nearestSketch(setup) {
     for (const { proposta, cost } of best.values()) {
       for (const note of sketchChoices(setup, bar)) {
         const longer = [...proposta, note];
-        const broken = passesBar(longer, setup, bar) ? 0 : BROKEN_BAR_COST;
+        const broken = sketchPassesBar(longer, setup, bar) ? 0 : BROKEN_BAR_COST;
         const total = cost + broken + barCost(longer, setup, bar) + spreadCost(longer, setup, bar);
         const key = tailKey(longer, setup.delay);
         if (!next.has(key) || total < next.get(key).cost) next.set(key, { proposta: longer, cost: total });
@@ -157,8 +171,11 @@ export function nearestSketch(setup) {
   }
   const winner = [...best.values()].sort((a, b) => a.cost - b.cost)[0];
   const chords = setup.cantus.map((_, bar) => chordAt(winner.proposta, setup, bar));
-  const brokenBars = setup.cantus.map((_, bar) => bar).filter((bar) => !passesBar(winner.proposta, setup, bar));
-  return { proposta: winner.proposta, risposta: chords.map((c) => c.risposta), chords, brokenBars };
+  const brokenBars = setup.cantus.map((_, bar) => bar).filter((bar) => !sketchPassesBar(winner.proposta, setup, bar));
+  const ending = finalChord(winner.proposta, setup);
+  const freeEnding = ending !== null && ending.risposta !== chords.at(-1).risposta;
+  if (ending) chords[chords.length - 1] = ending;
+  return { proposta: winner.proposta, risposta: chords.map((c) => c.risposta), chords, brokenBars, freeEnding };
 }
 
 /**

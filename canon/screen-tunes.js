@@ -3,13 +3,14 @@
 // Every melody was read by a script from the soprano part of a LilyPond file
 // in the Mutopia Project (https://www.mutopiaproject.org, public domain),
 // whose path is given; `edition` is the source the Mutopia file names.
-// Tied notes are joined, rests are left out, and note lengths are dropped, so
-// a pair of eighth notes counts as two entries. A sharp or flat outside the
+// Tied notes are joined and rests are left out. `rhythm` gives each note's
+// length in quarter notes, read from the same file, and `meter` its time
+// signature; the page lays the rhythm out with src/common/hymn-rhythm.js. A sharp or flat outside the
 // key is written out (F#4), and the page drops it before screening.
 // `best` lists the tune's 12 easiest settings, worked out ahead because the
 // full search takes several seconds a tune: each is [order, size, delay,
 // broken], where order indexes ORDERS in src/taneyev/canon-voices.js, size is
-// the interval of entrance (zero-indexed), delay counts tune notes, and broken
+// the interval of entrance (zero-indexed), delay counts canon bars, and broken
 // is how many bars the nearest sketch breaks. They come from running every
 // setting through withSketch and compareSketched in src/taneyev/tune-screen.js
 // (test/screen-tunes.test.js checks St. Anne's again).
@@ -24,7 +25,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'HolstGT/cranham/cranham.ly',
     writtenKey: 'F major',
     notes: 'E4 E4 F4 G4 E4 D4 C4 D4 E4 D4 A3 D4 E4 F4 G4 E4 D4 C4 D4 E4 D4 C4 C4 F4 E4 F4 G4 A4 A4 E4 G4 E4 D4 C4 B3 E4 E4 F4 G4 E4 D4 C4 D4 E4 D4 C4 C4',
-    best: [[0, 9, 2, 2], [0, 11, 2, 2], [5, 6, 1, 3], [2, 5, 2, 3], [0, 8, 1, 5], [2, 6, 3, 5], [0, 10, 3, 5], [1, 11, 3, 6], [0, 9, 3, 6], [0, 8, 3, 6], [0, 10, 1, 7], [2, 6, 1, 7]],
+    rhythm: '1 3/2 1/2 1 1 2 2 3/2 1/2 1 1 3 3/2 1/2 1 1 2 2 1 1 3/2 1/2 3 3/2 1/2 1 1 1 1 2 1 1 1 1 3 1 3/2 1/2 1 1 2 2 1 1 3/2 1/2 3',
+    meter: '4/4',
+    best: [[0,  9,  1,  1],  [0,  11,  1,  2],  [0,  10,  3,  3],  [0,  11,  2,  3],  [2,  6,  3,  4],  [2,  4,  1,  5],  [1,  11,  1,  5],  [0,  13,  2,  5],  [0,  10,  2,  5],  [2,  4,  2,  5],  [0,  7,  1,  5],  [5,  4,  1,  6]],
   },
   {
     title: 'Cwm Rhondda',
@@ -33,7 +36,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'HughesJ/CwmRhondda/CwmRhondda.ly',
     writtenKey: 'G major',
     notes: 'G3 A3 G3 C4 C4 B3 C4 D4 E4 D4 E4 C4 A3 F4 E4 D4 C4 G3 A3 G3 C4 C4 B3 C4 D4 E4 D4 E4 F4 G4 F4 D4 C4 B3 C4 D4 E4 F4 D4 E4 F4 G4 E4 G4 G4 G4 G4 G4 G4 G4 G4 F4 E4 G4 F4 D4 C4 B3 C4',
-    best: [[0, 9, 2, 3], [0, 11, 2, 4], [2, 4, 2, 6], [2, 5, 3, 6], [1, 11, 3, 6], [5, 5, 2, 7], [2, 7, 2, 7], [0, 9, 3, 7], [1, 12, 2, 8], [0, 12, 3, 8], [5, 7, 2, 8], [1, 14, 2, 8]],
+    rhythm: '1 1 3/2 1/2 1/2 1/2 1/2 1/2 1 1 1 1 1 1 1 1 2 1 1 3/2 1/2 1/2 1/2 1/2 1/2 1 1 1 1 1 1/2 1/2 1 1 2 3/2 1/2 1 1 3/2 1/2 1 1 3/2 1/2 1/2 1/2 1/2 1/2 4 3/2 1/2 1/2 1/2 1/2 1/2 1 1 2',
+    meter: '4/4',
+    best: [[1,  11,  1,  2],  [2,  5,  3,  2],  [2,  5,  2,  4],  [0,  12,  2,  4],  [0,  9,  3,  4],  [1,  9,  3,  4],  [2,  0,  3,  5],  [1,  11,  2,  5],  [0,  11,  1,  5],  [2,  3,  2,  5],  [0,  9,  2,  5],  [0,  7,  3,  5]],
   },
   {
     title: 'Duke Street',
@@ -42,7 +47,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'HattonJ/DukeSt/DukeSt.ly',
     writtenKey: 'D major',
     notes: 'C4 E4 F4 G4 A4 B4 C5 B4 A4 G4 G4 G4 G4 A4 G4 F4 E4 D4 E4 E4 D4 C4 E4 G4 C5 A4 G4 F4 E4 D4 G4 A4 B4 C5 F4 E4 D4 C4',
-    best: [[2, 6, 1, 3], [0, 9, 2, 4], [0, 10, 3, 4], [5, 7, 2, 5], [2, 7, 2, 5], [1, 9, 2, 5], [2, 4, 1, 5], [2, 5, 2, 5], [1, 13, 3, 5], [2, 3, 3, 5], [0, 9, 3, 5], [0, 8, 1, 5]],
+    rhythm: '2 1 1 2 1 1 2 1 1 4 2 1 1 2 2 2 2 4 2 1 1 1 1 1 1 1 1 1 1 4 2 1 1 3 1 2 2 4',
+    meter: '2/2',
+    best: [[0,  10,  2,  3],  [1,  12,  1,  3],  [0,  11,  1,  3],  [2,  5,  2,  4],  [0,  12,  2,  4],  [2,  7,  2,  4],  [1,  11,  1,  4],  [2,  7,  1,  4],  [0,  7,  1,  4],  [0,  9,  3,  4],  [2,  3,  2,  5],  [5,  4,  2,  5]],
   },
   {
     title: 'Dundee',
@@ -51,7 +58,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'Anonymous/dundee/dundee.ly',
     writtenKey: 'E♭ major',
     notes: 'C4 E4 F4 G4 C4 D4 E4 F4 E4 D4 C4 C4 B3 C4 G4 C5 B4 A4 G4 G4 F#4 G4 E4 D4 C4 C4 B3 C4',
-    best: [[5, 5, 2, 0], [2, 6, 1, 1], [0, 10, 3, 1], [4, 3, 1, 2], [0, 8, 1, 2], [0, 9, 2, 2], [2, 3, 1, 3], [0, 10, 1, 3], [0, 12, 3, 3], [1, 12, 2, 3], [2, 5, 3, 3], [5, 7, 3, 3]],
+    rhythm: '1 1 1 1 1 1 1 1 1 1 1 1 1 3 1 1 1 1 1 1 1 1 1 1 1 1 1 3',
+    meter: '4/4',
+    best: [[5,  5,  2,  0],  [0,  10,  3,  1],  [1,  12,  2,  2],  [2,  6,  1,  2],  [5,  4,  3,  3],  [2,  5,  3,  3],  [2,  4,  2,  3],  [0,  9,  2,  3],  [1,  11,  3,  4],  [0,  12,  3,  4],  [5,  7,  3,  4],  [2,  3,  1,  4]],
   },
   {
     title: 'Ellacombe',
@@ -60,7 +69,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'Anonymous/ellacombe/ellacombe.ly',
     writtenKey: 'B♭ major',
     notes: 'G4 C5 B4 A4 G4 C5 E4 F4 G4 G4 A4 B4 C5 D5 D5 E5 G4 C5 B4 A4 G4 C5 E4 F4 G4 G4 A4 B4 C5 C5 B4 C5 C5 D5 E5 D5 E5 F5 D5 B4 C5 D5 C5 D5 E5 D5 E5 F5 D5 G4 C5 B4 A4 G4 C5 E4 F4 G4 G4 A4 B4 C5 C5 B4 C5',
-    best: [[2, 5, 3, 4], [0, 9, 2, 4], [2, 3, 1, 6], [1, 13, 1, 6], [2, 4, 3, 6], [0, 12, 2, 7], [2, 6, 1, 7], [0, 11, 3, 7], [0, 9, 3, 7], [0, 8, 1, 8], [3, 4, 1, 8], [2, 5, 2, 8]],
+    rhythm: '1 1 1/2 1/2 1 1 1 1 1 1 1/2 1/2 1 1 1 3 1 1 1/2 1/2 1 1 1 1 1 1 1/2 1/2 1 1 1 3 1/2 1/2 1 1 1 1 1 1/2 1/2 1 1/2 1/2 1 1 1 1 3 1 1 1/2 1/2 1 1 1 1 1 1 1/2 1/2 1 1 1 3',
+    meter: '4/4',
+    best: [[1,  11,  1,  2],  [2,  5,  2,  3],  [2,  5,  3,  4],  [5,  4,  1,  5],  [2,  4,  1,  5],  [0,  12,  2,  6],  [1,  11,  3,  6],  [0,  9,  2,  6],  [1,  11,  2,  7],  [2,  3,  1,  7],  [2,  6,  2,  7],  [0,  11,  1,  7]],
   },
   {
     title: 'Foundation',
@@ -69,7 +80,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'Traditional/Foundation/Foundation.ly',
     writtenKey: 'G major',
     notes: 'G3 A3 C4 A3 C4 G3 C4 D4 E4 C4 E4 G3 G3 A3 C4 A3 C4 G3 A3 C4 D4 E4 D4 D4 C4 C4 E4 G4 E4 G4 C4 C4 D4 E4 C4 E4 G3 G3 A3 C4 A3 C4 G3 A3 C4 D4 E4 D4 D4 C4',
-    best: [[0, 9, 3, 2], [2, 4, 1, 3], [0, 11, 1, 3], [2, 0, 3, 4], [2, 4, 3, 4], [5, 7, 1, 4], [0, 9, 1, 4], [1, 11, 2, 5], [0, 10, 1, 5], [1, 10, 1, 6], [0, 11, 2, 6], [0, 9, 2, 6]],
+    rhythm: '1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 3/2 1/2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 3/2 1/2 1 1 2 1 1 2',
+    meter: '4/4',
+    best: [[0,  9,  2,  0],  [0,  9,  1,  0],  [0,  11,  1,  1],  [0,  9,  3,  2],  [2,  4,  1,  4],  [0,  11,  3,  4],  [5,  7,  1,  4],  [0,  11,  2,  5],  [2,  4,  3,  5],  [5,  4,  1,  6],  [2,  0,  3,  6],  [4,  4,  1,  6]],
   },
   {
     title: 'Irby',
@@ -78,7 +91,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'GauntlettHJ/irby/irby.ly',
     writtenKey: 'G major',
     notes: 'G3 B3 C4 C4 C4 B3 C4 D4 D4 C4 C4 E4 G4 E4 E4 D4 C4 B3 C4 G3 B3 C4 C4 C4 B3 C4 D4 D4 C4 C4 E4 G4 E4 E4 D4 C4 B3 C4 A4 A4 G4 C4 F4 F4 E4 A4 A4 G4 E4 E4 D4 C4 B3 C4',
-    best: [[0, 11, 3, 4], [0, 9, 1, 4], [0, 9, 2, 4], [0, 7, 1, 4], [2, 4, 3, 5], [0, 10, 2, 5], [2, 4, 1, 6], [0, 11, 1, 6], [5, 5, 2, 7], [1, 11, 2, 7], [2, 6, 3, 7], [5, 5, 1, 7]],
+    rhythm: '1 1 3/2 1/2 1/2 1/2 1/2 1/2 1 1 1 1 3/2 1/2 1/2 1/2 1/2 1/2 2 1 1 3/2 1/2 1/2 1/2 1/2 1/2 1 1 1 1 3/2 1/2 1/2 1/2 1/2 1/2 2 1 1 3/2 1/2 1 1 2 1 1 3/2 1/2 1/2 1/2 1/2 1/2 2',
+    meter: '4/4',
+    best: [[1,  11,  1,  1],  [0,  11,  1,  1],  [0,  7,  1,  1],  [0,  9,  1,  2],  [2,  7,  1,  3],  [2,  0,  1,  3],  [0,  12,  1,  3],  [0,  10,  2,  3],  [0,  12,  3,  3],  [5,  7,  1,  4],  [1,  9,  1,  4],  [4,  0,  1,  4]],
   },
   {
     title: 'Lauda anima',
@@ -87,7 +102,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'GossJ/lauda_anima/lauda_anima.ly',
     writtenKey: 'D major',
     notes: 'G4 G4 G4 G4 C5 B4 A4 G4 F4 E4 A4 G4 E4 F4 D4 E4 E4 E4 E4 A4 G4 G4 F#4 G4 A4 B4 C5 E4 F#4 G4 C5 B4 B4 A4 G4 C5 B4 A4 G4 A4 G4 F4 D4 C4 B3 C4',
-    best: [[2, 4, 1, 5], [0, 9, 2, 5], [2, 5, 3, 5], [0, 7, 3, 5], [0, 11, 1, 6], [3, 4, 1, 6], [0, 8, 1, 6], [2, 0, 2, 6], [2, 6, 1, 6], [0, 9, 3, 6], [0, 7, 2, 6], [0, 13, 1, 7]],
+    rhythm: '1 1 1 1 1 1 2 2 1 1 1 1 1 1 2 1 1 3/2 1/2 1 1 1 1 1 1 3/2 1/2 1 1 2 1 1/2 1/2 1 1 1 1 1 1 1 1 1 1 1 1 2',
+    meter: '2/4',
+    best: [[3,  4,  1,  5],  [0,  9,  2,  5],  [0,  7,  3,  5],  [2,  3,  1,  6],  [0,  10,  1,  6],  [0,  11,  1,  6],  [1,  12,  2,  6],  [0,  11,  2,  6],  [2,  5,  3,  6],  [0,  7,  1,  6],  [2,  4,  1,  7],  [5,  5,  2,  7]],
   },
   {
     title: 'Leoni',
@@ -96,7 +113,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'Anonymous/Leoni/Leoni.ly',
     writtenKey: 'F minor',
     notes: 'E4 A4 B4 C5 D5 E5 C5 D5 E5 F5 G5 E5 B4 C5 D5 E5 F5 G5 B4 C5 F5 E5 D5 C5 C5 D5 E5 E5 E5 E5 D5 C5 B4 A4 B4 C5 D5 E5 A4 A4 G#4 E4 A4 B4 C5 D5 E5 D5 E5 F5 E5 D5 C5 B4 A4',
-    best: [[0, 9, 2, 5], [5, 6, 1, 6], [0, 11, 3, 6], [3, 4, 1, 7], [0, 9, 3, 7], [2, 4, 1, 8], [5, 7, 2, 8], [1, 14, 2, 8], [1, 13, 1, 8], [0, 8, 1, 8], [2, 3, 1, 9], [2, 6, 1, 9]],
+    rhythm: '1 1 1 1 1 3 1 1 1 1 1 3 1 1 1 1 1 1 1 1 1 2 2 3 1/2 1/2 1 1 1 1 3 1/2 1/2 1/2 1/2 1/2 1/2 1 1 1 2 1 1 1 1 1 1 1/2 1/2 1 1/2 1/2 2 2 3',
+    meter: '4/4',
+    best: [[2,  4,  2,  4],  [0,  9,  1,  4],  [0,  11,  2,  5],  [1,  12,  2,  5],  [0,  11,  3,  5],  [0,  12,  1,  6],  [2,  4,  1,  6],  [0,  9,  2,  6],  [0,  7,  2,  7],  [2,  5,  1,  8],  [5,  5,  2,  8],  [2,  6,  2,  8]],
   },
   {
     title: 'Llanfair',
@@ -105,7 +124,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'WilliamsR/llanfair/llanfair.ly',
     writtenKey: 'F major',
     notes: 'C4 C4 E4 E4 G4 F4 E4 D4 G4 F4 E4 F4 E4 D4 C4 C4 C4 E4 E4 G4 F4 E4 D4 G4 F4 E4 F4 E4 D4 C4 E4 E4 G4 G4 A4 G4 F4 E4 D4 E4 D4 E4 F#4 G4 G4 C4 C4 E4 E4 G4 F4 E4 D4 G4 F4 E4 F4 E4 D4 C4',
-    best: [[0, 14, 2, 2], [2, 7, 2, 3], [1, 9, 2, 3], [2, 4, 1, 3], [2, 5, 2, 3], [2, 0, 2, 4], [2, 6, 3, 4], [4, 0, 2, 5], [0, 8, 3, 5], [1, 10, 3, 6], [0, 13, 3, 6], [2, 4, 3, 6]],
+    rhythm: '1 1 1 1 1 1/2 1/2 2 3/2 1/2 1 1/2 1/2 2 2 1 1 1 1 1 1/2 1/2 2 3/2 1/2 1 1/2 1/2 2 2 1 1 1 1 1/2 1/2 1/2 1/2 2 3/2 1/2 1 1 2 2 1 1 1 1 1 1/2 1/2 2 3/2 1/2 1 1/2 1/2 2 2',
+    meter: '4/4',
+    best: [[2,  6,  3,  0],  [1,  11,  1,  0],  [0,  12,  1,  0],  [0,  11,  1,  1],  [4,  4,  1,  2],  [1,  10,  3,  3],  [0,  7,  1,  3],  [2,  4,  2,  4],  [0,  13,  3,  5],  [2,  3,  1,  5],  [1,  12,  1,  5],  [0,  10,  2,  5]],
   },
   {
     title: 'Melita',
@@ -114,7 +135,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'DykesJB/melita/melita.ly',
     writtenKey: 'C major',
     notes: 'C4 E4 E4 G4 G4 A4 A4 G4 G4 C5 D5 B4 G4 G4 F#4 G4 D4 F4 F4 E4 E4 G4 G4 F#4 B4 G4 F#4 F#4 E4 A4 A4 G4 F#4 E4 E4 E4 E4 F4 F4 F#4 F#4 G4 G4 G4 A4 G4 E4 D4 C4 C4',
-    best: [[0, 11, 1, 1], [1, 11, 1, 3], [2, 6, 3, 3], [0, 9, 1, 4], [2, 4, 2, 4], [0, 11, 2, 4], [0, 9, 2, 4], [0, 9, 3, 4], [1, 12, 1, 5], [2, 4, 1, 5], [1, 10, 3, 5], [2, 4, 3, 5]],
+    rhythm: '1 3/2 1/2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 3/2 1/2 1 1 3/2 1/2 1 1 1 1/2 1/2 1 1/2 1/2 1 1 1 1 3/2 1/2 1 1 3/2 1/2 1 1 1 1 1 1 3/2 1/2 1',
+    meter: '4/4',
+    best: [[0,  11,  1,  2],  [2,  6,  3,  2],  [1,  12,  2,  3],  [1,  11,  1,  4],  [0,  10,  3,  4],  [2,  4,  3,  4],  [2,  4,  2,  4],  [2,  6,  2,  4],  [0,  9,  2,  4],  [0,  9,  3,  4],  [1,  12,  1,  5],  [1,  10,  3,  5]],
   },
   {
     title: 'Nettleton',
@@ -123,7 +146,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'WyethJ/nettleton/nettleton.ly',
     writtenKey: 'E♭ major',
     notes: 'E4 D4 C4 C4 E4 G4 D4 D4 E4 G4 A4 G4 E4 D4 C4 E4 D4 C4 C4 E4 G4 D4 D4 E4 G4 A4 G4 E4 D4 C4 G4 A4 B4 C5 B4 A4 G4 A4 G4 E4 G4 A4 B4 C5 B4 A4 G4 C5 E4 D4 C4 C4 E4 G4 D4 D4 E4 G4 A4 G4 E4 D4 C4',
-    best: [[2, 4, 1, 3], [2, 6, 1, 5], [0, 8, 1, 5], [0, 11, 1, 6], [0, 9, 2, 6], [0, 7, 1, 6], [0, 13, 1, 7], [0, 9, 1, 7], [0, 7, 2, 7], [2, 6, 3, 8], [1, 12, 1, 8], [0, 8, 3, 8]],
+    rhythm: '1/2 1/2 1 1 1/2 1/2 1 1 1/2 1/2 1 1 1/2 1/2 2 1/2 1/2 1 1 1/2 1/2 1 1 1/2 1/2 1 1 1/2 1/2 2 1/2 1/4 1/4 1 1 1/2 1/2 1/2 1/2 1 1/2 1/4 1/4 1 1 1/2 1/2 2 1/2 1/2 1 1 1/2 1/2 1 1 1/2 1/2 1 1 1/2 1/2 2',
+    meter: '3/4',
+    best: [[0,  11,  1,  1],  [0,  9,  1,  2],  [2,  5,  3,  3],  [2,  0,  3,  3],  [0,  11,  2,  5],  [0,  7,  1,  5],  [0,  9,  2,  5],  [0,  9,  3,  5],  [5,  4,  1,  6],  [2,  4,  2,  6],  [1,  9,  1,  6],  [5,  7,  1,  6]],
   },
   {
     title: 'Nicaea',
@@ -132,7 +157,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'DykesJB/nicaea/nicaea.ly',
     writtenKey: 'D major',
     notes: 'C4 C4 E4 E4 G4 G4 A4 A4 A4 G4 E4 G4 G4 G4 G4 C5 B4 G4 D4 G4 A4 G4 G4 G4 C4 C4 E4 E4 G4 G4 A4 A4 A4 A4 G4 G4 C5 G4 G4 A4 E4 F4 D4 D4 C4 C4',
-    best: [[1, 11, 1, 0], [2, 4, 1, 1], [0, 7, 1, 1], [5, 7, 1, 1], [2, 4, 2, 1], [0, 7, 2, 1], [0, 11, 1, 2], [0, 9, 1, 2], [0, 10, 3, 2], [0, 9, 2, 2], [2, 7, 1, 3], [1, 9, 1, 3]],
+    rhythm: '1 1 1 1 2 2 2 1 1 2 2 3/2 1/2 1 1 2 1 1 1 1 3/2 1/2 3 1 1 1 1 1 2 2 3/2 1/2 1 1 2 2 2 1 1 2 2 1 1 3/2 1/2 4',
+    meter: '4/4',
+    best: [[1,  11,  1,  0],  [2,  4,  2,  0],  [0,  11,  1,  1],  [0,  7,  1,  1],  [5,  7,  1,  1],  [0,  7,  2,  1],  [0,  9,  1,  2],  [2,  0,  1,  2],  [4,  0,  1,  2],  [0,  11,  2,  2],  [1,  11,  2,  2],  [0,  10,  2,  2]],
   },
   {
     title: 'Old 100th',
@@ -141,7 +168,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'Anonymous/Old100-orig/Old100-orig.ly',
     writtenKey: 'G major',
     notes: 'C4 C4 B3 A3 G3 C4 D4 E4 E4 E4 E4 D4 C4 F4 E4 D4 C4 D4 E4 D4 C4 A3 B3 C4 G4 E4 C4 D4 F4 E4 D4 C4',
-    best: [[0, 9, 2, 2], [4, 3, 3, 3], [2, 5, 2, 3], [0, 8, 1, 3], [2, 0, 2, 4], [5, 6, 3, 4], [0, 10, 3, 4], [1, 11, 3, 4], [1, 13, 3, 4], [5, 5, 2, 4], [0, 12, 2, 4], [1, 11, 2, 4]],
+    rhythm: '4 2 2 2 2 4 4 4 4 2 2 2 2 4 4 4 4 2 2 2 2 4 4 4 4 2 2 2 2 4 4 4',
+    meter: '4/2',
+    best: [[2,  4,  3,  2],  [0,  10,  2,  2],  [0,  9,  1,  2],  [2,  6,  3,  2],  [0,  8,  3,  2],  [0,  11,  1,  3],  [5,  6,  2,  3],  [2,  3,  1,  4],  [1,  12,  1,  4],  [5,  6,  3,  4],  [1,  11,  1,  5],  [0,  11,  3,  5]],
   },
   {
     title: 'Regent Square',
@@ -150,7 +179,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'SmartHT/regent_square/regent_square.ly',
     writtenKey: 'B♭ major',
     notes: 'G4 E4 C5 G4 E5 D5 C5 G4 A4 A4 G4 C5 G4 F4 E4 G4 E4 C5 G4 E5 D5 C5 B4 C5 B4 A4 B4 C5 B4 A4 G4 D5 D5 B4 G4 E5 D5 C5 A4 F5 E5 D5 C5 C5 B4 C5',
-    best: [[0, 12, 2, 4], [0, 9, 2, 5], [2, 0, 2, 6], [2, 6, 1, 6], [5, 6, 1, 7], [2, 7, 2, 7], [0, 14, 2, 7], [0, 11, 3, 7], [2, 4, 1, 7], [0, 9, 1, 7], [5, 5, 3, 8], [2, 6, 3, 8]],
+    rhythm: '1 1 1 1 3/2 1/2 1 1 1 1 1 1 1 1 2 1 1 1 1 3/2 1/2 1 1 1 1 1 1/2 1/2 1 1 2 3/2 1/2 1 1 3/2 1/2 1 1 1 1 1 1 1 1 2',
+    meter: '4/4',
+    best: [[0,  9,  2,  3],  [1,  11,  3,  5],  [2,  3,  1,  5],  [0,  9,  1,  5],  [2,  7,  3,  5],  [1,  11,  1,  6],  [5,  5,  1,  6],  [2,  0,  2,  6],  [2,  5,  3,  6],  [1,  11,  2,  6],  [1,  9,  3,  6],  [2,  7,  2,  7]],
   },
   {
     title: 'St. Anne',
@@ -159,7 +190,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'CroftW/st_anne/st_anne.ly',
     writtenKey: 'C major',
     notes: 'G4 E4 A4 G4 C5 C5 B4 C5 G4 C5 G4 A4 F#4 G4 B4 C5 A4 D5 B4 C5 A4 B4 G4 A4 C5 D5 B4 C5',
-    best: [[1, 11, 1, 0], [2, 3, 1, 1], [0, 11, 1, 1], [5, 6, 1, 2], [0, 10, 1, 2], [2, 5, 1, 2], [0, 9, 3, 2], [0, 11, 3, 2], [0, 10, 2, 2], [0, 13, 2, 2], [1, 13, 1, 3], [2, 4, 3, 3]],
+    rhythm: '1 1 1 1 1 1 1 1 1 1 1 1 1 3 1 1 1 1 1 1 1 1 1 1 1 1 1 3',
+    meter: '4/4',
+    best: [[1,  11,  1,  0],  [2,  3,  1,  1],  [0,  11,  1,  1],  [2,  5,  1,  2],  [0,  9,  3,  2],  [0,  7,  1,  2],  [0,  13,  2,  2],  [0,  10,  1,  3],  [0,  13,  3,  3],  [2,  4,  3,  3],  [0,  11,  3,  3],  [0,  10,  2,  3]],
   },
   {
     title: 'St. Columba',
@@ -168,7 +201,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'Traditional/StColumba/StColumba.ly',
     writtenKey: 'E♭ major',
     notes: 'C4 D4 E4 F4 G4 F4 G4 E4 D4 C4 C4 D4 E4 F4 G4 F4 G4 A4 G4 G4 G4 C5 A4 G4 F4 E4 D4 C4 E4 G4 F4 E4 D4 C4 C4',
-    best: [[0, 9, 2, 2], [2, 6, 1, 3], [3, 4, 1, 3], [2, 0, 2, 4], [1, 13, 3, 4], [2, 4, 1, 4], [2, 5, 2, 4], [1, 11, 3, 4], [0, 10, 3, 4], [0, 7, 3, 4], [0, 9, 3, 4], [1, 12, 2, 5]],
+    rhythm: '1/2 1/2 2 1 2 1/2 1/2 2 1 2 1/2 1/2 2 1 2 1/2 1/2 1/2 3 2 1 2 1 2 1 2 1 2 1 2 1 2 1 3 2',
+    meter: '3/4',
+    best: [[2,  4,  1,  2],  [0,  9,  3,  2],  [1,  9,  3,  2],  [0,  11,  2,  3],  [1,  12,  1,  3],  [2,  5,  3,  3],  [0,  12,  3,  3],  [0,  9,  1,  3],  [0,  9,  2,  3],  [1,  11,  3,  3],  [0,  10,  3,  3],  [0,  7,  1,  3]],
   },
   {
     title: 'St. Denio',
@@ -177,7 +212,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'Traditional/st_denio/st_denio.ly',
     writtenKey: 'A♭ major',
     notes: 'C4 A3 F3 D4 B3 G3 C4 E4 E4 D4 C4 C4 A3 F3 D4 B3 G3 C4 E4 E4 D4 C4 C4 E4 E4 G4 E4 C4 C4 E4 E4 G4 D4 E4 C4 A3 D4 B3 G3 C4 E4 E4 D4 C4',
-    best: [[5, 6, 3, 2], [0, 12, 2, 3], [0, 7, 1, 3], [0, 10, 3, 4], [1, 11, 1, 4], [2, 5, 1, 4], [0, 10, 2, 4], [1, 13, 3, 5], [0, 9, 1, 5], [1, 11, 3, 5], [0, 12, 3, 5], [0, 12, 1, 5]],
+    rhythm: '1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 2',
+    meter: '3/4',
+    best: [[0,  7,  1,  3],  [1,  11,  1,  4],  [5,  6,  3,  4],  [2,  5,  1,  4],  [0,  9,  1,  5],  [0,  12,  2,  5],  [0,  10,  3,  5],  [0,  12,  1,  5],  [2,  3,  1,  6],  [2,  6,  2,  6],  [1,  13,  3,  6],  [2,  8,  3,  6]],
   },
   {
     title: 'Thaxted',
@@ -186,7 +223,9 @@ export const SAMPLE_TUNES = [
     mutopia: 'HolstGT/Thaxted/Thaxted.ly',
     writtenKey: 'C major',
     notes: 'E4 G4 A4 C5 B4 G4 C5 D5 C5 B4 A4 B4 A4 G4 E4 E4 G4 A4 C5 B4 G4 C5 D5 E5 E5 E5 D5 C5 D5 C5 G4 E4 D4 D4 C4 E4 D4 G4 G4 E4 D4 D4 E4 G4 A4 A4 B4 C5 C5 B4 A4 G4 C5 E4 D4 C4 D4 E4 G4 E4 G4 A4 C5 B4 G4 C5 D5 C5 B4 A4 B4 A4 G4 E4 E4 G4 A4 C5 B4 G4 C5 D5 E5 E5 E5 D5 C5 D5 C5',
-    best: [[0, 9, 2, 3], [0, 11, 3, 7], [0, 9, 3, 7], [0, 8, 1, 7], [0, 10, 1, 9], [0, 10, 2, 9], [2, 4, 1, 11], [1, 11, 2, 12], [0, 12, 2, 13], [0, 9, 1, 13], [0, 7, 1, 13], [5, 4, 2, 14]],
+    rhythm: '1/2 1/2 3/2 1/2 3/4 1/4 1/2 1/2 1 1 1/2 1/2 1 1 2 1/2 1/2 3/2 1/2 3/4 1/4 1/2 1/2 1 1 1/2 1/2 1 1 2 1/2 1/2 3/2 1/2 1/2 1/2 1 1 1/2 1/2 3/2 1/2 1/2 1/2 2 1/2 1/2 3/4 1/4 1 1 1 1 1 1/2 1/2 1 1 2 1/2 1/2 3/2 1/2 3/4 1/4 1/2 1/2 1 1 1/2 1/2 1 1 2 1/2 1/2 3/2 1/2 3/4 1/4 1/2 1/2 1 1 1/2 1/2 1 1 2',
+    meter: '3/4',
+    best: [[0,  11,  1,  6],  [0,  10,  3,  6],  [0,  9,  1,  7],  [0,  9,  2,  7],  [0,  8,  2,  7],  [0,  9,  3,  7],  [5,  6,  2,  8],  [0,  10,  2,  8],  [2,  6,  2,  8],  [0,  7,  1,  8],  [1,  11,  1,  9],  [2,  0,  3,  9]],
   },
   {
     title: 'Winchester New',
@@ -195,6 +234,8 @@ export const SAMPLE_TUNES = [
     mutopia: 'Anonymous/WinchesterNew/WinchesterNew.ly',
     writtenKey: 'B♭ major',
     notes: 'G4 C5 G4 A4 A4 G4 F4 E4 E4 F4 E4 D4 G4 G4 F#4 G4 G4 C5 D5 E5 C5 F5 E5 D5 E5 C5 A4 G4 C5 C5 B4 C5',
-    best: [[0, 9, 3, 1], [2, 0, 3, 2], [0, 11, 3, 2], [1, 12, 3, 2], [0, 10, 1, 3], [2, 7, 3, 3], [0, 10, 2, 3], [0, 11, 1, 3], [1, 13, 1, 4], [4, 0, 3, 4], [5, 5, 3, 4], [1, 11, 1, 4]],
+    rhythm: '1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1',
+    meter: '4/4',
+    best: [[0,  9,  3,  1],  [2,  0,  3,  2],  [0,  11,  3,  2],  [1,  12,  3,  2],  [0,  10,  1,  3],  [2,  7,  3,  3],  [0,  10,  2,  3],  [1,  13,  1,  4],  [4,  0,  3,  4],  [5,  5,  3,  4],  [1,  11,  1,  4],  [2,  3,  2,  4]],
   },
 ];

@@ -9,6 +9,7 @@
 
 import { screenTune, screenSetting, withSketch, compareSketched } from '../src/taneyev/tune-screen.js';
 import { parseSpelledPitch } from '../src/common/diatonic.js';
+import { beatLengths, downbeatCantus, cantusBars, noteBars } from '../src/common/hymn-rhythm.js';
 import { ORDERS } from '../src/taneyev/canon-voices.js';
 import { SAMPLE_TUNES } from './screen-tunes.js';
 import { drawSketchCard, settingLabel } from './screen-score.js';
@@ -19,8 +20,12 @@ const $ = (id) => document.getElementById(id);
 /** Settings worked out per pause, so the page stays responsive while it works. */
 const BATCH = 6;
 
-/** The page's state: the tune, which notes lost an accidental, and the ranked settings. */
-const state = { cantus: [], dropped: [], ranked: [], run: 0 };
+/**
+ * The page's state: the cantus one note per bar (the note on each downbeat),
+ * the CF as drawn in its rhythm (one list of notes per bar), the bars whose
+ * note lost an accidental, and the ranked settings.
+ */
+const state = { cantus: [], rhythmBars: null, dropped: [], ranked: [], run: 0 };
 
 /** Reads the tune. Returns { steps, dropped } (zero-based bars that lost a sharp or flat) or { error }. */
 function readTune(text) {
@@ -68,7 +73,7 @@ function rankSample(tune, cantus) {
 function showPicked() {
   const index = Number($('sc-pick').value);
   $('sc-cards').replaceChildren();
-  drawSketchCard($('sc-cards'), state.cantus, state.ranked[index], index + 1, state.dropped);
+  drawSketchCard($('sc-cards'), state.cantus, state.ranked[index], index + 1, state.dropped, state.rhythmBars);
 }
 
 /** Fills the results menu with a ranked list, easiest first, and shows the easiest. */
@@ -85,17 +90,22 @@ async function run() {
   $('sc-error').textContent = error ?? '';
   if (error) return;
   state.run += 1;
-  state.cantus = steps;
-  state.dropped = dropped;
-  $('sc-dropped').textContent = droppedText(dropped);
   const sample = SAMPLE_TUNES[Number($('sc-sample').value)];
-  if ($('sc-sample').value !== '' && sample.notes === $('sc-notes').value.trim()) {
-    showRanked(rankSample(sample, steps));
+  const isSample = $('sc-sample').value !== '' && sample.notes === $('sc-notes').value.trim();
+  // a sample tune keeps its hymn rhythm; a typed tune has one note per bar
+  const lengths = isSample ? beatLengths(sample.rhythm, sample.meter) : steps.map(() => 1);
+  state.cantus = downbeatCantus(steps, lengths);
+  state.rhythmBars = isSample ? cantusBars(steps, lengths) : null;
+  const bars = noteBars(lengths);
+  state.dropped = [...new Set(dropped.map((note) => bars[note]))];
+  $('sc-dropped').textContent = droppedText(state.dropped);
+  if (isSample) {
+    showRanked(rankSample(sample, state.cantus));
     return;
   }
   $('sc-cards').replaceChildren();
   $('sc-pick-row').hidden = true;
-  const ranked = await rankAll(steps, state.run);
+  const ranked = await rankAll(state.cantus, state.run);
   if (ranked) showRanked(ranked);
 }
 
