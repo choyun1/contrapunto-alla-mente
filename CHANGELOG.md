@@ -3,6 +3,25 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## 2026-12-31 (bug hunt)
+
+- **Handshapes keyboards light the allowed notes again** (Canon handshapes
+  page: the keyboard in section 1 and the three in section 2). PR #71 changed
+  the on-screen keyboard to name keys by semitones, and this page still passed
+  diatonic steps, so since then no key was lit and no R or P letter was drawn,
+  although the legend promises both. They are back as they were before PR #71.
+- **Handshapes page fits a phone** (section 2): the row holding each keyboard
+  and its chords was 18 pixels wider than a 390-pixel screen, so the whole
+  page scrolled sideways. The keyboard now scrolls inside its own box instead.
+- **"an 11th", not "a 11th"** (Continue the proposta drill): a leap past the
+  octave was written "P leaps a 11th". The site now has one rule for "a" or
+  "an" in `src/taneyev/rules.js`, used by the drill, the Jv chart titles, and
+  the canon pages, in place of three copies that disagreed (only the charts
+  had "an 18th"). No other text changes.
+- **"2 misses", not "2 miss"** (one summary today: "CF over derivative"
+  under "Invertible counterpoint at the 12th, crossed out", IC p. 29, on the
+  WIP page).
+
 ## 2026-12-30 (graded dissonances)
 
 - **Dissonances graded ok, mild, check, or miss** (the dissonance lists under

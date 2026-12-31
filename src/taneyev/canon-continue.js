@@ -26,7 +26,7 @@
 // everywhere in this project. `key` is a signature from abc-read.js.
 
 import { semitonesInKey } from '../common/diatonic.js';
-import { intervalName, simple } from './rules.js';
+import { intervalName, simple, withArticle } from './rules.js';
 import { alteredName, dissonances, isAltered, GRADE } from './florid.js';
 import { parallels } from './parallels.js';
 
@@ -204,16 +204,13 @@ function perfectName(steps) {
   return simple(steps) === 0 ? 'octave' : '5th';
 }
 
-/** "a" or "an" before a word. */
-const articleFor = (word) => (/^[aeiou]/.test(word) ? 'an' : 'a');
-
 /** The leap from the proposta's note before to this one, as a problem in words, or null. (ALLOWED_LEAPS) */
 export function leapProblem(before, note) {
   if (!before || before.step === null) return null;
   const [lower, upper] = before.step <= note.step ? [before, note] : [note, before];
   const leap = upper.step - lower.step;
-  if (leap > 7 || !ALLOWED_LEAPS.includes(leap)) return `P leaps a ${intervalName(leap)}`;
-  if (leap > 0 && isAltered(lower, upper)) return `P leaps ${articleFor(alteredName(lower, upper))} ${alteredName(lower, upper)}`;
+  if (leap > 7 || !ALLOWED_LEAPS.includes(leap)) return `P leaps ${withArticle(intervalName(leap))}`;
+  if (leap > 0 && isAltered(lower, upper)) return `P leaps ${withArticle(alteredName(lower, upper))}`;
   return null;
 }
 
