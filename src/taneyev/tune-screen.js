@@ -94,3 +94,10 @@ export function screenTune(cantus, { widest = WIDEST, longest = LONGEST } = {}) 
   }
   return screened.sort(compareSettings);
 }
+
+/**
+ * The settings with no bar where no note fits and no parallel dissonant
+ * guides: the first two counts of the ranking are both zero. Comparing how
+ * many settings of each tune pass this is a quick way to compare tunes.
+ */
+export const clearSettings = (settings) => settings.filter((setting) => setting.emptyBars.length === 0 && setting.parallelBars.length === 0);

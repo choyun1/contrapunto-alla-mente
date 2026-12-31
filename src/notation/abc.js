@@ -5,7 +5,8 @@
 // src/common/diatonic.js; every measure holds one dyad, a whole note unless the
 // measure gives another `length` (e.g. '1/2' for a half-bar rest). A voice may
 // instead hold a list of notes for the bar, { step, length, tie } each, for
-// half notes and ties (see barNotes).
+// half notes and ties (see barNotes), or { chord: [steps] } for notes
+// sounded together, as the Screen a tune page uses for the notes a bar allows.
 
 import { letterOf, octaveOf } from '../common/diatonic.js';
 import { clefsForVoice } from './clefs.js';
@@ -21,18 +22,23 @@ export function abcPitch(step) {
 /** abc for one note: a pitch, or a rest for null. Length is in whole notes. */
 const abcNote = (step, length = '1') => (step === null ? `z${length}` : `${abcPitch(step)}${length}`);
 
+/** abc for notes sounded together, lowest first, or a rest when there are none. */
+const abcChord = (steps, length = '1') => (steps.length ? `[${steps.map(abcPitch).join('')}]${length}` : `z${length}`);
+
 /**
  * abc for one voice in one bar. `value` is a step (or null) lasting the bar,
  * or a list of { step, length, tie } notes, where tie joins a note to the next
  * one, across the bar line too: [{ step: 30, length: '1/2', tie: true }].
  */
 function barNotes(value, length) {
+  if (value?.chord) return abcChord(value.chord, length);
   if (!Array.isArray(value)) return abcNote(value, length);
   return value.map((note) => `${abcNote(note.step, note.length)}${note.tie ? '-' : ''}`).join(' ');
 }
 
-/** The first pitch a voice sounds in a bar, or null: a list of notes stands for its first pitch. */
+/** The first pitch a voice sounds in a bar, or null: a list stands for its first pitch, a chord for its lowest. */
 function firstStep(value) {
+  if (value?.chord) return value.chord[0] ?? null;
   if (!Array.isArray(value)) return value;
   return value.find((note) => note.step !== null)?.step ?? null;
 }

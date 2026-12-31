@@ -13,6 +13,11 @@ leave every page the same are not listed. See AGENTS.md.
   dissonant guides, then dissonant guides. Each row shows J<sub>v</sub> bar by
   bar and whether a whole-note framework exists, and links to Write a canon
   with that setting. Typed sharps and flats are dropped and their bars marked.
+  A Score button under each setting draws the cantus, the imaginary cantus,
+  and every note the rules allow the proposta in each bar, stacked as a chord.
+  A menu offers 20 sample hymn tunes read from Mutopia Project LilyPond files,
+  and a button compares them by how many settings are clear of no-note bars
+  and parallel dissonant guides. The introduction's sources add [Mutopia].
 - **Write a canon reads a setting from its address** (`?cf=…&order=…&size=…&delay=…`),
   so the screen's links open it filled in. Without those, the page is as before.
 - **Home page and README**: the Planned item for the tune screener (#87) is

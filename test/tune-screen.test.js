@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { screenTune, screenSetting, compareSettings } from '../src/taneyev/tune-screen.js';
+import { screenTune, screenSetting, compareSettings, clearSettings } from '../src/taneyev/tune-screen.js';
 import { propostaChoices } from '../src/taneyev/imaginary-cantus.js';
 import { ORDERS, setupFor } from '../src/taneyev/canon-voices.js';
 import { parsePitch, parseSpelledPitch } from '../src/common/diatonic.js';
@@ -65,4 +65,11 @@ test('a typed sharp or flat keeps the diatonic step and reports the accidental',
   assert.deepEqual(parseSpelledPitch('bb3'), { step: parsePitch('B3'), accidental: -1 });
   assert.deepEqual(parseSpelledPitch('b3'), { step: parsePitch('B3'), accidental: 0 });
   assert.equal(parseSpelledPitch('H4'), null);
+});
+
+test('clear settings are those with no no-note bar and no parallel dissonant guides', () => {
+  const settings = screenTune(FUX);
+  const clear = clearSettings(settings);
+  assert.ok(clear.every((s) => s.emptyBars.length === 0 && s.parallelBars.length === 0));
+  assert.equal(clear.length, settings.filter((s) => !s.emptyBars.length && !s.parallelBars.length).length);
 });

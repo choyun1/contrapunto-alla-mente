@@ -37,6 +37,10 @@
 <section class="chart" aria-labelledby="tune-h">
 <h2 id="tune-h">The tune</h2>
 <div class="checkform">
+<label><span>Sample tune</span> <select id="sc-sample"></select></label>
+</div>
+<p class="note" id="sc-source"></p>
+<div class="checkform">
 <label><span>Tune, one note per bar</span> <input id="sc-notes" class="wide" type="text" value="D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4" spellcheck="false"></label>
 </div>
 <div class="actions"><button type="button" id="sc-run">Screen this tune</button></div>
@@ -47,9 +51,16 @@
 <h2 id="rank-h">Settings from the most room to the least</h2>
 <p class="note">The settings are sorted by three counts, in this order. The first (no-note bars) counts bars where no proposta note is consonant with both the cantus firmus (CF) and the imaginary cantus firmus (ICF, the copy of the CF that shows what R will meet), so that bar needs a suspension or a decorated line. The second (parallel guides) counts bars where the guide intervals between the CF and the ICF run in parallel 2nds, 7ths, or 9ths, which soon leads to parallel 5ths [Gran 2024, 4, 06:25–07:45]. The third counts bars whose guide interval is dissonant. Ties go to the shorter delay and then the smaller interval. The Framework column says whether the page finds a framework of one note per bar that passes every check. A setting without one may still work with suspensions, as the default of the Write a canon page does.</p>
 <p class="note">The J<sub>v</sub> column gives the vertical shift each bar of the proposta is written in (zero-indexed, so −7 is an octave down). A dissonant guide is shown in red, a dash marks the last bars, which R never copies, and a ° marks a bar whose accidental was dropped.</p>
+<p class="note">The Score button under each setting draws the cantus, the imaginary cantus in gray, and on the proposta’s staff every note the rules allow in each bar, stacked as one chord, with the J<sub>v</sub> above. A red rest marks a bar where no note fits. The chords show the choices, not a proposta; the proposta is written on the Write a canon page.</p>
 <div id="sc-results"></div>
 </section>
-<p class="foot">This ranking was checked against one cantus only, Fux’s Dorian cantus, where the 5 settings with a whole-note framework all had no bar of the first two kinds; it is a guide to where to start, not a proof that a setting fails. Sources for the method are on the <a href="over-cantus.html">Write a canon</a> page. The plan behind this page is in <a href="https://github.com/choyun1/contrapunto-alla-mente/issues/87">issue #87</a>. Full references are on the <a href="../intro/#sources-h">introduction</a>.</p>
+<section class="chart" aria-labelledby="compare-h">
+<h2 id="compare-h">The sample tunes compared</h2>
+<p class="note">This table screens every sample tune and counts its clear settings, the ones with no bar where no note fits and no parallel dissonant guides. A longer tune has more bars that can go wrong, so it tends to have fewer clear settings. Each tune’s note count includes passing eighth notes, since note lengths are not read. Click a tune to screen it above.</p>
+<div class="actions"><button type="button" id="sc-compare">Compare the sample tunes</button></div>
+<div id="sc-comparison"></div>
+</section>
+<p class="foot">The sample tunes are read from the soprano parts of public-domain LilyPond files in the <a href="https://www.mutopiaproject.org">Mutopia Project</a> [Mutopia]; each tune names its file when chosen. This ranking was checked against one cantus only, Fux’s Dorian cantus, where the 5 settings with a whole-note framework all had no bar of the first two kinds; it is a guide to where to start, not a proof that a setting fails. Sources for the method are on the <a href="over-cantus.html">Write a canon</a> page. The plan behind this page is in <a href="https://github.com/choyun1/contrapunto-alla-mente/issues/87">issue #87</a>. Full references are on the <a href="../intro/#sources-h">introduction</a>.</p>
 <footer class="foot">
   <a class="github" href="https://github.com/choyun1/contrapunto-alla-mente" aria-label="Source on GitHub" title="Source on GitHub">
     <!-- GitHub mark, from Primer Octicons (MIT) -->
@@ -61,7 +72,11 @@
 <style>.wrap>*{min-width:0}.chart{grid-template-columns:minmax(0,1fr)}
 .actions{display:flex;flex-wrap:wrap;gap:6px}
 .actions button{font:inherit;font-size:.85rem;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 12px;cursor:pointer}
-.jv{font-variant-numeric:tabular-nums;min-width:22ch}.jv .no{font-weight:600}.setting{white-space:nowrap}</style>
+.jv{font-variant-numeric:tabular-nums;min-width:22ch}.jv .no{font-weight:600}.setting{white-space:nowrap}
+.score-row td{padding:4px 0 12px}.setting-score{max-width:100%}
+button.link{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.score-toggle{font:inherit;font-size:.8rem;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 10px;cursor:pointer}</style>
+<script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
 <script type="module" src="screen.js"></script>
 <script type="module" src="../src/ui/sub-nav.js"></script>
 </body>
