@@ -212,6 +212,23 @@ function wire() {
   });
 }
 
+/**
+ * Takes a setting from the page address, as the Screen a tune page links it:
+ * ?cf=D4 F4 …&order=0&size=11&delay=3. Anything missing or out of range keeps
+ * the page's default.
+ */
+function readAddress() {
+  const query = new URLSearchParams(location.search);
+  if (query.has('cf')) $('cf-notes').value = query.get('cf');
+  const order = ORDERS[Number(query.get('order'))];
+  if (order) state.order = order;
+  const size = Number(query.get('size'));
+  if (query.has('size') && Number.isInteger(size) && size >= 0 && size <= 14) state.size = size;
+  const delay = Number(query.get('delay'));
+  if (Number.isInteger(delay) && delay >= 1 && delay <= 8) state.delay = delay;
+}
+
+readAddress();
 initControls();
 wire();
 apply(readCantus);

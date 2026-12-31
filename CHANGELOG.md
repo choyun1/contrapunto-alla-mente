@@ -3,6 +3,22 @@
 Changes to what the site shows or plays, newest first. Code-only changes that
 leave every page the same are not listed. See AGENTS.md.
 
+## 2026-12-31 (tune screening)
+
+- **New page, Screen a tune** (`canon/screen.html`, a new tab beside Write a
+  canon under Canon over a CF): it takes one tune, tries every voice order,
+  interval of entrance up to a 15th, and delay of 1 to 3 tune notes (264
+  settings for an 11-note tune, after dropping 6 unison settings that repeat
+  another), and ranks them by bars where no proposta note fits, then parallel
+  dissonant guides, then dissonant guides. Each row shows J<sub>v</sub> bar by
+  bar and whether a whole-note framework exists, and links to Write a canon
+  with that setting. Typed sharps and flats are dropped and their bars marked.
+- **Write a canon reads a setting from its address** (`?cf=…&order=…&size=…&delay=…`),
+  so the screen's links open it filled in. Without those, the page is as before.
+- **Home page and README**: the Planned item for the tune screener (#87) is
+  replaced by two follow-ups, beat delays (#107) and accidentals (#108), and the
+  home page lists the new tab.
+
 ## 2026-12-30 (graded dissonances)
 
 - **Dissonances graded ok, mild, check, or miss** (the dissonance lists under

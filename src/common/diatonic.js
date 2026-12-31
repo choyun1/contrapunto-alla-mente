@@ -28,6 +28,22 @@ export function parsePitch(name) {
   return Number(match[2]) * 7 + letter;
 }
 
+/** How far each written accidental raises a note, in semitones. */
+const ACCIDENTALS = { '': 0, '#': 1, '♯': 1, b: -1, '♭': -1 };
+
+/**
+ * A pitch name that may carry a sharp or flat, such as 'F#4', 'Bb3' or 'E4'.
+ * Returns { step, accidental } (accidental +1, −1 or 0), or null. The step is
+ * the diatonic one, so 'F#4' and 'F4' share a step and differ only in
+ * accidental.
+ */
+export function parseSpelledPitch(name) {
+  const match = /^([A-Ga-g])([#♯b♭]?)(-?\d)$/.exec(name.trim());
+  if (!match) return null;
+  const letter = LETTERS.indexOf(match[1].toUpperCase());
+  return { step: Number(match[3]) * 7 + letter, accidental: ACCIDENTALS[match[2]] };
+}
+
 /** Semitones above C of each letter in C major. */
 const SEMITONES = [0, 2, 4, 5, 7, 9, 11];
 

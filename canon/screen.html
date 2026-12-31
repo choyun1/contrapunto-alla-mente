@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen a tune for a canon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="wrap">
+<header>
+<!-- site navigation: the same on every page, in site order; aria-current marks this page -->
+<nav class="site" aria-label="Site">
+<a class="brand" href="../"><img src="../assets/logo.svg" alt="">Contrapunto alla mente</a>
+<a href="../intro/">Intro</a>
+<a href="../taneyev/charts.html">J<sub>v</sub> charts</a>
+<a href="../canon/proposta.html">Canon proposta</a>
+<a href="../canon/over-cantus.html" aria-current="page">Canon over a CF</a>
+<a href="../taneyev/three-voices.html">Three voices</a>
+<a class="nav-drills" href="../drills/move-chords.html">Drills</a>
+<a href="../notebook/">Notebook</a>
+</nav>
+<nav class="sub" aria-label="Canon over a CF">
+<a href="over-cantus.html">Write a canon</a>
+<a href="screen.html" aria-current="page">Screen a tune</a>
+<a href="bathe.html">Bathe’s table (c. 1596)</a>
+<a href="ficta.html">Ficta</a>
+</nav>
+<h1>Screen a tune for a canon</h1>
+<p class="lead">This page tries every setting of a two-voice canon over one tune and lists the settings from the one that leaves the proposta (P, the leading voice) the most room to the one that leaves it the least. A setting is the order of the three voices, the interval of entrance of the risposta (R, the following voice), and the delay. The page does not write the canon; each row opens the <a href="over-cantus.html">Write a canon</a> page with that setting, where the proposta is written.</p>
+<p class="lead">Each tune note counts as one bar, as on the Write a canon page, so the delay is a number of tune notes, and note lengths are not read. Pitches are diatonic: transpose the tune to C major or a church mode first. A sharp or flat may be typed (F#4, Bb3), but it is dropped before screening, and the bars where that happened are marked.</p>
+</header>
+<section class="chart" aria-labelledby="tune-h">
+<h2 id="tune-h">The tune</h2>
+<div class="checkform">
+<label><span>Tune, one note per bar</span> <input id="sc-notes" class="wide" type="text" value="D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4" spellcheck="false"></label>
+</div>
+<div class="actions"><button type="button" id="sc-run">Screen this tune</button></div>
+<p class="no" id="sc-error" role="alert"></p>
+<p class="note" id="sc-dropped"></p>
+</section>
+<section class="chart" aria-labelledby="rank-h">
+<h2 id="rank-h">Settings from the most room to the least</h2>
+<p class="note">The settings are sorted by three counts, in this order. The first (no-note bars) counts bars where no proposta note is consonant with both the cantus firmus (CF) and the imaginary cantus firmus (ICF, the copy of the CF that shows what R will meet), so that bar needs a suspension or a decorated line. The second (parallel guides) counts bars where the guide intervals between the CF and the ICF run in parallel 2nds, 7ths, or 9ths, which soon leads to parallel 5ths [Gran 2024, 4, 06:25–07:45]. The third counts bars whose guide interval is dissonant. Ties go to the shorter delay and then the smaller interval. The Framework column says whether the page finds a framework of one note per bar that passes every check. A setting without one may still work with suspensions, as the default of the Write a canon page does.</p>
+<p class="note">The J<sub>v</sub> column gives the vertical shift each bar of the proposta is written in (zero-indexed, so −7 is an octave down). A dissonant guide is shown in red, a dash marks the last bars, which R never copies, and a ° marks a bar whose accidental was dropped.</p>
+<div id="sc-results"></div>
+</section>
+<p class="foot">This ranking was checked against one cantus only, Fux’s Dorian cantus, where the 5 settings with a whole-note framework all had no bar of the first two kinds; it is a guide to where to start, not a proof that a setting fails. Sources for the method are on the <a href="over-cantus.html">Write a canon</a> page. The plan behind this page is in <a href="https://github.com/choyun1/contrapunto-alla-mente/issues/87">issue #87</a>. Full references are on the <a href="../intro/#sources-h">introduction</a>.</p>
+<footer class="foot">
+  <a class="github" href="https://github.com/choyun1/contrapunto-alla-mente" aria-label="Source on GitHub" title="Source on GitHub">
+    <!-- GitHub mark, from Primer Octicons (MIT) -->
+    <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+  <span class="credit">Built by Adrian Cho with Claude (Anthropic). <a href="https://github.com/choyun1/contrapunto-alla-mente">Source on GitHub</a>.</span>
+</footer>
+</main>
+<style>.wrap>*{min-width:0}.chart{grid-template-columns:minmax(0,1fr)}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.actions button{font:inherit;font-size:.85rem;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 12px;cursor:pointer}
+.jv{font-variant-numeric:tabular-nums;min-width:22ch}.jv .no{font-weight:600}.setting{white-space:nowrap}</style>
+<script type="module" src="screen.js"></script>
+<script type="module" src="../src/ui/sub-nav.js"></script>
+</body>
+</html>
